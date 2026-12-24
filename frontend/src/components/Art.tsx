@@ -72,7 +72,7 @@ export function SubjectArt({ name }: { name: string }) {
 export function HeroShapes() {
   return (
     <svg className="blob" viewBox="0 0 800 640" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M190 0C40 160-60 420 130 640H800V0z" fill="#f3e6d6" />
+      <path d="M190 0C40 160-60 420 130 640H800V0z" fill="var(--shape)" />
       <path d="M300 0C150 130 60 420 330 530c190 78 370-10 470-120V0z" fill="#4a7fc4" />
       <path d="M350 0C190 150 130 400 360 490c180 70 350-20 440-150V0z" fill="#17498f" />
       <path d="M430 0C300 130 250 300 400 400c150 90 310 0 400-140V0z" fill="#103772" />
@@ -83,7 +83,7 @@ export function HeroShapes() {
 export function Formulas() {
   return (
     <svg className="notes" viewBox="0 0 150 230" aria-hidden="true">
-      <g fontFamily="Caveat,cursive" fontSize="31" fill="#776c61">
+      <g fontFamily="Caveat,cursive" fontSize="31" fill="var(--pencil)">
         <text x="0" y="34">
           ∫ f(x) dx
         </text>
@@ -91,7 +91,7 @@ export function Formulas() {
           a² + b² = c²
         </text>
       </g>
-      <path d="M10 212V124l80 88zM10 200h12v12" fill="none" stroke="#a3978a" strokeWidth="2" />
+      <path d="M10 212V124l80 88zM10 200h12v12" fill="none" stroke="var(--pencil)" strokeWidth="2" />
     </svg>
   )
 }

@@ -129,7 +129,7 @@ export type Content = {
     items: Certificate[]
   }
   extra: { sections: ExtraSection[] }
-  contact: { title: Text; text: Text; subjects: { text: Text }[] }
+  contact: { title: Text; accent: Text; text: Text; subjects: { text: Text }[] }
   seo: { title: Text; description: Text; image: string; siteUrl: string; google: string; yandex: string }
   ui: {
     nav: Record<'about' | 'subjects' | 'methods' | 'scores' | 'education' | 'experience' | 'certificates' | 'contact', Text>
@@ -144,7 +144,11 @@ export type Content = {
       | 'sending'
       | 'sent'
       | 'failed'
-      | 'tooMany',
+      | 'tooMany'
+      | 'nameHint'
+      | 'organizationHint'
+      | 'contactHint'
+      | 'textHint',
       Text
     >
   }

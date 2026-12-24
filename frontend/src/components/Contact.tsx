@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { ApiError, sendMessage, type NewMessage } from '../api'
 import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
+import { BooksAndCap, ContactShapes } from './ContactArt'
 import { Icon } from './Icon'
 import { MapLink } from './MapLink'
 
@@ -47,17 +48,27 @@ export function Contact() {
 
   return (
     <section className="contact" id="aloqa">
+      <ContactShapes />
       <div className="wrap">
-        <div>
-          <h2>{t(contact.title)}</h2>
+        <div className="contact-info">
+          <h2>
+            {t(contact.title)}
+            {t(contact.accent) && (
+              <>
+                {' '}
+                <span>{t(contact.accent)}</span>
+              </>
+            )}
+          </h2>
           <p className="soft intro">{t(contact.text)}</p>
           <div className="reach">
             <a href={`tel:${person.phone.replaceAll(' ', '')}`}>
               <Icon name="phone" />
-              {person.phone}
+              <span>{person.phone}</span>
             </a>
             <a href={`https://t.me/${person.telegram}`} target="_blank" rel="noopener">
-              <Icon name="send" />@{person.telegram}
+              <Icon name="send" />
+              <span>@{person.telegram}</span>
             </a>
             <a href={`mailto:${person.email}`}>
               <Icon name="mail" />
@@ -69,52 +80,68 @@ export function Contact() {
             {person.instagram && (
               <a href={`https://www.instagram.com/${person.instagram}/`} target="_blank" rel="noopener">
                 <Icon name="instagram" />
-                Instagram: {person.instagram}
+                <span>Instagram: {person.instagram}</span>
               </a>
             )}
             {person.linkedin && (
               <a href={`https://www.linkedin.com/in/${person.linkedin}/`} target="_blank" rel="noopener">
                 <Icon name="in" />
-                in/{person.linkedin}
+                <span>in/{person.linkedin}</span>
               </a>
             )}
             <MapLink>{t(person.address)}</MapLink>
           </div>
+          <BooksAndCap />
         </div>
         <form className="card-form" onSubmit={submit}>
           <label>
-            <span>{t(ui.form.name)}</span>
+            <span>
+              <Icon name="user" />
+              {t(ui.form.name)}
+            </span>
             <input
               name="name"
               autoComplete="name"
               required
               maxLength={100}
+              placeholder={t(ui.form.nameHint)}
               value={form.name}
               onChange={(event) => set({ name: event.target.value })}
             />
           </label>
           <label>
-            <span>{t(ui.form.organization)}</span>
+            <span>
+              <Icon name="school" />
+              {t(ui.form.organization)}
+            </span>
             <input
               name="organization"
               autoComplete="organization"
               maxLength={150}
+              placeholder={t(ui.form.organizationHint)}
               value={form.organization}
               onChange={(event) => set({ organization: event.target.value })}
             />
           </label>
           <label>
-            <span>{t(ui.form.contact)}</span>
+            <span>
+              <Icon name="phone" />
+              {t(ui.form.contact)}
+            </span>
             <input
               name="contact"
               required
               maxLength={100}
+              placeholder={t(ui.form.contactHint)}
               value={form.contact}
               onChange={(event) => set({ contact: event.target.value })}
             />
           </label>
           <label>
-            <span>{t(ui.form.subject)}</span>
+            <span>
+              <Icon name="tag" />
+              {t(ui.form.subject)}
+            </span>
             <select
               name="subject"
               value={form.subject}
@@ -128,11 +155,15 @@ export function Contact() {
             </select>
           </label>
           <label className="full">
-            <span>{t(ui.form.text)}</span>
+            <span>
+              <Icon name="chat" />
+              {t(ui.form.text)}
+            </span>
             <textarea
               name="text"
               required
               maxLength={3000}
+              placeholder={t(ui.form.textHint)}
               value={form.text}
               onChange={(event) => set({ text: event.target.value })}
             />

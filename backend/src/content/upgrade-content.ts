@@ -107,14 +107,34 @@ function upgradeSubjects(data: Data) {
   return { ...data, items: items.slice(0, 30) };
 }
 
-/** Menyuga keyin qo'shilgan bandlar eski yozuvda yo'q. */
+/** Menyu va aloqa formasiga keyin qo'shilgan yozuvlar eski yozuvda yo'q. */
 function upgradeUi(data: Data) {
-  const nav = data.nav as Data | undefined;
-  const missing = Object.entries(DEFAULT_CONTENT.ui.nav as Data).filter(
-    ([key]) => nav && !(key in nav),
-  );
-  if (!missing.length) return data;
-  return { ...data, nav: { ...nav, ...Object.fromEntries(missing) } };
+  let result = data;
+  for (const name of ['nav', 'form']) {
+    const saved = data[name] as Data | undefined;
+    const missing = Object.entries(DEFAULT_CONTENT.ui[name] as Data).filter(
+      ([key]) => saved && !(key in saved),
+    );
+    if (missing.length)
+      result = {
+        ...result,
+        [name]: { ...saved, ...Object.fromEntries(missing) },
+      };
+  }
+  return result;
+}
+
+/** Avval sarlavha bir qator edi: birinchi savoldan keyingi gap rangli ikkinchi qatorga o'tadi. */
+function upgradeContact(data: Data): Data {
+  if (data.accent) return data;
+  const title: Data = {};
+  const accent: Data = {};
+  for (const [lang, text] of Object.entries(data.title as Data)) {
+    const [, first, rest] = /^(.*?\?)\s+(.+)$/s.exec(text as string) ?? [];
+    title[lang] = first ?? text;
+    accent[lang] = rest ?? '';
+  }
+  return { ...data, title, accent };
 }
 
 /**
@@ -203,6 +223,7 @@ function upgradeCertificates(data: Data) {
 export function upgradeSection(key: string, data: Data): Data {
   if (key === 'subjects') return upgradePlans(upgradeSubjects(data));
   if (key === 'ui') return upgradeUi(data);
+  if (key === 'contact') return upgradeContact(data);
   if (key === 'certificates') return upgradeCertificates(data);
   if (key === 'education') return upgradeEducation(data);
   if (key === 'experience')

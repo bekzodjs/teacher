@@ -131,3 +131,23 @@ describe('aloqa havolalari', () => {
     expect(screen.getByText('Toshkent')).toBeInTheDocument()
   })
 })
+
+describe('sarlavha va kataklar', () => {
+  it('ikkinchi qator alohida rangda chiqadi, yozilmagan bo‘lsa chiqmaydi', () => {
+    const { unmount } = renderSite(<Contact />)
+    expect(screen.getByRole('heading', { name: 'Bog‘lanish Gaplashamiz' }).querySelector('span')).toHaveTextContent('Gaplashamiz')
+    unmount()
+    const content = makeContent()
+    content.contact.accent = { uz: '', ru: '', en: '' }
+    renderSite(<Contact />, content)
+    expect(screen.getByRole('heading', { name: 'Bog‘lanish' }).querySelector('span')).toBeNull()
+  })
+
+  it('kataklar ichida /admin da yozilgan izohlar turadi', () => {
+    renderSite(<Contact />)
+    expect(screen.getByLabelText('Ism')).toHaveAttribute('placeholder', 'Ismni yozing')
+    expect(screen.getByLabelText('Tashkilot')).toHaveAttribute('placeholder', 'Markaz nomi')
+    expect(screen.getByLabelText('Telefon')).toHaveAttribute('placeholder', 'Raqam yozing')
+    expect(screen.getByLabelText('Xabar')).toHaveAttribute('placeholder', 'Xabarni yozing')
+  })
+})

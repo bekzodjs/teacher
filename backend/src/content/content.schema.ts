@@ -522,6 +522,9 @@ export const SECTIONS: Section[] = [
     label: 'Aloqa',
     fields: [
       line('title', 'Sarlavha', 80),
+      line('accent', 'Sarlavhaning rangli ikkinchi qatori', 50, {
+        required: false,
+      }),
       paragraph('text', 'Matn', 300),
       list('subjects', 'Xabar mavzulari', 'mavzu', 10, [
         line('text', 'Mavzu', 50),
@@ -588,6 +591,14 @@ export const SECTIONS: Section[] = [
         line('sent', 'Yuborilganda', 200),
         line('failed', 'Yuborilmaganda', 200),
         line('tooMany', 'Ko‘p yuborilganda', 200),
+        line('nameHint', 'Ism katagi ichidagi izoh', 40, { required: false }),
+        line('organizationHint', 'Tashkilot katagi ichidagi izoh', 40, {
+          required: false,
+        }),
+        line('contactHint', 'Aloqa katagi ichidagi izoh', 40, {
+          required: false,
+        }),
+        line('textHint', 'Xabar katagi ichidagi izoh', 40, { required: false }),
       ]),
     ],
   },

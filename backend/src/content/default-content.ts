@@ -2585,11 +2585,8 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
   },
   extra: { sections: [] },
   contact: {
-    title: t(
-      'O‘qituvchi kerakmi? Gaplashaylik',
-      'Нужен учитель? Давайте поговорим',
-      'Looking for a teacher? Let’s talk',
-    ),
+    title: t('O‘qituvchi kerakmi?', 'Нужен учитель?', 'Looking for a teacher?'),
+    accent: t('Gaplashaylik', 'Давайте поговорим', 'Let’s talk'),
     text: t(
       'Bo‘sh ish o‘rni, suhbat yoki sinov darsi bo‘yicha qo‘ng‘iroq qiling yoki yozing.',
       'Звоните или пишите по поводу вакансии, собеседования или пробного урока.',
@@ -2674,6 +2671,22 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
         'Ketma-ket ko‘p xabar yuborildi. Bir daqiqadan keyin urinib ko‘ring yoki Telegramda yozing:',
         'Слишком много сообщений подряд. Попробуйте через минуту или напишите в Telegram:',
         'Too many messages in a row. Try again in a minute or write in Telegram:',
+      ),
+      nameHint: t('Ismingizni yozing', 'Напишите имя', 'Enter your name'),
+      organizationHint: t(
+        'Maktab yoki markaz nomi',
+        'Название школы',
+        'School or centre name',
+      ),
+      contactHint: t(
+        'Raqamingiz yoki @username',
+        'Номер или @username',
+        'Number or @username',
+      ),
+      textHint: t(
+        'Xabaringizni yozing…',
+        'Напишите сообщение…',
+        'Write your message…',
       ),
     },
   },

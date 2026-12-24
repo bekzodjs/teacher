@@ -4,6 +4,7 @@ import { addressOf, LANGS, useLanguage } from '../i18n'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
 import { HomeLink, isNewTab } from './SiteLink'
+import { ThemeSwitch } from './ThemeSwitch'
 
 export function Header() {
   const { experience, methods, subjects, ui } = useContent()
@@ -65,6 +66,7 @@ export function Header() {
             </a>
           ))}
         </div>
+        <ThemeSwitch />
         <button
           id="menu"
           type="button"

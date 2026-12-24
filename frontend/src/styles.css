@@ -64,7 +64,61 @@
   --ink: #0d1a36;
   --soft: #4b556b;
   --line: #ecdfcb;
+  /* Tungi rejimda almashadigan ranglar: sarlavha va belgilar, havola, to‘ldirilgan tugma, iliq fon, kiritish maydoni. */
+  --title: var(--navy);
+  --link: var(--blue);
+  --fill: var(--navy);
+  --warm: var(--sand);
+  --shade: rgba(87, 60, 10, 0.09);
+  --glow: #fbe3b4;
+  --rule: #b9a988;
+  --field: #fff;
+  --field-line: #cfc3af;
+  --pale: #e3ecf8;
+  --pale-ink: #123b78;
+  --track: #dfe7f3;
+  --cool-panel: #eaf1fb;
+  --warm-panel: #fdf3df;
+  --cool-edge: #c9d5e8;
+  --warm-edge: #e3cfa3;
+  --chip-warm: #6d4a00;
+  --good: #17603b;
+  --bad: #a61b1b;
+  --shape: #f3e6d6;
+  --pencil: #776c61;
   --font: "Plus Jakarta Sans", Manrope, system-ui, sans-serif;
+}
+/* Tungi rejim: tugmasi tepada (ThemeSwitch.tsx). Sahifa chizilguncha index.html dagi kod yoqib qo‘yadi. */
+:root[data-theme="dark"] {
+  color-scheme: only dark;
+  --cream: #081226;
+  --card: #0f1d3b;
+  --navy: #112852;
+  --blue: #245aa6;
+  --ink: #e9eefa;
+  --soft: #b4c0d8;
+  --line: #243861;
+  --title: #f3f6fd;
+  --link: #93bbf2;
+  --fill: #2660b0;
+  --warm: #0b1930;
+  --shade: rgba(0, 0, 0, 0.32);
+  --glow: rgba(248, 185, 54, 0.16);
+  --rule: #3a4f7c;
+  --field: #0a1730;
+  --field-line: #5b74a6;
+  --pale: #1c3563;
+  --pale-ink: #cfe0fa;
+  --track: #22355e;
+  --cool-panel: #10224a;
+  --warm-panel: #16254a;
+  --cool-edge: #2c4474;
+  --warm-edge: #3b4a70;
+  --chip-warm: #f8d27f;
+  --good: #7fd6a4;
+  --bad: #ff9d8a;
+  --shape: #10203f;
+  --pencil: #9fb0d0;
 }
 /* Plus Jakarta Sans’da rus harflari yo‘q. */
 :root:lang(ru) {
@@ -170,8 +224,8 @@ svg {
   min-height: 50px;
   padding: 10px 24px;
   border-radius: 99px;
-  border: 1.5px solid var(--navy);
-  background: var(--navy);
+  border: 1.5px solid var(--fill);
+  background: var(--fill);
   color: #fff;
   font-family: inherit;
   font-size: 15px;
@@ -193,11 +247,11 @@ svg {
 }
 .btn.line {
   background: transparent;
-  color: var(--navy);
+  color: var(--title);
 }
 @media (hover: hover) {
   .btn.line:hover {
-    background: var(--navy);
+    background: var(--fill);
     color: #fff;
   }
 }
@@ -227,7 +281,7 @@ header {
 header .wrap {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   min-height: 72px;
 }
 .logo {
@@ -239,6 +293,10 @@ header .wrap {
   letter-spacing: -0.02em;
   text-decoration: none;
   margin-right: auto;
+}
+/* Joy torayganda ism ikki qatorga tushadi, menyu esa bir qatorda qoladi. */
+header .logo {
+  flex-shrink: 1000;
 }
 .logo span {
   display: -webkit-box;
@@ -258,7 +316,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 23px;
+  gap: 0 18px;
 }
 nav a {
   font-weight: 600;
@@ -269,7 +327,7 @@ nav a {
 }
 @media (hover: hover) {
   nav a:hover {
-    color: var(--blue);
+    color: var(--link);
     text-decoration: underline;
     text-decoration-color: var(--gold);
     text-decoration-thickness: 3px;
@@ -279,7 +337,7 @@ nav a {
 .lang {
   display: flex;
   flex: none;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--title);
   border-radius: 99px;
   padding: 2px;
 }
@@ -287,7 +345,7 @@ nav a {
   display: grid;
   place-items: center;
   text-decoration: none;
-  color: var(--navy);
+  color: var(--title);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -297,8 +355,41 @@ nav a {
   cursor: pointer;
 }
 .lang a[aria-current] {
-  background: var(--navy);
+  background: var(--fill);
   color: #fff;
+}
+/* Kunduzi chapda oy, tunda o‘ngda quyosh to‘ldirilgan doirada turadi: bosilsa, shu rejimga o‘tadi. */
+.theme {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1.5px solid var(--title);
+  border-radius: 99px;
+  background: none;
+  color: var(--title);
+  cursor: pointer;
+}
+.theme .ic {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+}
+:root:not([data-theme="dark"]) .theme .ic:first-child,
+:root[data-theme="dark"] .theme .ic:last-child {
+  background: var(--fill);
+  color: #fff;
+}
+/* Qora logolar tungi fonda ko‘rinmay qolmasin. */
+:root[data-theme="dark"] .tech :is(.logo-express img, .logo-git img + img) {
+  filter: invert(1);
+}
+:root[data-theme="dark"] .cap-art {
+  filter: brightness(1.75);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
 }
 #menu {
   display: none;
@@ -362,7 +453,7 @@ nav a {
   text-underline-offset: 5px;
 }
 .facts .ic {
-  color: var(--blue);
+  color: var(--link);
 }
 .scene {
   position: relative;
@@ -428,10 +519,11 @@ nav a {
   bottom: auto;
   top: 27%;
   background: var(--cream);
+  color: var(--title);
 }
 .tile.b b {
   font-size: 38px;
-  color: var(--blue);
+  color: var(--link);
 }
 .plate {
   position: absolute;
@@ -663,7 +755,7 @@ section {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  color: var(--blue);
+  color: var(--link);
   font-size: 15px;
   font-weight: 700;
 }
@@ -964,7 +1056,7 @@ section {
 }
 
 .uni {
-  background: var(--sand);
+  background: var(--warm);
 }
 .uni .head {
   display: grid;
@@ -1045,7 +1137,7 @@ section {
 }
 .tag {
   display: inline-block;
-  background: var(--navy);
+  background: var(--fill);
   color: #fff;
   font-weight: 700;
   font-size: 15px;
@@ -1077,13 +1169,13 @@ section {
   width: 21px;
   height: 21px;
   border-radius: 50%;
-  background: var(--navy);
+  background: var(--title);
   border: 5px solid var(--cream);
-  box-shadow: 0 0 0 2px var(--navy);
+  box-shadow: 0 0 0 2px var(--title);
 }
 .when {
   font-weight: 700;
-  color: var(--blue);
+  color: var(--link);
   font-size: 15px;
 }
 .jobs p {
@@ -1117,7 +1209,7 @@ section {
   width: 380px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(200deg, #fbe3b4, rgba(251, 233, 200, 0));
+  background: linear-gradient(200deg, var(--glow), transparent);
 }
 .proof-wave {
   position: absolute;
@@ -1134,7 +1226,7 @@ section {
 }
 .certs:not(.no-cover) .proof-list {
   padding-left: clamp(24px, 4vw, 52px);
-  border-left: 1px solid #b9a988;
+  border-left: 1px solid var(--rule);
 }
 .proof-head {
   display: flex;
@@ -1185,7 +1277,7 @@ section {
 .motto {
   max-width: 660px;
   margin-top: 26px;
-  color: var(--navy);
+  color: var(--title);
   font: 600 clamp(29px, 3.6vw, 42px) / 1.15 "Caveat Text", cursive;
   text-align: center;
   rotate: -3deg;
@@ -1199,7 +1291,7 @@ section {
   cursor: zoom-in;
   font:
     600 14px/1.4 var(--font);
-  color: var(--navy);
+  color: var(--title);
 }
 #zoom span {
   display: flex;
@@ -1218,14 +1310,14 @@ section {
   height: auto;
   /* Rasm kelguncha joyi band turadi, keyin o‘z o‘lchamini oladi: sahifa sakramaydi. */
   aspect-ratio: auto 3/4;
-  background: var(--sand);
+  background: var(--warm);
   border-radius: 14px;
   box-shadow: 0 14px 30px rgba(87, 60, 10, 0.22);
   margin-bottom: 14px;
 }
 figure {
   margin: 0;
-  background: var(--sand);
+  background: var(--warm);
   border-radius: 26px;
   overflow: hidden;
 }
@@ -1280,7 +1372,7 @@ figure {
   display: inline-block;
   padding: 10px 0 2px;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--link);
 }
 .extra {
   padding-top: 0;
@@ -1528,7 +1620,7 @@ dialog .btn {
 .job-document {
   display: inline-block;
   padding: 10px 0;
-  color: var(--blue);
+  color: var(--link);
   font-weight: 700;
 }
 .training {
@@ -1576,8 +1668,8 @@ dialog .btn {
   height: 46px;
   padding: 10px;
   border-radius: 14px;
-  background: var(--sand);
-  color: var(--navy);
+  background: var(--warm);
+  color: var(--title);
 }
 .courses b {
   display: block;
@@ -1592,46 +1684,132 @@ dialog .btn {
   font-size: 15px;
 }
 
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
 .contact .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 4vw, 60px);
+  align-items: center;
 }
-.contact {
-  padding-top: 0;
+.contact-shapes i {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+.contact-shapes i:first-child {
+  left: -210px;
+  bottom: 8%;
+  width: 360px;
+  height: 360px;
+  background: var(--shape);
+}
+.contact-shapes i:nth-child(2) {
+  left: 22px;
+  bottom: 12%;
+  width: 92px;
+  height: 92px;
+  border-radius: 0;
+  background: radial-gradient(circle, var(--link) 1.8px, transparent 2.2px) 0 0 / 18px 18px;
+  opacity: 0.55;
+}
+@media (max-width: 1439px) {
+  .contact-shapes i:nth-child(2) {
+    display: none;
+  }
+}
+.contact-shapes svg {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: clamp(90px, 12vw, 200px);
+  scale: 1 -1;
+}
+/* Rasm faqat aloqa qatorlari yonida bo‘sh joy qolganda chiqadi. */
+.contact-info {
+  position: relative;
+  container-type: inline-size;
+}
+.contact h2 span {
+  position: relative;
+  display: block;
+  width: fit-content;
+  color: var(--link);
+}
+.contact h2 span::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 48%;
+  right: -14%;
+  top: 88%;
+  height: 0.3em;
+  background: var(--gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 15C40 20 80 13 120 6s60-5 80 5C176 7 150 7 122 13 80 22 34 22 0 15z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+.books-art {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 210px;
+}
+@container (min-width: 520px) {
+  .books-art {
+    display: block;
+  }
 }
 .reach {
-  margin-top: 26px;
+  margin-top: 24px;
   display: grid;
-  gap: 4px;
+  gap: 8px;
+  justify-items: start;
 }
 .reach a,
 .reach div {
   display: flex;
-  gap: 14px;
   align-items: center;
-  min-height: 52px;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 48px;
   text-decoration: none;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.reach :is(a, div) > span {
+  padding: 8px 18px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 4px 14px var(--shade);
+  line-height: 1.4;
+}
 @media (hover: hover) {
   .reach a:hover {
-    color: var(--blue);
+    color: var(--link);
+  }
+  .reach a:hover .ic {
+    background: var(--gold);
+    color: #0a1c40;
   }
 }
 .reach .ic {
-  width: 42px;
-  height: 42px;
-  padding: 10px;
+  width: 46px;
+  height: 46px;
+  padding: 12px;
   border-radius: 50%;
-  background: var(--navy);
+  background: var(--fill);
   color: #fff;
 }
 .card-form {
   background: var(--card);
   border: 1px solid var(--line);
+  box-shadow: 0 22px 50px var(--shade);
   border-radius: 26px;
   padding: clamp(22px, 3vw, 36px);
   display: grid;
@@ -1641,6 +1819,33 @@ dialog .btn {
 label {
   font-weight: 600;
   font-size: 15px;
+}
+.card-form label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-form label .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--title);
+}
+/* Yozuvi ikki qatorga tushgan katak yonidagisi bilan bir chiziqda tursin. */
+.card-form label {
+  align-self: end;
+}
+.card-form input {
+  text-overflow: ellipsis;
+}
+.card-form ::placeholder {
+  color: var(--soft);
+  opacity: 0.85;
+}
+.card-form :is(input, select, textarea):focus {
+  border-color: var(--link);
+}
+.card-form .btn {
+  min-height: 54px;
 }
 .full {
   grid-column: 1/-1;
@@ -1653,9 +1858,9 @@ textarea {
   margin-top: 6px;
   min-height: 50px;
   padding: 12px 15px;
-  border: 1.5px solid #cfc3af;
+  border: 1.5px solid var(--field-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--field);
   color: var(--ink);
   font:
     500 16px/1.4 var(--font);
@@ -1664,9 +1869,12 @@ select {
   appearance: none;
   padding-right: 42px;
   text-overflow: ellipsis;
-  background: #fff
+  background: var(--field)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1c40' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     right 13px center / 20px no-repeat;
+}
+:root[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f6fd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 textarea {
   min-height: 112px;
@@ -1677,7 +1885,7 @@ textarea {
   color: var(--soft);
 }
 #msg.bad {
-  color: #a61b1b;
+  color: var(--bad);
   font-weight: 600;
 }
 
@@ -1707,18 +1915,34 @@ footer li a {
   display: inline-block;
   padding: 10px 0;
   font-weight: 600;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  footer li a:hover {
+    color: var(--gold);
+  }
 }
 
-@media (max-width: 1230px) {
+@media (min-width: 1271px) {
+  header .logo {
+    min-width: 165px;
+  }
+  header nav {
+    flex: none;
+    /* Ism, til va rejim tugmalariga doim joy qoladi: uzun menyu ikkinchi qatorga o‘tadi. */
+    max-width: calc(100% - 450px);
+  }
+}
+@media (max-width: 1270px) {
   #menu {
     display: grid;
     place-items: center;
     width: 46px;
     height: 46px;
-    border: 1.5px solid var(--navy);
+    border: 1.5px solid var(--title);
     border-radius: 50%;
     background: none;
-    color: var(--navy);
+    color: var(--title);
     cursor: pointer;
   }
   header .wrap {
@@ -1745,14 +1969,18 @@ footer li a {
     font-size: 17px;
   }
 }
+@media (max-width: 1000px) {
+  .contact .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 860px) {
   .many .about {
     display: flex;
   }
   .two,
   .score .wrap,
-  .uni .head,
-  .contact .wrap {
+  .uni .head {
     grid-template-columns: minmax(0, 1fr);
   }
   .jobs {
@@ -1838,8 +2066,19 @@ footer li a {
     max-width: 7.5em;
   }
   .lang a {
-    min-width: 38px;
+    min-width: 36px;
     padding: 0;
+  }
+  /* Ikkala belgiga joy yo‘q: faqat bosilganda yoqiladigan rejim ko‘rinadi. */
+  .theme {
+    padding: 0;
+  }
+  :root .theme .ic:last-child,
+  :root[data-theme="dark"] .theme .ic:first-child {
+    display: none;
+  }
+  :root[data-theme="dark"] .theme .ic:last-child {
+    display: block;
   }
   #menu {
     flex: none;
@@ -1848,6 +2087,14 @@ footer li a {
   }
   .logo img {
     width: 32px;
+  }
+  .theme .ic {
+    width: 41px;
+    height: 41px;
+  }
+  .reach :is(a, div) > span {
+    padding-inline: 14px;
+    font-size: 15px;
   }
   .cards {
     gap: 12px;
@@ -1963,28 +2210,46 @@ footer li a {
     font-size: 14px;
     padding-inline: 13px;
   }
-  .reach a,
-  .reach div {
-    gap: 10px;
+  .reach :is(a, div) > span {
     font-size: 14px;
   }
+  header .wrap {
+    gap: 6px;
+  }
+  header .lang a {
+    min-width: 30px;
+    font-size: 13px;
+  }
+  #menu {
+    width: 40px;
+    height: 40px;
+  }
+  .theme .ic {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (max-width: 430px) {
   header .logo img {
     display: none;
   }
   header .logo span {
-    font-size: 14px;
+    font-size: clamp(12px, 3.8vw, 15px);
   }
 }
 @media (max-width: 319px) {
   .wrap {
     width: calc(100% - 28px);
   }
-  header .logo span {
+  .reach :is(a, div) > span {
+    padding-inline: 11px;
     font-size: 13px;
   }
-  .lang a {
-    min-width: 30px;
-    font-size: 13px;
+  header .logo img {
+    display: block;
+  }
+  header .logo span {
+    display: none;
   }
 }
 /* Yonga burilgan telefon: balandlik kam, tepa qism joy egallab turmaydi. */
@@ -1999,7 +2264,7 @@ footer li a {
     min-height: 60px;
   }
 }
-@media (max-height: 480px) and (min-width: 480px) and (max-width: 1230px) {
+@media (max-height: 480px) and (min-width: 480px) and (max-width: 1270px) {
   nav.open {
     display: grid;
     grid-template-columns: 1fr 1fr;

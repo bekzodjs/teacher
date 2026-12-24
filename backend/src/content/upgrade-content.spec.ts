@@ -252,3 +252,37 @@ it('sertifikat surati yangi kesilganiga almashadi, admin yuklagani qoladi', () =
   expect(upgraded).toEqual({ cover, items: [{ image: cover }, own] });
   expect(upgradeSection('certificates', upgraded)).toBe(upgraded);
 });
+
+describe('upgradeSection: aloqa', () => {
+  const contact = (title: object) => ({ title, text: {}, subjects: [] });
+
+  it('bir qatorli sarlavhani savoldan keyin ikkiga bo‘ladi', () => {
+    const data = contact({
+      uz: 'O‘qituvchi kerakmi? Gaplashaylik',
+      ru: 'Нужен учитель? Давайте поговорим',
+      en: 'Write to me',
+    });
+    const result = upgradeSection('contact', data);
+    expect(result.title).toEqual({
+      uz: 'O‘qituvchi kerakmi?',
+      ru: 'Нужен учитель?',
+      en: 'Write to me',
+    });
+    expect(result.accent).toEqual({
+      uz: 'Gaplashaylik',
+      ru: 'Давайте поговорим',
+      en: '',
+    });
+    expect(upgradeSection('contact', result)).toBe(result);
+  });
+
+  it('formaning yangi yozuvlarini qo‘shadi, admin yozganiga tegmaydi', () => {
+    const name = { uz: 'Ism', ru: '', en: '' };
+    const result = upgradeSection('ui', { form: { name } });
+    expect(result.form).toMatchObject({
+      name,
+      nameHint: { uz: 'Ismingizni yozing' },
+    });
+    expect(upgradeSection('ui', result)).toBe(result);
+  });
+});

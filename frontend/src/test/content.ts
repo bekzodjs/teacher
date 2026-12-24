@@ -157,6 +157,7 @@ export const makeContent = (): Content => ({
   extra: { sections: [] },
   contact: {
     title: text('Bog‘lanish'),
+    accent: text('Gaplashamiz'),
     text: text('Yozing'),
     subjects: [{ text: text('Ishga taklif') }, { text: text('Savol') }],
   },
@@ -197,6 +198,10 @@ export const makeContent = (): Content => ({
       sent: text('Yuborildi'),
       failed: text('Yuborilmadi'),
       tooMany: text('Juda ko‘p'),
+      nameHint: text('Ismni yozing'),
+      organizationHint: text('Markaz nomi'),
+      contactHint: text('Raqam yozing'),
+      textHint: text('Xabarni yozing'),
     },
   },
 })
