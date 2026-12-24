@@ -1,0 +1,50 @@
+import type { Picture } from '../content'
+import { useContent } from '../content-context'
+import { useLanguage } from '../i18n'
+import { Icon } from './Icon'
+import { OpenDocument } from './OpenDocument'
+
+/** Shundan ko‘p sertifikat tor ustunga sig‘maydi: ro‘yxat butun kenglikni egallaydi. */
+const MANY = 6
+
+export function Certificates({ onOpen }: { onOpen: (picture: Picture) => void }) {
+  const { certificates, ui } = useContent()
+  const { t } = useLanguage()
+  const { cover, coverTitle, coverText, items } = certificates
+  const coverName = t(coverTitle) || t(certificates.title)
+
+  return (
+    <section className="proof" id="sertifikat">
+      <div className={items.length > MANY ? 'wrap many' : 'wrap'}>
+        <div className={cover ? 'certs' : 'certs no-cover'}>
+          {cover && (
+            <div>
+              <button id="zoom" type="button" onClick={() => onOpen({ src: cover, title: coverName })}>
+                <img src={cover} alt={coverName} loading="lazy" />
+                <span>{t(ui.buttons.enlarge)}</span>
+              </button>
+              {t(coverTitle) && <h3>{t(coverTitle)}</h3>}
+              {t(coverText) && <p>{t(coverText)}</p>}
+            </div>
+          )}
+          <div>
+            <h2>{t(certificates.title)}</h2>
+            <ul>
+              {items.map(({ icon, image, link, title, text }, index) => (
+                <li key={index}>
+                  <OpenDocument image={image} link={link} title={t(title)} onOpen={onOpen}>
+                    <Icon name={icon} />
+                    <span>
+                      <b>{t(title)}</b>
+                      <span>{t(text)}</span>
+                    </span>
+                  </OpenDocument>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

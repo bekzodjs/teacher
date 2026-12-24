@@ -1,0 +1,126 @@
+import { DEFAULT_CONTENT } from './default-content.js';
+import {
+  moveOutOfCertificates,
+  upgradeSection,
+  upgradeTexts,
+} from './upgrade-content.js';
+
+type Item = {
+  title: { uz: string };
+  text: { uz: string };
+  details?: { uz: string };
+  topics?: unknown[];
+};
+const defaults = DEFAULT_CONTENT.subjects.items as Item[];
+const old = (uz: string, text = 'Mening izohim'): Item => ({
+  title: { uz },
+  text: { uz: text },
+});
+const itemsOf = (items: Item[]) =>
+  upgradeSubjects({ title: 'Fanlar', items }).items as Item[];
+
+const upgradeSubjects = (data: Record<string, unknown>) =>
+  upgradeSection('subjects', data);
+
+describe('upgradeSection: fanlar', () => {
+  it('eski fanga batafsil qism qo‘shadi, admin yozganiga tegmaydi', () => {
+    const [maths] = itemsOf([old('Matematika')]);
+    expect(maths.text.uz).toBe('Mening izohim');
+    expect(maths.details).toEqual(defaults[0].details);
+    expect(maths.topics).toEqual(defaults[0].topics);
+  });
+
+  it('yetishmagan fanlarni oxiriga qo‘shadi, borini takrorlamaydi', () => {
+    const names = itemsOf([old('Dasturlash'), old('Fizika')]).map(
+      ({ title }) => title.uz,
+    );
+    expect(names.slice(0, 2)).toEqual(['Dasturlash', 'Fizika']);
+    expect(names).toContain('React.js');
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toHaveLength(defaults.length + 1);
+  });
+
+  it('admin o‘zi qo‘shgan fanda batafsil qism bo‘sh turadi', () => {
+    const [physics] = itemsOf([old('Fizika')]);
+    expect(physics).toMatchObject({ details: { uz: '' }, topics: [] });
+  });
+
+  it('yangilangan yoki bo‘sh ro‘yxatga tegmaydi', () => {
+    const data = { items: defaults.slice(0, 2) };
+    expect(upgradeSubjects(data)).toBe(data);
+    const empty = { items: [] };
+    expect(upgradeSubjects(empty)).toBe(empty);
+  });
+});
+
+it('menyuga yangi band qo‘shiladi, admin yozgan nomlar qoladi', () => {
+  const about = { uz: 'Biz', ru: '', en: '' };
+  const { nav } = upgradeSection('ui', { nav: { about } }) as {
+    nav: Record<string, unknown>;
+  };
+  expect(nav.about).toBe(about);
+  expect(Object.keys(nav).sort()).toEqual(
+    Object.keys(DEFAULT_CONTENT.ui.nav as object).sort(),
+  );
+  expect(upgradeSection('ui', DEFAULT_CONTENT.ui)).toBe(DEFAULT_CONTENT.ui);
+});
+
+describe('upgradeTexts', () => {
+  const old = 'Har bir natijaning hujjati bor';
+
+  it('admin tegmagan eski matn yangilanadi', () => {
+    const data = { title: { uz: old, ru: '', en: '' }, cvText: 'x' };
+    expect(upgradeTexts('certificates', data)).toEqual({
+      title: DEFAULT_CONTENT.certificates.title,
+      cvText: 'x',
+    });
+    expect(data.title.uz).toBe(old);
+  });
+
+  it('admin o‘zgartirgan matn va boshqa bo‘limlar qoladi', () => {
+    const data = { title: { uz: 'Hujjatlar', ru: '', en: '' } };
+    expect(upgradeTexts('certificates', data)).toEqual(data);
+    expect(upgradeTexts('contact', data)).toEqual(data);
+  });
+});
+
+describe('moveOutOfCertificates', () => {
+  const title = (uz: string) => ({ title: { uz }, link: `https://${uz}` });
+  const sections = (place: string) => ({
+    certificates: {
+      items: [title('SAT'), title('21-maktabdagi ish')],
+      cvTitle: 'Rezyumem',
+      cvText: 'Matn',
+      photos: ['surat'],
+    },
+    experience: { jobs: [{ place: { uz: place } }] },
+    education: { title: 'Ta’lim' },
+  });
+
+  it('sertifikatlarda faqat sertifikatlar qoladi, qolgani yo‘qolmaydi', () => {
+    const all = moveOutOfCertificates(sections('21-sonli maktab'));
+    expect(all).toEqual({
+      certificates: { items: [title('SAT')] },
+      experience: {
+        jobs: [
+          {
+            place: { uz: '21-sonli maktab' },
+            link: 'https://21-maktabdagi ish',
+          },
+        ],
+        cvTitle: 'Rezyumem',
+        cvText: 'Matn',
+      },
+      education: { title: 'Ta’lim', photos: ['surat'] },
+    });
+    expect(moveOutOfCertificates(all)).toBe(all);
+  });
+
+  it('hujjatning ish joyi topilmasa, hujjat joyida qoladi', () => {
+    const all = moveOutOfCertificates(sections('Boshqa maktab'));
+    expect(all.certificates.items).toHaveLength(2);
+    expect(all.experience.jobs).toEqual([
+      { place: { uz: 'Boshqa maktab' }, link: '' },
+    ]);
+  });
+});

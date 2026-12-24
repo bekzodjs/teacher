@@ -1,0 +1,123 @@
+import { DEFAULT_CONTENT } from './default-content.js';
+
+type Data = Record<string, unknown>;
+type Subject = Record<string, unknown> & { title: { uz: string } };
+
+/**
+ * Avval fanlarda faqat nom va izoh bor edi. O'sha paytda saqlangan ro'yxatga
+ * batafsil matn va mavzularni, so'ng yangi fanlarni qo'shadi.
+ * O'zgartirilgan nom, izoh va rasmlar qoladi. Yangilangan ro'yxatga qayta tegmaydi,
+ * shuning uchun admin o'chirgan fan qaytib chiqmaydi.
+ */
+function upgradeSubjects(data: Data) {
+  const saved = (data.items ?? []) as Subject[];
+  if (!saved.length || saved.some((item) => 'details' in item)) return data;
+
+  const defaults = DEFAULT_CONTENT.subjects.items as Subject[];
+  const sameTitle = (list: Subject[], { title }: Subject) =>
+    list.find((item) => item.title.uz === title.uz);
+  const items = [
+    ...saved.map((item) => {
+      const known = sameTitle(defaults, item);
+      return {
+        ...item,
+        details: known?.details ?? { uz: '', ru: '', en: '' },
+        facts: known?.facts ?? [],
+        topics: known?.topics ?? [],
+        result: known?.result ?? { uz: '', ru: '', en: '' },
+      };
+    }),
+    ...defaults.filter((item) => !sameTitle(saved, item)),
+  ];
+  return { ...data, items: items.slice(0, 30) };
+}
+
+/** Menyuga keyin qo'shilgan bandlar eski yozuvda yo'q. */
+function upgradeUi(data: Data) {
+  const nav = data.nav as Data | undefined;
+  const missing = Object.entries(DEFAULT_CONTENT.ui.nav as Data).filter(
+    ([key]) => nav && !(key in nav),
+  );
+  if (!missing.length) return data;
+  return { ...data, nav: { ...nav, ...Object.fromEntries(missing) } };
+}
+
+/**
+ * Avval sertifikatlar bo'limida rezyume oynasi, bitiruv suratlari va ish joyidan hujjat ham bor edi.
+ * Ularni admin kiritgan holida tajriba va ta'lim bo'limlariga o'tkazadi.
+ */
+export function moveOutOfCertificates(all: Record<string, Data>) {
+  const { cvTitle, cvText, photos, ...certificates } = all.certificates;
+  if (photos === undefined) return all;
+  type Item = { title: { uz: string }; link: string };
+  type Job = { place: { uz: string }; link?: string };
+  const items = certificates.items as Item[];
+  const document = items.find(({ title }) => title.uz === '21-maktabdagi ish');
+  let jobs = (all.experience.jobs as Job[]).map((job) => ({
+    ...job,
+    link: job.link ?? '',
+  }));
+  const school = jobs.find(({ place }) => place.uz.startsWith('21-'));
+  // Ish joyi o'chirilgan bo'lsa, hujjat yo'qolmasin: sertifikatlarda qoladi.
+  const moves = document && school;
+  if (moves)
+    jobs = jobs.map((job) =>
+      job === school ? { ...job, link: document.link } : job,
+    );
+  return {
+    ...all,
+    certificates: {
+      ...certificates,
+      items: moves ? items.filter((item) => item !== document) : items,
+    },
+    experience: { ...all.experience, jobs, cvTitle, cvText },
+    education: { ...all.education, photos },
+  };
+}
+
+/** Avval saqlangan bo'limni hozirgi sxemaga moslaydi. Moslangan bo'limga tegmaydi. */
+export function upgradeSection(key: string, data: Data): Data {
+  if (key === 'subjects') return upgradeSubjects(data);
+  if (key === 'ui') return upgradeUi(data);
+  if (key === 'experience')
+    return {
+      ...data,
+      jobs: (data.jobs as Data[]).map((job) => ({ link: '', ...job })),
+    };
+  return data;
+}
+
+/** Yangi fanlar va rus tilidagi darslar qo'shilgach eskirgan boshlang'ich matnlar. */
+const OLD_TEXTS: [section: string, path: string[], uz: string][] = [
+  [
+    'hero',
+    ['lead'],
+    'Men Bekzod Toxtamuratovman. Maktabda to‘rt o‘quv yili matematika va informatikadan dars berdim. Shu tajribani maktabingiz yoki o‘quv markazingizga olib kelishga tayyorman.',
+  ],
+  [
+    'about',
+    ['text'],
+    'O‘quvchilarimni oliygohga tayyorlayman, o‘z bilimimni ham imtihonlarda sinab ko‘raman. Dasturlashni ham bilaman, shuning uchun informatikani amaliyotga tayanib o‘rgataman.',
+  ],
+  [
+    'scores',
+    ['ielts', 'text'],
+    'IELTS shkalasida 6 ball “competent user”, CEFR bo‘yicha B2 daraja. Matematikadagi 790 bilan kuchli juftlik: SAT masalalari ingliz tilida yoziladi, men ularni o‘zbekcha tushuntirib beraman.',
+  ],
+  ['certificates', ['title'], 'Har bir natijaning hujjati bor'],
+];
+
+/** Admin o'zgartirmagan eski matnni yangisiga almashtiradi, o'zgartirganiga tegmaydi. */
+export function upgradeTexts(key: string, data: Data): Data {
+  const result = structuredClone(data);
+  for (const [section, path, uz] of OLD_TEXTS) {
+    if (section !== key) continue;
+    const last = path.at(-1)!;
+    const parentIn = (from: Data) =>
+      path.slice(0, -1).reduce((part, name) => part[name] as Data, from);
+    const parent = parentIn(result);
+    if ((parent[last] as { uz: string }).uz === uz)
+      parent[last] = parentIn(DEFAULT_CONTENT[key])[last];
+  }
+  return result;
+}

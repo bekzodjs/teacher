@@ -1,0 +1,70 @@
+import { render, renderHook, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { Content } from './content'
+import { ContentProvider, useContent } from './content-context'
+import { LanguageProvider } from './i18n'
+import { makeContent } from './test/content'
+import { fakeServer } from './test/server'
+
+function Page() {
+  return <p id="aloqa">{useContent().person.name}</p>
+}
+const open = (initial: Content | null) =>
+  render(
+    <LanguageProvider initial="uz">
+      <ContentProvider initial={initial}>
+        <Page />
+      </ContentProvider>
+    </LanguageProvider>,
+  )
+
+describe('ContentProvider', () => {
+  it('ma’lumot sahifa bilan kelgan bo‘lsa, serverdan so‘ramaydi', () => {
+    const server = fakeServer({})
+    open(makeContent())
+    expect(screen.getByText('Ali Valiyev')).toBeInTheDocument()
+    expect(document.title).toBe('Ali Valiyev, o‘qituvchi')
+    expect(server.requests()).toEqual([])
+  })
+
+  it('kelmagan bo‘lsa, o‘zi yuklaydi', async () => {
+    fakeServer({ 'GET /api/content': { body: makeContent() } })
+    const { container } = open(null)
+    expect(container.querySelector('[aria-busy]')).toBeInTheDocument()
+    expect(await screen.findByText('Ali Valiyev')).toBeInTheDocument()
+  })
+
+  it('yuklanmasa, xabar beradi va qayta urinsa bo‘ladi', async () => {
+    const { answers } = fakeServer({ 'GET /api/content': { status: 500 } })
+    open(null)
+    expect(await screen.findByText(/Sahifa yuklanmadi/)).toBeInTheDocument()
+    answers['GET /api/content'] = { body: makeContent() }
+    await userEvent.click(screen.getByRole('button', { name: 'Qayta urinish' }))
+    expect(await screen.findByText('Ali Valiyev')).toBeInTheDocument()
+  })
+
+  it('javob kelguncha sahifa yopilsa, hech narsa buzilmaydi', async () => {
+    const errors = vi.spyOn(console, 'error').mockReturnValue()
+    let answer = () => {}
+    fakeServer({
+      'GET /api/content': () => new Promise((resolve) => (answer = () => resolve({ body: makeContent() }))),
+    })
+    const { unmount } = open(null)
+    unmount()
+    answer()
+    await Promise.resolve()
+    expect(errors).not.toHaveBeenCalled()
+  })
+
+  it('#aloqa bilan ochilsa, o‘sha joyga o‘tadi', async () => {
+    window.history.replaceState(null, '', '/#aloqa')
+    open(makeContent())
+    await waitFor(() => expect(Element.prototype.scrollIntoView).toHaveBeenCalledOnce())
+  })
+})
+
+it('useContent providersiz ishlatilsa, tushunarli xato beradi', () => {
+  vi.spyOn(console, 'error').mockReturnValue()
+  expect(() => renderHook(useContent)).toThrow('ContentProvider ichida')
+})

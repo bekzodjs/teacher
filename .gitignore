@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+data
+.env
+coverage
+*.log
+*.tsbuildinfo
+frontend/preview
