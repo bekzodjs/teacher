@@ -1,0 +1,252 @@
+diff --git a/.gitignore b/.gitignore
+--- a/.gitignore
++++ b/.gitignore
+@@ -9 +9,2 @@ coverage
+ frontend/preview
++hosting
+diff --git a/backend/package.json b/backend/package.json
+--- a/backend/package.json
++++ b/backend/package.json
+@@ -32,2 +32,3 @@
+     "compression": "^1.8.2",
++    "mysql2": "^3.27.0",
+     "pg": "^8.23.1",
+diff --git a/backend/src/auth/auth.service.ts b/backend/src/auth/auth.service.ts
+--- a/backend/src/auth/auth.service.ts
++++ b/backend/src/auth/auth.service.ts
+@@ -10,2 +10,4 @@ import {
+   Injectable,
++  Logger,
++  OnApplicationBootstrap,
+   UnauthorizedException,
+@@ -16,2 +18,3 @@ import { AdminSession } from './admin-session.entity.js';
+ import { Admin } from './admin.entity.js';
++import { cleanLogin, MIN_PASSWORD } from './credentials.dto.js';
+ 
+@@ -41,3 +44,3 @@ const NOBODY = await hashPassword(randomBytes(16).toString('hex'));
+ @Injectable()
+-export class AuthService {
++export class AuthService implements OnApplicationBootstrap {
+   constructor(
+@@ -48,2 +51,16 @@ export class AuthService {
+ 
++  /** Terminali yo'q hosting uchun: birinchi login va parol ADMIN_LOGIN, ADMIN_PASSWORD dan olinadi.
++   * Parol qo'yilgan bo'lsa, tegmaydi. */
++  async onApplicationBootstrap() {
++    const { ADMIN_LOGIN: login, ADMIN_PASSWORD: password } = process.env;
++    if (!login || !password || (await this.isReady())) return;
++    if (password.length < MIN_PASSWORD || password.length > 200) {
++      new Logger('Admin').error(
++        `ADMIN_PASSWORD kamida ${MIN_PASSWORD} ta belgi bo'lsin`,
++      );
++      return;
++    }
++    await this.replace(cleanLogin(login), password);
++  }
++
+   /** Login va parol qo'yilganmi? */
+diff --git a/backend/src/database/mysql.ts b/backend/src/database/mysql.ts
+new file mode 100644
+--- /dev/null
++++ b/backend/src/database/mysql.ts
+@@ -0,0 +1,39 @@
++import { type DataSourceOptions, getMetadataArgsStorage } from 'typeorm';
++
++/** "mysql://foydalanuvchi:parol@localhost:3306/baza": MySQL va MariaDB. */
++export const isMysql = (url: string) => /^(mysql|mariadb):\/\//.test(url);
++
++/**
++ * Entity'lardagi PostgreSQL turlarini MySQL tushunadiganiga almashtiradi.
++ * Vaqt UTC da saqlanadi. JSON matn bo'lib turadi: MariaDB da alohida JSON turi yo'q,
++ * TypeORM har yonishda ustunni o'zgargan deb o'ylab, ichidagisini o'chirib yuborardi.
++ */
++function useMysqlTypes() {
++  for (const { options, mode } of getMetadataArgsStorage().columns) {
++    if (options.type === 'timestamptz') {
++      options.type = 'datetime';
++      if (mode === 'regular') options.precision = 3;
++    } else if (options.type === 'json') {
++      options.type = 'longtext';
++      options.transformer = {
++        to: (value: unknown) =>
++          value === undefined ? value : JSON.stringify(value),
++        from: (value: unknown) =>
++          typeof value === 'string' ? (JSON.parse(value) as unknown) : value,
++      };
++    }
++  }
++}
++
++export function mysqlOptions(url: string): DataSourceOptions {
++  useMysqlTypes();
++  return {
++    type: 'mysql',
++    url: url.replace(/^mariadb:/, 'mysql:'),
++    charset: 'utf8mb4',
++    timezone: 'Z',
++    connectTimeout: 5000,
++    // Oddiy hostingda ulanishlar soni cheklangan.
++    poolSize: 5,
++  };
++}
+diff --git a/backend/src/database/open-database.ts b/backend/src/database/open-database.ts
+--- a/backend/src/database/open-database.ts
++++ b/backend/src/database/open-database.ts
+@@ -12,2 +12,3 @@ import { backendDir } from '../paths.js';
+ import { startLocalPostgres } from './local-postgres.js';
++import { isMysql, mysqlOptions } from './mysql.js';
+ import { readOldSqlite } from './old-sqlite.js';
+@@ -19,4 +20,10 @@ export const connect = (url: string) =>
+   new DataSource({
+-    type: 'postgres',
+-    url,
++    ...(isMysql(url)
++      ? mysqlOptions(url)
++      : {
++          type: 'postgres',
++          url,
++          // Baza javob bermasa, mehmon uzoq kutib qolmasin.
++          extra: { connectionTimeoutMillis: 5000 },
++        }),
+     entities: ENTITIES,
+@@ -24,9 +31,18 @@ export const connect = (url: string) =>
+     synchronize: true,
+-    // Baza javob bermasa, mehmon uzoq kutib qolmasin.
+-    extra: { connectionTimeoutMillis: 5000 },
+   }).initialize();
+ 
++/** Parol alohida yozilsa (hosting panelidagi maxfiy maydon), manzilga qo'shiladi: istalgan belgi to'g'ri keladi. */
++export function withPassword(url?: string, password?: string) {
++  if (!url || !password) return url;
++  const full = new URL(url);
++  full.password = encodeURIComponent(password);
++  return full.href;
++}
++
+ /** DATABASE_URL dagi bazaga ulanadi. U yozilmagan bo'lsa, shu kompyuterdagi o'z bazasini yoqadi. */
+ export async function openDatabase(config: ConfigService): Promise<DataSource> {
+-  const url = config.get<string>('DATABASE_URL');
++  const url = withPassword(
++    config.get<string>('DATABASE_URL'),
++    config.get<string>('DATABASE_PASSWORD'),
++  );
+   if (url) return withOldData(await connect(url), config);
+@@ -58,3 +74,3 @@ async function withOldData(database: DataSource, config: ConfigService) {
+   new Logger('Baza').log(
+-    `Eski ma'lumotlar PostgreSQL ga ko'chirildi: ${old.content.length} ta bo'lim, ${old.messages.length} ta xabar`,
++    `Eski ma'lumotlar yangi bazaga ko'chirildi: ${old.content.length} ta bo'lim, ${old.messages.length} ta xabar`,
+   );
+diff --git a/backend/src/database/snapshot.ts b/backend/src/database/snapshot.ts
+--- a/backend/src/database/snapshot.ts
++++ b/backend/src/database/snapshot.ts
+@@ -22,4 +22,4 @@ export type Snapshot = Record<TableName, Row[]>;
+ const NAMES = Object.keys(TABLES) as TableName[];
+-/** PostgreSQL bitta so'rovda 65 535 tadan ortiq qiymat olmaydi. */
+-const CHUNK = 500;
++/** Bitta so'rovga shuncha qator: MySQL juda katta so'rovni qabul qilmaydi. */
++const CHUNK = 50;
+ 
+@@ -38,3 +38,3 @@ export function applySnapshot(database: DataSource, snapshot: Snapshot) {
+   return database.transaction(async (manager) => {
+-    await manager.clear(AdminSession);
++    await deleteAll(manager, AdminSession);
+     for (const name of NAMES) {
+@@ -44,3 +44,3 @@ export function applySnapshot(database: DataSource, snapshot: Snapshot) {
+         .columns.map(({ propertyName }) => propertyName);
+-      await manager.clear(table);
++      await deleteAll(manager, table);
+       for (let from = 0; from < snapshot[name].length; from += CHUNK)
+@@ -60,7 +60,13 @@ export function applySnapshot(database: DataSource, snapshot: Snapshot) {
+ 
+-/** Yangi yozuv nusxadagi eng katta raqamdan keyingisini oladi. */
+-const continueNumbering = (manager: EntityManager, table: TableName) =>
+-  manager.query(
++/** clear() emas: MySQL da u tranzaksiyani yopib qo'yadi, xato chiqsa ma'lumot qaytmay qoladi. */
++const deleteAll = (manager: EntityManager, table: EntityTarget<object>) =>
++  manager.createQueryBuilder().delete().from(table).execute();
++
++/** Yangi yozuv nusxadagi eng katta raqamdan keyingisini oladi. MySQL buni o'zi qiladi. */
++async function continueNumbering(manager: EntityManager, table: TableName) {
++  if (manager.connection.options.type !== 'postgres') return;
++  await manager.query(
+     `SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE(MAX(id), 0) + 1, false) FROM ${table}`,
+   );
++}
+ 
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -9,2 +9,3 @@
+     "build": "npm run build -w frontend && npm run build -w backend",
++    "build:hosting": "npm run build && node server/hosting-yigish.mjs",
+     "start": "npm run start:prod -w backend",
+@@ -18,2 +19,3 @@
+   "devDependencies": {
++    "@vercel/nft": "^1.11.23",
+     "concurrently": "^10.1.0"
+diff --git a/server/hosting-yigish.mjs b/server/hosting-yigish.mjs
+new file mode 100644
+--- /dev/null
++++ b/server/hosting-yigish.mjs
+@@ -0,0 +1,61 @@
++// Oddiy hosting (Plesk, Node.js) uchun tayyor to'plam yasaydi: `npm run build:hosting`.
++// Natija `hosting` papkasida: yig'ilgan sayt va faqat haqiqatan ishlatiladigan paket fayllari.
++// Serverda npm install kerak emas, aks holda uning keshi hosting diskini to'ldirib qo'yadi.
++// Linuxda ishga tushiring: sharp ning Linux nusxasi kerak.
++import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
++import { dirname } from 'node:path';
++import { nodeFileTrace } from '@vercel/nft';
++
++const out = 'hosting';
++rmSync(out, { recursive: true, force: true });
++
++const { fileList } = await nodeFileTrace(
++  [
++    'backend/dist/main.js',
++    'backend/dist/auth/set-admin.js',
++    'backend/dist/database/restore-backup.js',
++    'frontend/dist-ssr/entry-server.js',
++  ],
++  // Hostingda MySQL bor, sayt bilan keladigan PostgreSQL kerak emas.
++  { ignore: ['**/@embedded-postgres/**', '**/*-linuxmusl-*/**'] },
++);
++for (const file of fileList) {
++  mkdirSync(dirname(`${out}/${file}`), { recursive: true });
++  cpSync(file, `${out}/${file}`, { verbatimSymlinks: true });
++}
++cpSync('backend/dist', `${out}/backend/dist`, { recursive: true });
++cpSync('frontend/dist', `${out}/frontend/dist`, { recursive: true });
++
++// Plesk'dagi "Корневая папка" shu bo'sh papka bo'ladi: aks holda Apache sahifalarni sayt o'rniga o'zi beradi.
++mkdirSync(`${out}/public`);
++
++const write = (name, text) => writeFileSync(`${out}/${name}`, text);
++write(
++  'package.json',
++  `${JSON.stringify(
++    {
++      name: 'teacher-hosting',
++      private: true,
++      scripts: {
++        start: 'node app.cjs',
++        admin: 'node backend/dist/auth/set-admin.js',
++        restore: 'node backend/dist/database/restore-backup.js',
++      },
++    },
++    null,
++    2,
++  )}\n`,
++);
++// Passenger (Plesk) faylni require bilan ochadi, sayt esa ES modul: shu fayl ularni ulaydi.
++write(
++  'app.cjs',
++  `process.env.NODE_ENV ??= 'production';
++process.env.TRUST_PROXY ??= '1';
++import('./backend/dist/main.js').catch((error) => {
++  console.error(error);
++  process.exit(1);
++});
++`,
++);
++write('public/.gitkeep', '');
++write('.gitignore', '/backend/data\n/backend/.env\n/tmp\n');
