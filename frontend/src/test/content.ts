@@ -103,13 +103,6 @@ export const makeContent = (): Content => ({
     },
     others: [],
   },
-  reviews: {
-    title: text('O‘quvchilar fikri'),
-    text: text('Fikrlar matni'),
-    items: [],
-    formTitle: text('Fikringizni yozing'),
-    formText: text('Bir necha gap'),
-  },
   education: {
     title: text('Ta’limim'),
     languages: text('o‘zbek, ingliz'),
@@ -182,7 +175,6 @@ export const makeContent = (): Content => ({
       subjects: text('Fanlar'),
       methods: text('Metodlar'),
       scores: text('Natijalar'),
-      reviews: text('Fikrlar'),
       education: text('Ta’lim'),
       experience: text('Tajriba'),
       certificates: text('Sertifikatlar'),

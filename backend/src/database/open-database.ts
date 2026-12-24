@@ -9,20 +9,12 @@ import { ContentVersion } from '../content/content-version.entity.js';
 import { ContentSection } from '../content/content.entity.js';
 import { Message } from '../messages/message.entity.js';
 import { backendDir } from '../paths.js';
-import { NewReview } from '../reviews/new-review.entity.js';
 import { startLocalPostgres } from './local-postgres.js';
 import { isMysql, mysqlOptions, useUtc } from './mysql.js';
 import { readOldSqlite } from './old-sqlite.js';
 import { applySnapshot, isEmpty } from './snapshot.js';
 
-const ENTITIES = [
-  Admin,
-  AdminSession,
-  Message,
-  NewReview,
-  ContentSection,
-  ContentVersion,
-];
+const ENTITIES = [Admin, AdminSession, Message, ContentSection, ContentVersion];
 
 export const connect = async (url: string) => {
   const database = new DataSource({

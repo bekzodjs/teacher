@@ -39,7 +39,6 @@ Saytdagi matnlar, rasmlar, sertifikatlar, ish joylari, o‘qish joylari, ballar,
 - Yangi bo‘lim kerak bo‘lsa, “Qo‘shimcha bo‘limlar”dan qo‘shing.
 - Har bir fanning o‘z sahifasi bor: `/fan/react-js`, ruscha `/ru/fan/react-js`. Manzil fan nomidan yasaladi. “Batafsil matn” va mavzular bo‘sh bo‘lsa, sahifa ochilmaydi.
 - Dars metodlarining ham sahifalari bor: `/metod/klaster`, ruscha `/ru/metod/klaster`.
-- O‘quvchilar fikri: `/fikr` havolasini o‘quvchilaringizga yuboring. Yozilgani “Kelgan fikrlar”ga tushadi va “Saytga chiqarish” bosilgandan keyin saytda chiqadi. Birorta fikr bo‘lmasa, bo‘lim saytda ko‘rinmaydi.
 - Katta rasm yuklasangiz ham bo‘ladi: server uning har ekranga mos kichik nusxasini o‘zi yasaydi (`backend/data/rasm-kesh`).
 - Bo‘limdagi “Avvalgi holatlar” tugmasi saqlangan o‘zgarishni ortga qaytaradi. Har bo‘limning oxirgi 30 ta holati saqlanadi.
 

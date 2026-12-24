@@ -7,7 +7,6 @@ import { Admin } from '../auth/admin.entity.js';
 import { ContentVersion } from '../content/content-version.entity.js';
 import { ContentSection } from '../content/content.entity.js';
 import { Message } from '../messages/message.entity.js';
-import { NewReview } from '../reviews/new-review.entity.js';
 
 type Row = Record<string, unknown>;
 /** Nusxaga tushadigan jadvallar. Ochiq seanslar tushmaydi: tiklangach qayta kiriladi. */
@@ -16,7 +15,6 @@ const TABLES = {
   content: ContentSection,
   content_versions: ContentVersion,
   messages: Message,
-  new_reviews: NewReview,
 } satisfies Record<string, EntityTarget<object>>;
 export type TableName = keyof typeof TABLES;
 export type Snapshot = Record<TableName, Row[]>;
@@ -57,7 +55,6 @@ export function applySnapshot(database: DataSource, snapshot: Snapshot) {
     }
     await continueNumbering(manager, 'messages');
     await continueNumbering(manager, 'content_versions');
-    await continueNumbering(manager, 'new_reviews');
   });
 }
 
@@ -85,11 +82,7 @@ export async function saveSnapshot(path: string, snapshot: Snapshot) {
 
 export async function loadSnapshot(path: string): Promise<Snapshot> {
   const text = await promisify(gunzip)(await readFile(path));
-  // Fikrlar jadvali paydo bo'lishidan oldingi nusxada u yo'q.
-  const snapshot = {
-    new_reviews: [],
-    ...(JSON.parse(text.toString()) as Omit<Snapshot, 'new_reviews'>),
-  } as Snapshot;
+  const snapshot = JSON.parse(text.toString()) as Snapshot;
   if (!NAMES.every((name) => Array.isArray(snapshot[name])))
     throw new Error(`Bu saytning zaxira nusxasi emas: ${path}`);
   return snapshot;

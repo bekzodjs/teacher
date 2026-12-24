@@ -54,8 +54,6 @@ export type University = {
   credit: { author: string; source: string; license: string; licenseUrl: string }
 }
 type OtherScore = { name: Text; score: string; max: string; text: Text; image: string; link: string }
-/** Tasdiqlangan fikr. Rasmi, boshlanishi va natijasi bo‘lmasligi mumkin. */
-export type Review = { name: string; about: Text; start: Text; result: Text; text: Text; image: string }
 type ExtraSection = {
   title: Text
   text: Text
@@ -130,12 +128,11 @@ export type Content = {
     motto: Text
     items: Certificate[]
   }
-  reviews: { title: Text; text: Text; items: Review[]; formTitle: Text; formText: Text }
   extra: { sections: ExtraSection[] }
   contact: { title: Text; accent: Text; text: Text; subjects: { text: Text }[] }
   seo: { title: Text; description: Text; image: string; siteUrl: string; google: string; yandex: string }
   ui: {
-    nav: Record<'about' | 'subjects' | 'methods' | 'scores' | 'reviews' | 'education' | 'experience' | 'certificates' | 'contact', Text>
+    nav: Record<'about' | 'subjects' | 'methods' | 'scores' | 'education' | 'experience' | 'certificates' | 'contact', Text>
     buttons: Record<'invite' | 'downloadCv' | 'enlarge' | 'open' | 'close', Text>
     form: Record<
       | 'name'

@@ -10,6 +10,9 @@
   background: var(--navy);
   color: #fff;
 }
+.path .cv h2 {
+  margin-bottom: 0;
+}
 .cv p {
   margin-top: 6px;
   color: #ccd8ee;

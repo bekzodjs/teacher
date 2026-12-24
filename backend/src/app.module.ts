@@ -10,7 +10,6 @@ import { openDatabase } from './database/open-database.js';
 import { MessagesModule } from './messages/messages.module.js';
 import { PagesModule } from './pages/pages.module.js';
 import { backendDir } from './paths.js';
-import { ReviewsModule } from './reviews/reviews.module.js';
 
 @Module({
   imports: [
@@ -34,7 +33,6 @@ import { ReviewsModule } from './reviews/reviews.module.js';
     ContentModule,
     BackupModule,
     MessagesModule,
-    ReviewsModule,
     PagesModule,
   ],
 })

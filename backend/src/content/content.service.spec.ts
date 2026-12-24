@@ -73,7 +73,7 @@ describe('ContentService', () => {
     expect(versions.map(({ data }) => data)).toEqual([old]);
   });
 
-  it('fikrlar bo‘limi paydo bo‘lganda Vue.js bir marta qo‘shiladi, o‘chirilsa qaytmaydi', async () => {
+  it('Vue.js avvalgi ro‘yxatga bir marta qo‘shiladi, o‘chirilsa qaytmaydi', async () => {
     const withoutVue = (
       DEFAULT_CONTENT.subjects.items as { art: string }[]
     ).filter(({ art }) => art !== 'vue');
@@ -91,6 +91,21 @@ describe('ContentService', () => {
     await service.update('subjects', saved);
     await service.onModuleInit();
     expect(await arts()).not.toContain('vue');
+  });
+
+  it('olib tashlangan bo‘lim bazada qolsa ham saytga chiqmaydi, Vue.js qaytib qo‘shilmaydi', async () => {
+    const sections = database.getRepository(ContentSection);
+    const saved = { ...DEFAULT_CONTENT.subjects, items: [] };
+    await sections.save([
+      { key: 'reviews', data: { items: [] } },
+      { key: 'subjects', data: saved },
+    ]);
+    await service.onModuleInit();
+    expect(await service.findAll()).toEqual({
+      ...DEFAULT_CONTENT,
+      subjects: saved,
+    });
+    expect(await sections.existsBy({ key: 'reviews' })).toBe(true);
   });
 
   it('baza to‘xtab qolsa, oxirgi o‘qilgan ma’lumotni beradi', async () => {

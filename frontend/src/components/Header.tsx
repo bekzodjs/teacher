@@ -7,7 +7,7 @@ import { HomeLink, isNewTab } from './SiteLink'
 import { ThemeSwitch } from './ThemeSwitch'
 
 export function Header() {
-  const { experience, methods, reviews, subjects, ui } = useContent()
+  const { experience, methods, subjects, ui } = useContent()
   const { lang, page, setLang, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
@@ -31,7 +31,6 @@ export function Header() {
     ...(subjects.items.length ? [{ id: 'fanlar', label: ui.nav.subjects }] : []),
     ...(methods.items.length ? [{ id: 'metodlar', label: ui.nav.methods }] : []),
     { id: 'natija', label: ui.nav.scores },
-    ...(reviews.items.length ? [{ id: 'fikrlar', label: ui.nav.reviews }] : []),
     { id: 'talim', label: ui.nav.education },
     ...(experience.jobs.length ? [{ id: 'tajriba', label: ui.nav.experience }] : []),
     { id: 'sertifikat', label: ui.nav.certificates },

@@ -403,36 +403,6 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
-    key: 'reviews',
-    label: 'O‘quvchilar fikri',
-    fields: [
-      line('title', 'Sarlavha', 70),
-      paragraph('text', 'Matn', 250),
-      list(
-        'items',
-        'Fikrlar',
-        'fikr',
-        60,
-        [
-          text('name', 'Ismi', 60),
-          line('about', 'Kim', 60, {
-            required: false,
-            help: 'Masalan: 11-sinf o‘quvchisi yoki talaba.',
-          }),
-          line('start', 'Nimadan boshlagan', 60, { required: false }),
-          line('result', 'Qanday natijaga chiqqan', 60, { required: false }),
-          paragraph('text', 'Fikri', 1000, { required: true }),
-          image('image', 'Rasmi', {
-            help: 'Shart emas. O‘quvchi 18 yoshga to‘lmagan bo‘lsa, ota-onasidan ruxsat oling.',
-          }),
-        ],
-        'Birinchi fikr katta ko‘rinishda chiqadi. Ro‘yxat bo‘sh bo‘lsa, bo‘lim saytda ko‘rinmaydi.',
-      ),
-      line('formTitle', 'Fikr yozish sahifasi: sarlavha', 70),
-      paragraph('formText', 'Fikr yozish sahifasi: matn', 300),
-    ],
-  },
-  {
     key: 'education',
     label: 'Ta’lim',
     fields: [
@@ -593,7 +563,6 @@ export const SECTIONS: Section[] = [
         line('subjects', 'Fanlar', 20),
         line('methods', 'Metodlar', 20),
         line('scores', 'Natijalar', 20),
-        line('reviews', 'O‘quvchilar fikri', 20),
         line('education', 'Ta’lim', 20),
         line('experience', 'Tajriba', 20),
         line('certificates', 'Sertifikatlar', 20),

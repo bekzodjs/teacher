@@ -28,11 +28,8 @@ export const scriptJson = (data: unknown) => JSON.stringify(data).replace(/</g, 
 /** Google va Yandex butun `<meta>` tegini beradi. Undan faqat kodni olamiz. */
 const verificationCode = (tag: string) => /content="([^"]+)"/.exec(tag)?.[1] ?? tag
 
-export function pageTitle(content: Content, page: string | null, t: (text: Text) => string) {
-  const found = findPage(content, page)
-  if (!found) return t(content.seo.title)
-  return `${t(found.item?.title ?? content.reviews.formTitle)}, ${content.person.name}`
-}
+export const pageTitle = ({ person }: Content, { title }: Subject | Method, t: (text: Text) => string) =>
+  `${t(title)}, ${person.name}`
 
 /** Sahifaning <head> qismidagi qidiruv tizimlari va ijtimoiy tarmoqlar o‘qiydigan teglar. */
 export function seoHead(content: Content, lang: Lang, origin: string, page: string | null = null): string {
@@ -40,16 +37,15 @@ export function seoHead(content: Content, lang: Lang, origin: string, page: stri
   const t = (text: Text) => translate(text, lang)
   const found = findPage(content, page)
   const item = found?.item
-  const isReview = found?.kind === 'fikr'
-  const title = pageTitle(content, page, t)
-  const description = item ? t(item.text) || t(item.details) : t(isReview ? content.reviews.formText : seo.description)
+  const title = item ? pageTitle(content, item, t) : t(seo.title)
+  const description = item ? t(item.text) || t(item.details) : t(seo.description)
   const address = (item: Lang) => origin + addressOf({ lang: item, page })
   const url = address(lang)
   const image = new URL(seo.image, origin).href
 
   const structuredData = () => {
     if (found?.kind === 'fan') return course(content, found.item, lang, origin, url)
-    if (found?.kind === 'metod') return article(content, found.item, lang, origin, url)
+    if (found) return article(content, found.item, lang, origin, url)
     return profile(content, lang, origin, url)
   }
   const meta = (attribute: 'name' | 'property', key: string, value: string) =>
@@ -58,11 +54,10 @@ export function seoHead(content: Content, lang: Lang, origin: string, page: stri
   return [
     `<title>${escapeHtml(title)}</title>`,
     meta('name', 'description', description),
-    isReview && meta('name', 'robots', 'noindex'),
     `<link rel="canonical" href="${url}">`,
     ...LANGS.map((item) => `<link rel="alternate" hreflang="${item}" href="${address(item)}">`),
     `<link rel="alternate" hreflang="x-default" href="${address('uz')}">`,
-    meta('property', 'og:type', found ? (found.kind === 'metod' ? 'article' : 'website') : 'profile'),
+    meta('property', 'og:type', item ? (found.kind === 'metod' ? 'article' : 'website') : 'profile'),
     meta('property', 'og:site_name', person.name),
     meta('property', 'og:title', title),
     meta('property', 'og:description', description),
@@ -78,8 +73,8 @@ export function seoHead(content: Content, lang: Lang, origin: string, page: stri
     ...FONTS[lang].map(
       (name) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${name}.woff2" crossorigin>`,
     ),
-    !found && preloadImage(person.portrait),
-    !isReview && `<script type="application/ld+json">${scriptJson(structuredData())}</script>`,
+    !item && preloadImage(person.portrait),
+    `<script type="application/ld+json">${scriptJson(structuredData())}</script>`,
   ]
     .filter(Boolean)
     .join('\n    ')

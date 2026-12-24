@@ -11,8 +11,6 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { MethodPage } from './components/MethodPage'
 import { Methods } from './components/Methods'
-import { ReviewPage } from './components/ReviewPage'
-import { Reviews } from './components/Reviews'
 import { Scores } from './components/Scores'
 import { SubjectPage } from './components/SubjectPage'
 import type { Content, Picture } from './content'
@@ -43,8 +41,7 @@ function Page() {
 
   // `key`: bir sahifadan boshqasiga o‘tilganda jonli misol boshidan boshlanadi.
   if (found?.kind === 'fan') return <SubjectPage key={page} subject={found.item} />
-  if (found?.kind === 'metod') return <MethodPage key={page} method={found.item} />
-  if (found) return <ReviewPage />
+  if (found) return <MethodPage key={page} method={found.item} />
   return (
     <>
       <main id="bosh">
@@ -52,7 +49,6 @@ function Page() {
         <About onOpen={setPicture} />
         <Methods />
         <Scores onOpen={setPicture} />
-        <Reviews />
         <Education onOpen={setPicture} />
         <Experience />
         <Certificates onOpen={setPicture} />

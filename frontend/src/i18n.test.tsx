@@ -12,8 +12,6 @@ describe('manzil', () => {
     ['/rus', 'uz', null],
     ['/fan/react-js', 'uz', 'fan/react-js'],
     ['/ru/metod/b-b-b', 'ru', 'metod/b-b-b'],
-    ['/en/fikr', 'en', 'fikr'],
-    ['/fikr/boshqa', 'uz', null],
     ['/boshqa/react-js', 'uz', null],
     ['/en/fan/react-js/', 'en', 'fan/react-js'],
     ['/ru/fan/%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0', 'ru', 'fan/физика'],
@@ -23,7 +21,7 @@ describe('manzil', () => {
   })
 
   it('addressOf teskarisini qiladi', () => {
-    for (const path of ['/', '/en', '/fan/css', '/en/metod/klaster', '/ru/fikr', '/ru/fan/%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0'])
+    for (const path of ['/', '/en', '/fan/css', '/en/metod/klaster', '/ru/fan/%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0'])
       expect(addressOf(placeOf(path))).toBe(path)
   })
 })

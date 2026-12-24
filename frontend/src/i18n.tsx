@@ -8,7 +8,7 @@ export type Text = Record<Lang, string>
 /** Har til o‘z manzilida turadi. backend/src/pages/pages.controller.ts dagi manzillar bilan bir xil. */
 const LANG_PATHS: Record<Lang, string> = { uz: '/', ru: '/ru', en: '/en' }
 
-/** `page` ochilgan sahifa: "fan/react-js", "metod/klaster" yoki "fikr". Bosh sahifada null. */
+/** `page` ochilgan sahifa: "fan/react-js" yoki "metod/klaster". Bosh sahifada null. */
 export type Place = { lang: Lang; page: string | null }
 
 /** Bosh sahifa: "/ru", fan sahifasi: "/ru/fan/react-js". */
@@ -16,7 +16,7 @@ export const addressOf = ({ lang, page }: Place) =>
   page === null ? LANG_PATHS[lang] : `${LANG_PATHS[lang].replace(/\/$/, '')}/${encodeURI(page)}`
 
 export function placeOf(path: string): Place {
-  const [, lang, page] = /^\/(?:(ru|en)(?=\/|$))?\/?(?:((?:fan|metod)\/[^/]+|fikr)\/?)?$/.exec(path) ?? []
+  const [, lang, page] = /^\/(?:(ru|en)(?=\/|$))?\/?(?:((?:fan|metod)\/[^/]+)\/?)?$/.exec(path) ?? []
   try {
     return { lang: (lang as Lang) ?? 'uz', page: page ? decodeURIComponent(page) : null }
   } catch {

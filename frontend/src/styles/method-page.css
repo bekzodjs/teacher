@@ -85,6 +85,12 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 16px;
 }
+/* To‘rt qadam planshetda 3+1 emas, 2+2 turadi. */
+@media (min-width: 737px) and (max-width: 1060px) {
+  .steps:has(> :last-child:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 /* Ikki ustunda yolg‘iz qolgan katak butun qatorni egallaydi. */
 @media (max-width: 919px) {
   .examples > :last-child:nth-child(odd) {

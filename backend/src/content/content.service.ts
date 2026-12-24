@@ -23,6 +23,8 @@ import { cleanFields, type Errors } from './validate-content.js';
 
 /** Har bo'limning shuncha oxirgi holati saqlanadi, eskilari o'chadi. */
 const KEEP_VERSIONS = 30;
+/** Bo'lim emas, bir martalik ish bajarilganining belgisi. Saytga va panelga chiqmaydi. */
+const VUE_ADDED = 'vue-added';
 
 @Injectable()
 export class ContentService implements OnModuleInit {
@@ -51,8 +53,8 @@ export class ContentService implements OnModuleInit {
     );
     // Matnlar faqat bir marta, fanlar yangilanganda almashadi.
     const isOld = hasOldSubjects(all.subjects);
-    // Fikrlar bo'limi Vue.js bilan birga paydo bo'lgan: u bazada yo'q bo'lsa, bu versiya birinchi marta ochilyapti.
-    const isFirstStart = !saved.has('reviews');
+    // Vue.js faqat bir marta qo'shiladi. Avvalgi versiya buni 'reviews' yozuvi bilan belgilagan.
+    const isVueAdded = saved.has(VUE_ADDED) || saved.has('reviews');
     for (const [key, data] of Object.entries(moveOutOfCertificates(all))) {
       const upgraded = upgradeSection(
         key,
@@ -60,9 +62,10 @@ export class ContentService implements OnModuleInit {
       );
       await this.replace(
         key,
-        key === 'subjects' && isFirstStart ? addVue(upgraded) : upgraded,
+        key === 'subjects' && !isVueAdded ? addVue(upgraded) : upgraded,
       );
     }
+    if (!isVueAdded) await this.sections.save({ key: VUE_ADDED, data: {} });
   }
 
   /** Baza bir muddat javob bermasa, sayt o'chib qolmaydi: oxirgi o'qilgan ma'lumot ko'rsatiladi. */
@@ -76,7 +79,9 @@ export class ContentService implements OnModuleInit {
     const saved = this.lastRead;
     // Keyinchalik sxemaga maydon qo'shilsa, eski yozuvda u boshlang'ich qiymat bilan chiqadi.
     return Object.fromEntries(
-      saved.map(({ key, data }) => [key, { ...DEFAULT_CONTENT[key], ...data }]),
+      saved
+        .filter(({ key }) => key in DEFAULT_CONTENT)
+        .map(({ key, data }) => [key, { ...DEFAULT_CONTENT[key], ...data }]),
     );
   }
 

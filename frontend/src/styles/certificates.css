@@ -367,10 +367,10 @@ dialog .btn {
 }
 @media (max-width: 1300px) {
   .proof {
-    padding-bottom: 130px;
+    padding-bottom: 104px;
   }
   .proof-wave {
-    width: 21vw;
+    width: 17vw;
   }
 }
 @media (max-width: 767px) {
@@ -386,10 +386,10 @@ dialog .btn {
     border: 0;
   }
   .proof {
-    padding-bottom: 170px;
+    padding-bottom: 104px;
   }
   .proof-wave {
-    width: 190px;
+    width: 132px;
   }
   .certs li > * {
     gap: 14px;

@@ -7,10 +7,6 @@
     /* Ism, til va rejim tugmalariga doim joy qoladi: uzun menyu ikkinchi qatorga o‘tadi. */
     max-width: calc(100% - 450px);
   }
-  /* “Fikrlar” chiqqanda to‘qqizta band ham bir qatorda qoladi. */
-  nav:has(a:nth-child(9)) {
-    column-gap: 12px;
-  }
 }
 @media (max-width: 1270px) {
   #menu {
@@ -53,9 +49,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Aloqa qatorlari tor, formaga esa ko‘proq joy kerak: kataklardagi yozuv kesilmaydi. */
+@media (min-width: 1001px) {
+  .contact .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+}
+@media (min-width: 1001px) and (max-width: 1270px) {
+  .contact .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.54fr);
+    gap: 28px;
+  }
+}
 @media (max-width: 860px) {
   .many .about {
     display: flex;
+    align-items: flex-start;
   }
   .two,
   .score .wrap,
@@ -108,6 +117,17 @@
     padding: 12px 18px;
   }
 }
+/* Uchta surat bitta qatorda qoladi, uchinchisi yolg‘iz tushib ketmaydi. */
+@media (min-width: 470px) and (max-width: 699px) {
+  .training .gallery {
+    --gap: 12px;
+    --smallest: 130px;
+  }
+  .training figcaption {
+    padding: 11px 13px 13px;
+    font-size: 14px;
+  }
+}
 @media (max-width: 699px) {
   .hero .wrap {
     grid-template-columns: minmax(0, 1fr);
@@ -130,6 +150,11 @@
     max-width: 560px;
     width: 100%;
     margin: auto;
+  }
+}
+@media (max-width: 660px) {
+  .card-form {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 520px) {
@@ -220,9 +245,6 @@
   .about .face {
     width: 124px;
   }
-  .card-form {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .report {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -257,6 +279,9 @@
   }
 }
 @media (max-width: 374px) {
+  .card-form ::placeholder {
+    font-size: 14px;
+  }
   .btn {
     gap: 8px;
     padding-inline: 15px;
@@ -282,6 +307,12 @@
     top: calc(100% - 58px);
     padding: 9px 14px;
     font-size: 13px;
+  }
+  footer ul {
+    column-gap: 14px;
+  }
+  footer li a {
+    font-size: 14px;
   }
   .about .top {
     flex-direction: column;
@@ -390,6 +421,22 @@
   display: none;
 }
 @media (max-width: 359px) {
+  .card-form {
+    padding-inline: 16px;
+  }
+  .card-form :is(input, select) {
+    padding-left: 12px;
+  }
+  .card-form select {
+    padding-right: 34px;
+    background-position-x: calc(100% - 9px);
+  }
+  .card-form input {
+    padding-right: 8px;
+  }
+  .card-form ::placeholder {
+    font-size: 13.5px;
+  }
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }
