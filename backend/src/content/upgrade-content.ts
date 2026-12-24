@@ -244,7 +244,10 @@ const MOVED_IMAGES: Record<string, string> = {
   '/images/ielts-ballar.png': '/images/sertifikatlar/ielts-ballar.webp',
   '/images/milliy-logo.jpg': '/images/logolar/milliy-logo.webp',
   '/images/tatu-logo.jpg': '/images/logolar/tatu-logo.webp',
-  '/images/najot-talim-logo.png': '/images/logolar/najot-talim-logo.webp',
+  // Najot Ta'lim o'zining yangi belgisiga o'tgan.
+  '/images/logolar/najot-talim-logo.webp':
+    '/images/logolar/najot-talim-belgisi.webp',
+  '/images/najot-talim-logo.png': '/images/logolar/najot-talim-belgisi.webp',
 };
 
 /** Bo'limning istalgan joyidagi eski rasm manzilini yangisiga almashtiradi. O'zgarmasa, o'zini qaytaradi. */

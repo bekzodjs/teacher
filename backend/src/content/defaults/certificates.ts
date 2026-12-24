@@ -17,7 +17,7 @@ export const CERTIFICATES = {
     'Курс “Bootcamp Full Stack (NodeJS + VueJS)” в центре Najot Ta’lim успешно завершён. Дата сертификата: 7 сентября 2024 года.',
     'I completed the Bootcamp Full Stack (NodeJS + VueJS) course at the Najot Ta’lim centre. Certificate dated 7 September 2024.',
   ),
-  coverLogo: '/images/logolar/najot-talim-logo.webp',
+  coverLogo: '/images/logolar/najot-talim-belgisi.webp',
   motto: t(
     'Bilim muvaffaqiyat kalitidir!',
     'Знание – ключ к успеху!',
