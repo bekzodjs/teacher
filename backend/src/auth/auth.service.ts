@@ -8,12 +8,15 @@ import { promisify } from 'node:util';
 import {
   ConflictException,
   Injectable,
+  Logger,
+  OnApplicationBootstrap,
   UnauthorizedException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LessThan, MoreThan, Repository } from 'typeorm';
 import { AdminSession } from './admin-session.entity.js';
 import { Admin } from './admin.entity.js';
+import { cleanLogin, MIN_PASSWORD } from './credentials.dto.js';
 
 const scrypt = promisify<string, string, number, Buffer>(scryptCallback);
 const ADMIN_ID = 1;
@@ -39,12 +42,26 @@ async function isPassword(password: string, saved: string) {
 const NOBODY = await hashPassword(randomBytes(16).toString('hex'));
 
 @Injectable()
-export class AuthService {
+export class AuthService implements OnApplicationBootstrap {
   constructor(
     @InjectRepository(Admin) private readonly admins: Repository<Admin>,
     @InjectRepository(AdminSession)
     private readonly sessions: Repository<AdminSession>,
   ) {}
+
+  /** Terminali yo'q hosting uchun: birinchi login va parol ADMIN_LOGIN, ADMIN_PASSWORD dan olinadi.
+   * Parol qo'yilgan bo'lsa, tegmaydi. */
+  async onApplicationBootstrap() {
+    const { ADMIN_LOGIN: login, ADMIN_PASSWORD: password } = process.env;
+    if (!login || !password || (await this.isReady())) return;
+    if (password.length < MIN_PASSWORD || password.length > 200) {
+      new Logger('Admin').error(
+        `ADMIN_PASSWORD kamida ${MIN_PASSWORD} ta belgi bo'lsin`,
+      );
+      return;
+    }
+    await this.replace(cleanLogin(login), password);
+  }
 
   /** Login va parol qo'yilganmi? */
   isReady() {
