@@ -15,6 +15,19 @@ export type Message = Omit<NewMessage, 'website'> & {
   createdAt: string
 }
 
+export type NewReview = {
+  name: string
+  start: string
+  result: string
+  text: string
+  contact: string
+  agreed: boolean
+  website: string
+}
+
+/** O‘quvchi yuborgan, saytga hali chiqmagan fikr. */
+export type PendingReview = Omit<NewReview, 'agreed' | 'website'> & { id: number; createdAt: string }
+
 export type FieldErrors = Record<string, string>
 
 export class ApiError extends Error {
@@ -124,4 +137,21 @@ export async function setMessageRead(token: string, id: number, isRead: boolean)
 
 export async function deleteMessage(token: string, id: number): Promise<void> {
   await request(`/messages/${id}`, { method: 'DELETE', headers: auth(token) })
+}
+
+export async function sendReview(review: NewReview): Promise<void> {
+  await request('/reviews', { method: 'POST', headers: json, body: JSON.stringify(review) })
+}
+
+export async function fetchReviews(token: string): Promise<PendingReview[]> {
+  return (await request('/reviews', { headers: auth(token) })).json()
+}
+
+/** Fikrni saytga chiqaradi va "O‘quvchilar fikri" bo‘limining yangi holatini qaytaradi. */
+export async function approveReview<Data>(token: string, id: number): Promise<Data> {
+  return (await request(`/reviews/${id}/approve`, { method: 'POST', headers: auth(token) })).json()
+}
+
+export async function deleteReview(token: string, id: number): Promise<void> {
+  await request(`/reviews/${id}`, { method: 'DELETE', headers: auth(token) })
 }

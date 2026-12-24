@@ -1,4 +1,3 @@
-import { Transform } from 'class-transformer';
 import {
   IsBoolean,
   IsNotEmpty,
@@ -6,11 +5,7 @@ import {
   IsString,
   MaxLength,
 } from 'class-validator';
-
-const Trim = () =>
-  Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  );
+import { Trim } from '../trim.js';
 
 export class CreateMessageDto {
   @Trim()

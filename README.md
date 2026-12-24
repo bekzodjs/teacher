@@ -1,7 +1,7 @@
 # Bekzod Toxtamuratov: o‘qituvchi sayti
 
 - `frontend`: React, TypeScript va Vite
-- `backend`: NestJS, TypeORM va PostgreSQL
+- `backend`: NestJS, TypeORM va PostgreSQL (serverda MySQL)
 
 ## Ishga tushirish
 
@@ -39,6 +39,7 @@ Saytdagi matnlar, rasmlar, sertifikatlar, ish joylari, o‘qish joylari, ballar,
 - Yangi bo‘lim kerak bo‘lsa, “Qo‘shimcha bo‘limlar”dan qo‘shing.
 - Har bir fanning o‘z sahifasi bor: `/fan/react-js`, ruscha `/ru/fan/react-js`. Manzil fan nomidan yasaladi. “Batafsil matn” va mavzular bo‘sh bo‘lsa, sahifa ochilmaydi.
 - Dars metodlarining ham sahifalari bor: `/metod/klaster`, ruscha `/ru/metod/klaster`.
+- O‘quvchilar fikri: `/fikr` havolasini o‘quvchilaringizga yuboring. Yozilgani “Kelgan fikrlar”ga tushadi va “Saytga chiqarish” bosilgandan keyin saytda chiqadi. Birorta fikr bo‘lmasa, bo‘lim saytda ko‘rinmaydi.
 - Katta rasm yuklasangiz ham bo‘ladi: server uning har ekranga mos kichik nusxasini o‘zi yasaydi (`backend/data/rasm-kesh`).
 - Bo‘limdagi “Avvalgi holatlar” tugmasi saqlangan o‘zgarishni ortga qaytaradi. Har bo‘limning oxirgi 30 ta holati saqlanadi.
 
@@ -65,9 +66,13 @@ Disk buzilsa ham ma’lumot qolishi uchun `backend/.env` ga boshqa disk yoki Goo
 
 Nusxadan tiklash uchun Windowsda `Nusxadan tiklash.bat` faylini ikki marta bosing yoki terminalda `npm run restore` yozing, keyin ro‘yxatdan nusxani tanlang. Tiklashdan oldin hozirgi holatdan ham nusxa olinadi. Avvalgi `sayt-….db` nusxalari ham ro‘yxatda chiqadi.
 
-## Serverga qo‘yish (Eskiz VPS)
+## Serverni yangilash (teacher.bekzodjs.uz)
 
-Ubuntu 22.04 yoki 24.04 o‘rnatilgan VPS kerak, 2 GB xotira yetadi. Oddiy “hosting” tarifi to‘g‘ri kelmaydi: u yerda Node.js va PostgreSQL ishlamaydi.
+Sayt Eskiz’ning oddiy hostingida (Plesk), Node.js va MySQL bilan ishlaydi. `main` ga push qilingan kodni GitHub Actions o‘zi yig‘adi (`.github/workflows/deploy.yml`, `npm run build:hosting`) va tayyor to‘plamni `deploy` branch’iga qo‘yadi, Plesk uni o‘sha yerdan oladi. Baza, yuklangan rasmlar va `backend/.env` joyida qoladi, bazadagi matnlar yangi versiyaga o‘zi moslanadi.
+
+## Boshqa serverga qo‘yish (VPS)
+
+Ubuntu 22.04 yoki 24.04 o‘rnatilgan VPS kerak, 2 GB xotira yetadi.
 
 1. Domenning A yozuvida VPS’ning IP manzilini ko‘rsating.
 2. Loyihani serverga ko‘chiring. `node_modules`, `backend/data` va `backend/.env` kerak emas. Kompyuterdagi terminalda, loyiha papkasida:

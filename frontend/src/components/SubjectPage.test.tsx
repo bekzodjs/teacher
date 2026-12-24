@@ -80,5 +80,5 @@ describe('fan sahifasi', () => {
 })
 
 it('har texnologiya va fanning jonli misoli bor', () => {
-  expect(Object.keys(demos)).toHaveLength(19)
+  expect(Object.keys(demos)).toHaveLength(20)
 })

@@ -92,6 +92,98 @@ export const SCHOOL_SUBJECTS = [
     ),
   },
   {
+    title: t('SAT Math'),
+    text: t(
+      'Imtihonni o‘zi topshirib, 790 ball olgan ustoz bilan',
+      'С учителем, чей собственный результат 790 баллов',
+      'With someone who sat the exam and scored 790',
+    ),
+    art: 'sat',
+    image: '',
+    details: t(
+      'Imtihonni o‘zim topshirib, 800 dan 790 ball olganman. Shuning uchun faqat mavzuni emas, savol qanday tuzilishi, vaqtni qanday taqsimlash va qaysi joyda xato qilinishini ham ko‘rsataman.',
+      'Мой собственный результат на этом экзамене: 790 из 800. Поэтому показываю не только тему, но и то, как построен вопрос, как распределить время и где чаще всего ошибаются.',
+      'I sat this exam myself and scored 790 out of 800. So I show not only the topic, but also how a question is built, how to spread your time and where people slip.',
+    ),
+    facts: [
+      { value: t('200+'), label: t('savollar', 'вопросов', 'questions') },
+      {
+        value: t('10+'),
+        label: t('to‘liq testlar', 'полных тестов', 'full tests'),
+      },
+      { value: t('95%'), label: t('natija', 'результат', 'result') },
+      {
+        value: t('UZ / RU'),
+        label: t('dars tili', 'язык занятий', 'teaching languages'),
+      },
+    ],
+    topics: [
+      {
+        icon: 'calc',
+        title: t('Algebra', 'Алгебра', 'Algebra'),
+        text: t(
+          'Chiziqli tenglamalar, tengsizliklar va ularning sistemalari',
+          'Линейные уравнения, неравенства и их системы',
+          'Linear equations, inequalities and systems',
+        ),
+      },
+      {
+        icon: 'graph',
+        title: t('Advanced Math'),
+        text: t(
+          'Kvadrat va ko‘rsatkichli funksiyalar, murakkab ifodalar',
+          'Квадратичные и показательные функции, сложные выражения',
+          'Quadratic and exponential functions, complex expressions',
+        ),
+      },
+      {
+        icon: 'chart',
+        title: t('Problem-Solving and Data Analysis'),
+        text: t(
+          'Nisbat, foiz, ehtimol, jadval va grafiklar',
+          'Отношения, проценты, вероятность, таблицы и графики',
+          'Ratios, percentages, probability, tables and graphs',
+        ),
+      },
+      {
+        icon: 'shape',
+        title: t('Geometry and Trigonometry'),
+        text: t(
+          'Yuza, hajm, burchaklar, aylana, uchburchaklar',
+          'Площадь, объём, углы, окружность, треугольники',
+          'Area, volume, angles, circles, triangles',
+        ),
+      },
+      {
+        icon: 'clock',
+        title: t(
+          'Vaqt va strategiya',
+          'Время и стратегия',
+          'Timing and strategy',
+        ),
+        text: t(
+          'Savollarni tartiblash, Desmos kalkulyatori, tekshirish usullari',
+          'Порядок решения, калькулятор Desmos, способы проверки',
+          'Question order, the Desmos calculator, ways to check answers',
+        ),
+      },
+      {
+        icon: 'target',
+        title: t('Xatolar tahlili', 'Разбор ошибок', 'Learning from mistakes'),
+        text: t(
+          'Har mashq testidan keyin qaysi savolda va nega adashilganini topish',
+          'После каждого теста выясняем, где и почему была ошибка',
+          'After each practice test we find where and why marks were lost',
+        ),
+      },
+    ],
+    result: t(
+      'O‘quvchi imtihon tuzilishini, o‘zining kuchli va zaif mavzularini hamda vaqtni qanday taqsimlashni biladi.',
+      'Ученик знает устройство экзамена, свои сильные и слабые темы и умеет распределять время.',
+      'The student knows how the exam works, which topics are strong or weak, and how to spend the time.',
+    ),
+  },
+  {
     title: t('Informatika', 'Информатика', 'Informatics'),
     text: t(
       'Kompyuter savodxonligi, algoritmlar, ilk dasturlar',
@@ -196,98 +288,6 @@ export const SCHOOL_SUBJECTS = [
       'O‘quvchi kompyuterda mustaqil ishlaydi va oddiy masalaga algoritm tuza oladi.',
       'Ученик самостоятельно работает за компьютером и составляет алгоритм для простой задачи.',
       'The student works on a computer independently and can write an algorithm for a simple task.',
-    ),
-  },
-  {
-    title: t('SAT Math'),
-    text: t(
-      'Imtihonni o‘zi topshirib, 790 ball olgan ustoz bilan',
-      'С учителем, чей собственный результат 790 баллов',
-      'With someone who sat the exam and scored 790',
-    ),
-    art: 'sat',
-    image: '',
-    details: t(
-      'Imtihonni o‘zim topshirib, 800 dan 790 ball olganman. Shuning uchun faqat mavzuni emas, savol qanday tuzilishi, vaqtni qanday taqsimlash va qaysi joyda xato qilinishini ham ko‘rsataman.',
-      'Мой собственный результат на этом экзамене: 790 из 800. Поэтому показываю не только тему, но и то, как построен вопрос, как распределить время и где чаще всего ошибаются.',
-      'I sat this exam myself and scored 790 out of 800. So I show not only the topic, but also how a question is built, how to spread your time and where people slip.',
-    ),
-    facts: [
-      { value: t('200+'), label: t('savollar', 'вопросов', 'questions') },
-      {
-        value: t('10+'),
-        label: t('to‘liq testlar', 'полных тестов', 'full tests'),
-      },
-      { value: t('95%'), label: t('natija', 'результат', 'result') },
-      {
-        value: t('UZ / RU'),
-        label: t('dars tili', 'язык занятий', 'teaching languages'),
-      },
-    ],
-    topics: [
-      {
-        icon: 'calc',
-        title: t('Algebra', 'Алгебра', 'Algebra'),
-        text: t(
-          'Chiziqli tenglamalar, tengsizliklar va ularning sistemalari',
-          'Линейные уравнения, неравенства и их системы',
-          'Linear equations, inequalities and systems',
-        ),
-      },
-      {
-        icon: 'graph',
-        title: t('Advanced Math'),
-        text: t(
-          'Kvadrat va ko‘rsatkichli funksiyalar, murakkab ifodalar',
-          'Квадратичные и показательные функции, сложные выражения',
-          'Quadratic and exponential functions, complex expressions',
-        ),
-      },
-      {
-        icon: 'chart',
-        title: t('Problem-Solving and Data Analysis'),
-        text: t(
-          'Nisbat, foiz, ehtimol, jadval va grafiklar',
-          'Отношения, проценты, вероятность, таблицы и графики',
-          'Ratios, percentages, probability, tables and graphs',
-        ),
-      },
-      {
-        icon: 'shape',
-        title: t('Geometry and Trigonometry'),
-        text: t(
-          'Yuza, hajm, burchaklar, aylana, uchburchaklar',
-          'Площадь, объём, углы, окружность, треугольники',
-          'Area, volume, angles, circles, triangles',
-        ),
-      },
-      {
-        icon: 'clock',
-        title: t(
-          'Vaqt va strategiya',
-          'Время и стратегия',
-          'Timing and strategy',
-        ),
-        text: t(
-          'Savollarni tartiblash, Desmos kalkulyatori, tekshirish usullari',
-          'Порядок решения, калькулятор Desmos, способы проверки',
-          'Question order, the Desmos calculator, ways to check answers',
-        ),
-      },
-      {
-        icon: 'target',
-        title: t('Xatolar tahlili', 'Разбор ошибок', 'Learning from mistakes'),
-        text: t(
-          'Har mashq testidan keyin qaysi savolda va nega adashilganini topish',
-          'После каждого теста выясняем, где и почему была ошибка',
-          'After each practice test we find where and why marks were lost',
-        ),
-      },
-    ],
-    result: t(
-      'O‘quvchi imtihon tuzilishini, o‘zining kuchli va zaif mavzularini hamda vaqtni qanday taqsimlashni biladi.',
-      'Ученик знает устройство экзамена, свои сильные и слабые темы и умеет распределять время.',
-      'The student knows how the exam works, which topics are strong or weak, and how to spend the time.',
     ),
   },
   {

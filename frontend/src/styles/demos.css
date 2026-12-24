@@ -45,6 +45,7 @@
   overflow-wrap: anywhere;
 }
 .art-react .demo pre,
+.art-vue .demo pre,
 .art-node .demo pre,
 .art-flutter .demo pre {
   background: #061330;
@@ -568,6 +569,53 @@
 }
 .art-express .demo pre.active {
   border-color: var(--gold);
+}
+/* Vue: vazifalar ro‘yxati */
+.tasks {
+  align-content: start;
+}
+.tasks form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tasks form input {
+  flex: 1 1 150px;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+}
+.tasks li label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--edge);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.tasks li + li {
+  margin-top: 8px;
+}
+.tasks li input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.tasks li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tasks li :checked + span {
+  opacity: 0.75;
+  text-decoration: line-through;
+}
+.tasks > p {
+  font-weight: 700;
 }
 .sheet {
   overflow-x: auto;

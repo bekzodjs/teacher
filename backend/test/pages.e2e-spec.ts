@@ -105,11 +105,27 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
   it('sitemap va robots.txt bor', async () => {
     await saveSeo({ siteUrl: 'https://bekzod.uz' });
     const sitemap = await get('/sitemap.xml').expect('Content-Type', /xml/);
-    expect(sitemap.text.match(/<url>/g)).toHaveLength(3 * (1 + 19 + 4));
+    expect(sitemap.text.match(/<url>/g)).toHaveLength(3 * (1 + 20 + 4));
     expect(sitemap.text).toContain('<loc>https://bekzod.uz/ru/fan/css</loc>');
     expect(sitemap.text).toContain('<loc>https://bekzod.uz/ru</loc>');
+    expect(sitemap.text).not.toContain('/fikr');
     const robots = await get('/robots.txt').expect('Content-Type', /plain/);
     expect(robots.text).toContain('Sitemap: https://bekzod.uz/sitemap.xml');
+  });
+
+  it('fikr yozish sahifasi uch tilda ochiladi, qidiruvga tushmaydi', async () => {
+    for (const [path, title] of [
+      ['/fikr', 'Darslarim haqida fikringizni yozing'],
+      ['/ru/fikr', 'Напишите отзыв о моих занятиях'],
+      ['/en/fikr', 'Tell me what my lessons were like'],
+    ]) {
+      const { text } = await get(path)
+        .expect(200)
+        .expect('X-Robots-Tag', 'noindex');
+      expect(text).toContain(`<h1>${title}</h1>`);
+      expect(text).toContain('<meta name="robots" content="noindex">');
+    }
+    await get('/fikr/boshqa').expect(404);
   });
 
   it('admin panel qidiruvga tushmaydi, yo‘q sahifa 404 beradi', async () => {

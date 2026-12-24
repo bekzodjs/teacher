@@ -473,6 +473,108 @@ export const WEB_SUBJECTS = [
     ),
   },
   {
+    title: t('Vue.js'),
+    text: t(
+      'Sodda shablonlar bilan interaktiv interfeys',
+      'Интерактивный интерфейс на простых шаблонах',
+      'Interactive interfaces with simple templates',
+    ),
+    art: 'vue',
+    image: '',
+    details: t(
+      'Vue’da sahifa tanish HTML’ga o‘xshaydi, shuning uchun birinchi interaktiv ilova tez tayyor bo‘ladi. Uni Najot Ta’limdagi Full-Stack bootcamp’da (NodeJS + VueJS) o‘rganganman. Darsda kichik mashqdan boshlab, serverga ulangan ilovagacha boramiz.',
+      'Во Vue страница похожа на знакомый HTML, поэтому первое интерактивное приложение получается быстро. Мой опыт с Vue: Full-Stack bootcamp (NodeJS + VueJS) в Najot Ta’lim. На занятиях идём от маленького упражнения до приложения, связанного с сервером.',
+      'In Vue a page looks like familiar HTML, so the first interactive app comes together quickly. I learned it at the Najot Ta’lim Full-Stack bootcamp (NodeJS + VueJS). In class we go from a small exercise to an app connected to a server.',
+    ),
+    facts: [
+      {
+        value: t(
+          'JavaScript’dan keyin',
+          'После JavaScript',
+          'After JavaScript',
+        ),
+        label: t('boshlanadi', 'можно начинать', 'when to start'),
+      },
+      {
+        value: t('UZ / RU'),
+        label: t('dars tili', 'язык занятий', 'teaching languages'),
+      },
+    ],
+    topics: [
+      {
+        icon: 'code',
+        title: t(
+          'Shablon va direktivalar',
+          'Шаблоны и директивы',
+          'Templates and directives',
+        ),
+        text: t(
+          'v-if, v-for, v-bind va v-on bilan sahifani boshqarish',
+          'Управление страницей через v-if, v-for, v-bind и v-on',
+          'Driving a page with v-if, v-for, v-bind and v-on',
+        ),
+      },
+      {
+        icon: 'loop',
+        title: t('Reaktivlik', 'Реактивность', 'Reactivity'),
+        text: t(
+          'ref, reactive va computed: ma’lumot o‘zgarsa, ekran ham o‘zgaradi',
+          'ref, reactive и computed: меняются данные, меняется и экран',
+          'ref, reactive and computed: when data changes, so does the screen',
+        ),
+      },
+      {
+        icon: 'layers',
+        title: t('Komponentlar', 'Компоненты', 'Components'),
+        text: t(
+          'Props, hodisalar va slot orqali bo‘laklarni bog‘lash',
+          'Связь частей через props, события и слоты',
+          'Connecting parts through props, events and slots',
+        ),
+      },
+      {
+        icon: 'form',
+        title: t('Formalar', 'Формы', 'Forms'),
+        text: t(
+          'v-model bilan kiritilgan ma’lumotni olish va tekshirish',
+          'Получение и проверка ввода с помощью v-model',
+          'Reading and checking input with v-model',
+        ),
+      },
+      {
+        icon: 'globe',
+        title: t(
+          'Vue Router va Pinia',
+          'Vue Router и Pinia',
+          'Vue Router and Pinia',
+        ),
+        text: t(
+          'Bir necha sahifa va ular uchun umumiy ma’lumot',
+          'Несколько страниц и общие для них данные',
+          'Several pages and the data they share',
+        ),
+      },
+      {
+        icon: 'link',
+        title: t(
+          'Serverga ulash',
+          'Связь с сервером',
+          'Connecting to a server',
+        ),
+        text: t(
+          'API’dan ma’lumot olish, yuklanish va xato holatlari',
+          'Получение данных из API, состояния загрузки и ошибки',
+          'Loading data from an API, loading and error states',
+        ),
+      },
+    ],
+    result: t(
+      'O‘quvchi serverga ulangan, bir necha sahifali Vue ilovasini mustaqil yig‘adi.',
+      'Ученик самостоятельно собирает многостраничное приложение на Vue, связанное с сервером.',
+      'The student builds a multi-page Vue app connected to a server on their own.',
+    ),
+  },
+  {
     title: t('Next.js'),
     text: t(
       'React asosidagi tez ochiladigan saytlar',

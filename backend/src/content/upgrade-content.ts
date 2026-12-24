@@ -107,6 +107,31 @@ function upgradeSubjects(data: Data) {
   return { ...data, items: items.slice(0, 30) };
 }
 
+/** Ish beruvchi birinchi ko'radigan fanlar. */
+const FIRST_SUBJECTS = ['Matematika', 'SAT Math', 'Informatika'];
+
+/**
+ * Vue.js ni React'dan keyin qo'shadi va asosiy uch fanni ro'yxat boshiga chiqaradi.
+ * Bir marta chaqiriladi (ContentService), shuning uchun admin keyin o'chirgan fan qaytib
+ * chiqmaydi, o'zgartirgan tartibi ham buzilmaydi.
+ */
+export function addVue(data: Data): Data {
+  const saved = (data.items ?? []) as Subject[];
+  const indexOf = (name: string) =>
+    saved.findIndex(({ title }) => title.uz === name);
+  const items = [...saved];
+  const vue = (DEFAULT_CONTENT.subjects.items as Subject[]).find(
+    ({ title }) => title.uz === 'Vue.js',
+  )!;
+  if (saved.length && saved.length < 30 && indexOf('Vue.js') < 0)
+    items.splice(indexOf('React.js') + 1 || items.length, 0, vue);
+  const first = FIRST_SUBJECTS.flatMap((name) => saved[indexOf(name)] ?? []);
+  return {
+    ...data,
+    items: [...first, ...items.filter((item) => !first.includes(item))],
+  };
+}
+
 /** Menyu va aloqa formasiga keyin qo'shilgan yozuvlar eski yozuvda yo'q. */
 function upgradeUi(data: Data) {
   let result = data;

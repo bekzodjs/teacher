@@ -73,6 +73,26 @@ describe('ContentService', () => {
     expect(versions.map(({ data }) => data)).toEqual([old]);
   });
 
+  it('fikrlar bo‘limi paydo bo‘lganda Vue.js bir marta qo‘shiladi, o‘chirilsa qaytmaydi', async () => {
+    const withoutVue = (
+      DEFAULT_CONTENT.subjects.items as { art: string }[]
+    ).filter(({ art }) => art !== 'vue');
+    const saved = { ...DEFAULT_CONTENT.subjects, items: withoutVue };
+    await database
+      .getRepository(ContentSection)
+      .save({ key: 'subjects', data: saved });
+    const arts = async () =>
+      (
+        (await service.findAll()).subjects as { items: { art: string }[] }
+      ).items.map(({ art }) => art);
+
+    await service.onModuleInit();
+    expect(await arts()).toContain('vue');
+    await service.update('subjects', saved);
+    await service.onModuleInit();
+    expect(await arts()).not.toContain('vue');
+  });
+
   it('baza to‘xtab qolsa, oxirgi o‘qilgan ma’lumotni beradi', async () => {
     const logged = vi.spyOn(Logger.prototype, 'error').mockReturnValue();
     const find = vi.spyOn(database.getRepository(ContentSection), 'find');

@@ -18,6 +18,7 @@ import { ServerDemo } from './ServerDemo'
 import { StateDemo } from './StateDemo'
 import { TailwindDemo } from './TailwindDemo'
 import { TypesDemo } from './TypesDemo'
+import { VueDemo } from './VueDemo'
 
 /** Fan rasmining nomi (backend/src/content/content.schema.ts dagi ARTS) => o‘sha fanning jonli misoli. */
 export const demos: Partial<Record<string, ComponentType>> = {
@@ -30,6 +31,7 @@ export const demos: Partial<Record<string, ComponentType>> = {
   javascript: EventsDemo,
   typescript: TypesDemo,
   react: StateDemo,
+  vue: VueDemo,
   nextjs: NextDemo,
   tailwind: TailwindDemo,
   node: ServerDemo,

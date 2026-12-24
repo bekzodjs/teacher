@@ -30,16 +30,20 @@ function pagesOf<Item extends Subject | Method>(
 export const subjectPages = (items: Subject[]) => pagesOf('fan', items, ({ topics }) => topics)
 export const methodPages = (items: Method[]) => pagesOf('metod', items, ({ steps }) => steps)
 
-type Found = { kind: 'fan'; item: Subject } | { kind: 'metod'; item: Method }
+/** O‘quvchi fikr yozadigan sahifa. Havolasini Bekzod o‘zi yuboradi, qidiruvda va sitemap.xml da chiqmaydi. */
+export const REVIEW_PAGE = 'fikr'
+
+type Found = { kind: 'fan'; item: Subject } | { kind: 'metod'; item: Method } | { kind: 'fikr'; item?: undefined }
 
 export function findPage({ subjects, methods }: Content, page: string | null): Found | null {
   if (!page) return null
+  if (page === REVIEW_PAGE) return { kind: 'fikr' }
   const subject = subjectPages(subjects.items).find((found) => found.page === page)
   if (subject) return { kind: 'fan', item: subject.item }
   const method = methodPages(methods.items).find((found) => found.page === page)
   return method ? { kind: 'metod', item: method.item } : null
 }
 
-/** Bosh sahifadan boshqa hamma sahifaning manzili. */
+/** Qidiruv tizimlariga ko‘rsatiladigan fan va metod sahifalari. */
 export const pageNames = ({ subjects, methods }: Content) =>
   [...subjectPages(subjects.items), ...methodPages(methods.items)].flatMap(({ page }) => page ?? [])

@@ -1,4 +1,8 @@
-import { type DataSourceOptions, getMetadataArgsStorage } from 'typeorm';
+import {
+  type DataSource,
+  type DataSourceOptions,
+  getMetadataArgsStorage,
+} from 'typeorm';
 
 /** "mysql://foydalanuvchi:parol@localhost:3306/baza": MySQL va MariaDB. */
 export const isMysql = (url: string) => /^(mysql|mariadb):\/\//.test(url);
@@ -36,4 +40,25 @@ export function mysqlOptions(url: string): DataSourceOptions {
     // Oddiy hostingda ulanishlar soni cheklangan.
     poolSize: 5,
   };
+}
+
+type Pool = {
+  on(event: 'connection', listener: (connection: Connection) => void): void;
+};
+type Connection = { query(sql: string): void };
+
+/**
+ * Hosting MySQL'i Toshkent vaqtida ishlaydi: bazaning o'zi qo'yadigan vaqtlar (xabar qachon
+ * kelgani kabi) 5 soat oldinga ketmasligi uchun har ulanish UTC ga o'tkaziladi.
+ */
+export async function useUtc(database: DataSource) {
+  if (database.options.type !== 'mysql') return database;
+  const setUtc = "SET time_zone = '+00:00'";
+  const { pool } = database.driver as unknown as { pool: Pool };
+  pool.on('connection', (connection) => {
+    connection.query(setUtc);
+  });
+  // Jadvallarni tekshirgan birinchi ulanish allaqachon ochilgan.
+  await database.query(setUtc);
+  return database;
 }

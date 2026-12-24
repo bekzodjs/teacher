@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { fetchContent } from './api'
 import type { Content } from './content'
 import { useLanguage } from './i18n'
-import { findPage } from './pages'
 import { pageTitle } from './seo'
 
 const ContentContext = createContext<Content | null>(null)
@@ -51,8 +50,7 @@ export function ContentProvider({ initial, children }: { initial: Content | null
     }
   }, [incomplete, page])
 
-  const found = content && findPage(content, page)
-  const title = content && (found ? pageTitle(content, found.item, t) : t(content.seo.title))
+  const title = content && pageTitle(content, page, t)
   useEffect(() => {
     if (title) document.title = title
   }, [title])

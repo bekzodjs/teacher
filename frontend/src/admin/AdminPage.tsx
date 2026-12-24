@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
-import { ApiError, fetchContent, fetchMessages, fetchSchema, logOut, type Message } from '../api'
+import { ApiError, fetchContent, fetchMessages, fetchReviews, fetchSchema, logOut, type Message, type PendingReview } from '../api'
 import './admin.css'
 import { Backups } from './Backups'
 import { LoginForm } from './LoginForm'
 import { Messages } from './Messages'
+import { NewReviews } from './NewReviews'
 import type { Section, Values } from './schema'
 import { SectionEditor } from './SectionEditor'
 
 const STORAGE_KEY = 'admin-token'
 const MESSAGES = 'messages'
+const NEW_REVIEWS = 'new-reviews'
 const BACKUPS = 'backups'
 
-type Data = { sections: Section[]; content: Record<string, Values>; messages: Message[] }
+type Data = { sections: Section[]; content: Record<string, Values>; messages: Message[]; reviews: PendingReview[] }
 
 function errorText(reason: unknown, loggedIn: boolean) {
   switch (reason instanceof ApiError ? reason.status : 0) {
@@ -60,11 +62,11 @@ export default function AdminPage() {
   useEffect(() => {
     if (!token) return
     let active = true
-    Promise.all([fetchSchema<Section>(token), fetchContent(), fetchMessages(token)])
-      .then(([sections, content, messages]) => {
+    Promise.all([fetchSchema<Section>(token), fetchContent(), fetchMessages(token), fetchReviews(token)])
+      .then(([sections, content, messages, reviews]) => {
         if (!active) return
         setError('')
-        setData({ sections, content, messages })
+        setData({ sections, content, messages, reviews })
       })
       .catch((reason) => active && showError(reason))
     return () => {
@@ -115,6 +117,7 @@ export default function AdminPage() {
   const unread = data.messages.filter((message) => !message.isRead).length
   const tabs = [
     { id: MESSAGES, label: 'Xabarlar', note: unread ? `${unread} yangi` : '' },
+    { id: NEW_REVIEWS, label: 'Kelgan fikrlar', note: data.reviews.length ? `${data.reviews.length} yangi` : '' },
     ...data.sections.map((section) => ({
       id: section.key,
       label: section.label,
@@ -175,6 +178,19 @@ export default function AdminPage() {
                 setData((now) => now && { ...now, content: { ...now.content, [section.key]: values } })
                 setDraft(section.key, undefined)
               }}
+              onError={showError}
+            />
+          ) : tab === NEW_REVIEWS ? (
+            <NewReviews
+              token={token}
+              reviews={data.reviews}
+              siteUrl={String(data.content.seo.siteUrl ?? '')}
+              blocked={Boolean(drafts.reviews)}
+              onChange={(change) => {
+                setError('')
+                setData((now) => now && { ...now, reviews: change(now.reviews) })
+              }}
+              onApproved={(reviews) => setData((now) => now && { ...now, content: { ...now.content, reviews } })}
               onError={showError}
             />
           ) : tab === BACKUPS ? (

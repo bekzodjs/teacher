@@ -3,6 +3,7 @@ import { AuthController } from '../auth/auth.controller.js';
 import type { AuthService } from '../auth/auth.service.js';
 import { BackupController } from '../backup/backup.controller.js';
 import { ContentController } from '../content/content.controller.js';
+import { ReviewsController } from '../reviews/reviews.controller.js';
 import { AdminGuard } from './admin.guard.js';
 import { MessagesController } from './messages.controller.js';
 
@@ -56,6 +57,7 @@ describe('qaysi manzillar kirishni talab qiladi', () => {
   it('mehmon faqat ma’lumotni o‘qiydi va xabar yozadi', () => {
     expect(openMethods(ContentController)).toEqual(['findAll']);
     expect(openMethods(MessagesController)).toEqual(['create']);
+    expect(openMethods(ReviewsController)).toEqual(['create']);
     expect(openMethods(BackupController)).toEqual([]);
     expect(openMethods(AuthController)).toEqual(['status', 'setUp', 'logIn']);
   });

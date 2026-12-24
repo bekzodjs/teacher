@@ -17,6 +17,9 @@ export const PAGE_ROUTES = [
   '/metod/:name',
   '/ru/metod/:name',
   '/en/metod/:name',
+  '/fikr',
+  '/ru/fikr',
+  '/en/fikr',
   '/admin',
   '/robots.txt',
   '/sitemap.xml',
@@ -83,6 +86,27 @@ export class PagesController {
   @Header('Cache-Control', 'no-cache')
   englishMethod(@Param('name') name: string, @Req() request: Request) {
     return this.page('en', request, `metod/${name}`);
+  }
+
+  @Get('fikr')
+  @Header('Cache-Control', 'no-cache')
+  @Header('X-Robots-Tag', 'noindex')
+  uzbekReview(@Req() request: Request) {
+    return this.page('uz', request, 'fikr');
+  }
+
+  @Get('ru/fikr')
+  @Header('Cache-Control', 'no-cache')
+  @Header('X-Robots-Tag', 'noindex')
+  russianReview(@Req() request: Request) {
+    return this.page('ru', request, 'fikr');
+  }
+
+  @Get('en/fikr')
+  @Header('Cache-Control', 'no-cache')
+  @Header('X-Robots-Tag', 'noindex')
+  englishReview(@Req() request: Request) {
+    return this.page('en', request, 'fikr');
   }
 
   @Get('admin')

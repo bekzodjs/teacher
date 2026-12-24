@@ -213,42 +213,35 @@ section {
   margin: clamp(36px, 4.5vw, 56px) 0 20px;
 }
 .tech {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 14px;
-}
-@media (max-width: 1023px) {
-  .tech li:last-child:nth-child(odd) {
-    grid-column: 1/-1;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .tech li {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
+  gap: 11px;
+  max-width: 100%;
+  min-height: 60px;
+  padding: 10px 20px 10px 14px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--card);
 }
+.tech h3 {
+  min-width: 0;
+  font-size: 17px;
+}
 .tech .logos {
   flex: none;
-  gap: 8px;
-  min-width: 48px;
-  height: 48px;
+  gap: 6px;
 }
 .tech .logos img {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
 }
 .tech .logo-git img {
-  width: 34px;
-}
-.tech p {
-  margin-top: 2px;
-  color: var(--soft);
-  font-size: 14px;
-  line-height: 1.4;
+  width: 28px;
 }
 @media (hover: hover) {
   .opens:hover {
@@ -259,7 +252,7 @@ section {
   }
 }
 .cards :is(h3, p, .more),
-.tech :is(h3, p) {
+.tech h3 {
   overflow-wrap: anywhere;
   hyphens: auto;
 }

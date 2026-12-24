@@ -200,6 +200,54 @@ Loyiha himoyasi | Защита проекта | Project demo
 ? Sahifalar | Маршруты | Routing
 ? Test yozish | Написание тестов | Writing tests
 ? Loyihani chiqarish | Публикация проекта | Shipping the project
+@ vue
+# Shablon va reaktivlik | Шаблоны и реактивность | Templates and reactivity :: Birinchi interaktiv sahifani yozish | Написать первую интерактивную страницу | Write a first interactive page
+Vue nima, ~create-vue~ bilan loyiha ochish | Что такое Vue, проект через ~create-vue~ | What Vue is, starting with ~create-vue~
+Bitta fayldagi komponent: ~<script setup>~, ~<template>~, ~<style>~ | Однофайловый компонент: ~<script setup>~, ~<template>~, ~<style>~ | Single-file components: ~<script setup>~, ~<template>~, ~<style>~
+Matn va atributlar: ~{{ }}~, ~v-bind~ | Текст и атрибуты: ~{{ }}~, ~v-bind~ | Text and attributes: ~{{ }}~, ~v-bind~
+Reaktiv ma’lumot: ~ref~ va ~reactive~ | Реактивные данные: ~ref~ и ~reactive~ | Reactive data: ~ref~ and ~reactive~
+Hodisalar: ~v-on~ va uning modifikatorlari | События: ~v-on~ и его модификаторы | Events: ~v-on~ and its modifiers
+Shart: ~v-if~ va ~v-show~ | Условия: ~v-if~ и ~v-show~ | Conditions: ~v-if~ and ~v-show~
+Amaliyot: savol-javob o‘yini | Практика: викторина | Practice: a quiz game
+# Ro‘yxat va forma | Списки и формы | Lists and forms :: Foydalanuvchi kiritgan ma’lumot bilan ishlash | Работать с вводом пользователя | Work with what the user enters
+Ro‘yxat: ~v-for~ va ~key~ | Списки: ~v-for~ и ~key~ | Lists: ~v-for~ and ~key~
+Hisoblanadigan qiymat: ~computed~ | Вычисляемые значения: ~computed~ | Computed values: ~computed~
+Forma: ~v-model~ | Формы: ~v-model~ | Forms: ~v-model~
+Xatolarni tekshirish va ko‘rsatish | Проверка и показ ошибок | Checking and showing errors
+Klass va uslubni ma’lumotga bog‘lash | Привязка классов и стилей | Binding classes and styles
+O‘zgarishni kuzatish: ~watch~ | Отслеживание изменений: ~watch~ | Watching for changes: ~watch~
+Amaliyot: vazifalar ro‘yxati | Практика: список задач | Practice: a to-do list
+# Komponentlar | Компоненты | Components :: Ilovani qayta ishlatiladigan bo‘laklarga ajratish | Разделить приложение на повторно используемые части | Split an app into reusable parts
+Ma’lumot uzatish: ~defineProps~ | Передача данных: ~defineProps~ | Passing data: ~defineProps~
+Yuqoriga xabar berish: ~defineEmits~ | Сообщения наверх: ~defineEmits~ | Sending events up: ~defineEmits~
+~v-model~ komponentda: ~defineModel~ | ~v-model~ в компоненте: ~defineModel~ | ~v-model~ on a component: ~defineModel~
+Slotlar | Слоты | Slots
+Hayot sikli: ~onMounted~, ~onUnmounted~ | Жизненный цикл: ~onMounted~, ~onUnmounted~ | Lifecycle: ~onMounted~, ~onUnmounted~
+Composable: umumiy mantiqni ajratish | Composables: вынос общей логики | Composables: sharing logic
+Amaliyot: kurslar katalogi | Практика: каталог курсов | Practice: a course catalogue
+# Ilova va loyiha | Приложение и проект | The app and the project :: To‘liq ilovani internetga chiqarish | Выпустить готовое приложение | Take a finished app live
+Vue Router: sahifalar va manzil | Vue Router: страницы и адреса | Vue Router: pages and addresses
+Himoyalangan sahifa va login | Защищённая страница и вход | Protected pages and login
+Pinia: umumiy ma’lumot ombori | Pinia: общее хранилище данных | Pinia: a shared data store
+API’dan ma’lumot olish, yuklanish va xato | Данные из API, загрузка и ошибки | Fetching from an API, loading and errors
+Test: Vitest va Vue Test Utils | Тесты: Vitest и Vue Test Utils | Testing: Vitest and Vue Test Utils
+Loyihani yig‘ish va internetga chiqarish | Сборка и публикация | Building and deploying
+Loyiha himoyasi | Защита проекта | Project demo
+! O‘quv markazi uchun kurslar ilovasi | Приложение с курсами для учебного центра | A course app for a learning centre
+- Kurslar ro‘yxati va sahifasi | Список и страница курса | Course list and course page
+- Qidiruv va filtr | Поиск и фильтр | Search and filter
+- Login va shaxsiy sahifa | Вход и личная страница | Login and a personal page
+- Kursga yozilish formasi | Форма записи на курс | An enrolment form
+- API bilan ulangan | Подключение к API | Connected to an API
+- Test va internetdagi havola | Тесты и ссылка в интернете | Tests and a live link
+? Direktivalar | Директивы | Directives
+? ~ref~ va ~computed~ | ~ref~ и ~computed~ | ~ref~ and ~computed~
+? Formalar | Формы | Forms
+? Props va hodisalar | Props и события | Props and events
+? Composable yozish | Свой composable | A custom composable
+? Vue Router
+? Pinia
+? Loyihani chiqarish | Публикация проекта | Shipping the project
 @ nextjs
 # Sahifa va manzil | Страницы и адреса | Pages and routes :: App Router’da sayt qurish | Построить сайт на App Router | Build a site with the App Router
 Next.js nima, ~create-next-app~ | Что такое Next.js, ~create-next-app~ | What Next.js is, ~create-next-app~

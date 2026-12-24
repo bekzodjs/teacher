@@ -20,15 +20,18 @@ const message: Message = {
   isRead: false,
   createdAt: '2026-12-23T09:00:00.000Z',
 }
+const review = { id: 3, name: 'Dilnoza', start: '', result: '', text: 'Yaxshi', contact: '', createdAt: message.createdAt }
 const server = () =>
   fakeServer({
     'GET /api/auth': { body: { ready: true, canSetUp: false } },
     'POST /api/auth/login': { body: { token: 'sir' } },
     'POST /api/auth/logout': { status: 204 },
     'GET /api/content/schema': { body: sections },
-    'GET /api/content': { body: { hero: { nom: 'Ali' }, about: { matn: 'Ustoz' } } },
+    'GET /api/content': { body: { hero: { nom: 'Ali' }, about: { matn: 'Ustoz' }, seo: { siteUrl: 'https://ali.uz' } } },
     'GET /api/messages': { body: [message] },
     'PATCH /api/messages/1': { body: { ...message, isRead: true } },
+    'GET /api/reviews': { body: [review] },
+    'POST /api/reviews/3/approve': { body: { items: [] } },
     'PUT /api/content/hero': { body: { nom: 'Ali!' } },
     'GET /api/backups': { body: { folder: 'D:\\nusxa', count: 0, lastAt: null } },
   })
@@ -159,6 +162,16 @@ describe('ichkarida', () => {
     expect(tab('Xabarlar')).toHaveTextContent('1 yangi')
     await click('O‘qildi deb belgilash')
     await waitFor(() => expect(tab('Xabarlar')).not.toHaveTextContent('yangi'))
+  })
+
+  it('kelgan fikr tasdiqlangach ro‘yxatdan chiqadi', async () => {
+    await open()
+    expect(tab('Kelgan fikrlar')).toHaveTextContent('1 yangi')
+    await userEvent.click(tab('Kelgan fikrlar'))
+    expect(screen.getByLabelText(/shu havolani/)).toHaveValue('https://ali.uz/fikr')
+    await click('Saytga chiqarish')
+    expect(await screen.findByText('Hozir yangi fikr yo‘q.')).toBeInTheDocument()
+    expect(tab('Kelgan fikrlar')).not.toHaveTextContent('yangi')
   })
 
   it('boshqa bo‘limga o‘tib qaytsa, qoralama saqlanib turadi', async () => {

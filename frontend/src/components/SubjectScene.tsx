@@ -8,6 +8,7 @@ const code: Partial<Record<string, string>> = {
   javascript: "const ballar = [86, 94, 90]\n\nconst jami = ballar\n  .reduce((a, b) => a + b)\n\nconsole.log(\n  jami / ballar.length\n) // 90",
   typescript: 'type Talaba = {\n  ism: string\n  ball: number\n}\n\nconst ali: Talaba = {\n  ism: "Ali", ball: 90\n}',
   react: 'function Karta({ nom }) {\n  const [soni, setSoni] =\n    useState(0)\n\n  return <button>\n    {nom}: {soni}\n  </button>\n}',
+  vue: '<script setup>\nconst ism = ref("Ali")\n</script>\n\n<template>\n  <input v-model="ism">\n  <p>Salom, {{ ism }}!</p>\n</template>',
   nextjs: 'app/\n  layout.tsx\n  page.tsx        /\n  kurslar/\n    page.tsx      /kurslar\n    [id]/\n      page.tsx    /kurslar/7',
   tailwind: '<div class="\n  grid gap-4 p-6\n  rounded-2xl\n  bg-white shadow-xl\n  md:grid-cols-3\n">',
   node: 'import { createServer }\n  from "node:http"\n\ncreateServer((req, res) => {\n  res.end("Salom!")\n}).listen(3000)',

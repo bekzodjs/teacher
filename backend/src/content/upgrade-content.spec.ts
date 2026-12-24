@@ -1,5 +1,6 @@
 import { DEFAULT_CONTENT } from './default-content.js';
 import {
+  addVue,
   moveOutOfCertificates,
   upgradeSection,
   upgradeTexts,
@@ -50,6 +51,37 @@ describe('upgradeSection: fanlar', () => {
     expect(upgradeSubjects(data)).toBe(data);
     const empty = { items: [] };
     expect(upgradeSubjects(empty)).toBe(empty);
+  });
+});
+
+describe('addVue', () => {
+  const namesOf = (names: string[]) =>
+    (
+      addVue({ items: names.map((uz) => ({ title: { uz } })) }).items as Item[]
+    ).map(({ title }) => title.uz);
+
+  it('Vue.js React’dan keyin tushadi, asosiy uch fan birinchi chiqadi', () => {
+    expect(
+      namesOf(['Matematika', 'Informatika', 'SAT Math', 'React.js', 'Docker']),
+    ).toEqual([
+      'Matematika',
+      'SAT Math',
+      'Informatika',
+      'React.js',
+      'Vue.js',
+      'Docker',
+    ]);
+  });
+
+  it('React yo‘q bo‘lsa, oxiriga tushadi, borini takrorlamaydi', () => {
+    expect(namesOf(['Fizika'])).toEqual(['Fizika', 'Vue.js']);
+    expect(namesOf(['Vue.js', 'Matematika'])).toEqual(['Matematika', 'Vue.js']);
+  });
+
+  it('bo‘shatilgan yoki to‘lgan ro‘yxatga fan qo‘shmaydi', () => {
+    expect(namesOf([])).toEqual([]);
+    const full = Array.from({ length: 30 }, (_, index) => `Fan ${index}`);
+    expect(namesOf(full)).toEqual(full);
   });
 });
 

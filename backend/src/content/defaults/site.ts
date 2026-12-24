@@ -40,6 +40,7 @@ export const UI = {
     subjects: t('Fanlar', 'Предметы', 'Subjects'),
     methods: t('Metodlar', 'Методы', 'Methods'),
     scores: t('Natijalar', 'Результаты', 'Scores'),
+    reviews: t('Fikrlar', 'Отзывы', 'Reviews'),
     education: t('Ta’lim', 'Образование', 'Education'),
     experience: t('Tajriba', 'Опыт', 'Experience'),
     certificates: t('Sertifikatlar', 'Сертификаты', 'Certificates'),

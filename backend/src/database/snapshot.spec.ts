@@ -92,6 +92,13 @@ describe('ma’lumotlarni ko‘chirish', () => {
     expect(await database.manager.count(AdminSession)).toBe(0);
   });
 
+  it('fikrlar jadvali bo‘lmagan avvalgi nusxa ham o‘qiladi', async () => {
+    const { new_reviews: _, ...before } = await takeSnapshot(database);
+    const file = join(dir, 'avvalgi.json.gz');
+    writeFileSync(file, gzipSync(JSON.stringify(before)));
+    expect(await loadSnapshot(file)).toEqual({ ...before, new_reviews: [] });
+  });
+
   it('nusxa buzuq bo‘lsa, bazadagi ma’lumot joyida qoladi', async () => {
     await applySnapshot(database, await readOldSqlite(old));
     const before = await takeSnapshot(database);

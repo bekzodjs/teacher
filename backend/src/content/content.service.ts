@@ -13,6 +13,7 @@ import { ContentSection } from './content.entity.js';
 import { SECTIONS } from './content.schema.js';
 import { DEFAULT_CONTENT } from './default-content.js';
 import {
+  addVue,
   hasOldSubjects,
   moveOutOfCertificates,
   upgradeSection,
@@ -50,11 +51,18 @@ export class ContentService implements OnModuleInit {
     );
     // Matnlar faqat bir marta, fanlar yangilanganda almashadi.
     const isOld = hasOldSubjects(all.subjects);
-    for (const [key, data] of Object.entries(moveOutOfCertificates(all)))
+    // Fikrlar bo'limi Vue.js bilan birga paydo bo'lgan: u bazada yo'q bo'lsa, bu versiya birinchi marta ochilyapti.
+    const isFirstStart = !saved.has('reviews');
+    for (const [key, data] of Object.entries(moveOutOfCertificates(all))) {
+      const upgraded = upgradeSection(
+        key,
+        isOld ? upgradeTexts(key, data) : data,
+      );
       await this.replace(
         key,
-        upgradeSection(key, isOld ? upgradeTexts(key, data) : data),
+        key === 'subjects' && isFirstStart ? addVue(upgraded) : upgraded,
       );
+    }
   }
 
   /** Baza bir muddat javob bermasa, sayt o'chib qolmaydi: oxirgi o'qilgan ma'lumot ko'rsatiladi. */

@@ -10,7 +10,7 @@ import { SiteImage } from './SiteImage'
 
 export const isTech = ({ art, image }: Subject) => !image && hasLogo(art)
 
-/** Asosiy fanlar rasmli kartada, texnologiyalar logosi bilan ixcham qatorda. */
+/** Asosiy fanlar rasmli kartada, texnologiyalar esa faqat logo va nom bilan: ro‘yxat uzun bo‘lsa ham joy olmaydi. */
 export function SubjectCards({ except }: { except?: Subject }) {
   const { subjects, ui } = useContent()
   const { t } = useLanguage()
@@ -43,13 +43,10 @@ export function SubjectCards({ except }: { except?: Subject }) {
         <>
           {t(subjects.techTitle) && <h2 className="tech-title">{t(subjects.techTitle)}</h2>}
           <ul className="tech">
-            {tech.map(({ page, item: { art, title, text } }, index) => (
+            {tech.map(({ page, item: { art, title } }, index) => (
               <li key={index} className={page ? 'opens' : undefined}>
                 <TechLogo name={art} />
-                <div>
-                  <h3>{page ? <PageLink page={page}>{t(title)}</PageLink> : t(title)}</h3>
-                  <p>{t(text)}</p>
-                </div>
+                <h3>{page ? <PageLink page={page}>{t(title)}</PageLink> : t(title)}</h3>
               </li>
             ))}
           </ul>

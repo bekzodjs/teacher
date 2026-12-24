@@ -114,6 +114,18 @@ it('React: bitta karta o‘zgaradi, jami yangilanadi', async () => {
   expect(screen.getByRole('button', { name: 'SAT: 2' })).toBeInTheDocument()
 })
 
+it('Vue: yozilgan so‘z kodda ko‘rinadi, belgilansa hisob kamayadi', async () => {
+  open('vue')
+  expect(status()).toHaveTextContent('O‘rganish qoldi: 1')
+  await userEvent.type(screen.getByRole('textbox'), 'Pinia')
+  expect(screen.getByText(/ref\('Pinia'\)/)).toBeInTheDocument()
+  await press('Qo‘shish')
+  expect(status()).toHaveTextContent('O‘rganish qoldi: 2')
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Pinia' }))
+  await userEvent.click(screen.getByRole('checkbox', { name: 'v-model' }))
+  expect(status()).toHaveTextContent('Hammasi o‘rganildi!')
+})
+
 it('Next.js: serverda chizilgan sahifa oldinroq ochiladi', () => {
   open('nextjs')
   expect(screen.getAllByText('Oq sahifa…')).toHaveLength(2)

@@ -40,6 +40,7 @@ export async function readOldSqlite(path: string): Promise<Snapshot> {
         isRead: Boolean(row.isRead),
         createdAt: toDate(row.createdAt),
       })),
+      new_reviews: [],
     };
   } finally {
     file.close();

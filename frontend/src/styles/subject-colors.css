@@ -2,6 +2,7 @@
 .art-informatics,
 .art-programming,
 .art-react,
+.art-vue,
 .art-node,
 .art-nextjs,
 .art-docker,
@@ -37,6 +38,7 @@
   --chip-ink: var(--chip-warm);
 }
 .art-sat,
+.art-vue,
 .art-css,
 .art-tailwind,
 .art-typescript,
