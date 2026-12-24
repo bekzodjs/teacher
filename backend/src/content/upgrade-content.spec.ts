@@ -132,6 +132,10 @@ describe('upgradeSection: ta’lim suratlari', () => {
   };
   const upgrade = (data: Record<string, unknown>) =>
     upgradeSection('education', data) as Education;
+  const buildings = [
+    '/images/pedagogik-markaz.jpg',
+    '/images/najot-talim-markazi.jpg',
+  ];
   const graduation = { image: '/images/bitiruv-marosimi.jpg' };
   const old = {
     universities: [
@@ -154,7 +158,17 @@ describe('upgradeSection: ta’lim suratlari', () => {
       credit: { author: '' },
     });
     expect(photos.map(({ image }) => image)).toEqual([
-      '/images/najot-talim-bino.jpg',
+      ...buildings,
+      graduation.image,
+    ]);
+  });
+
+  it('avvalgi yangilanishdan keyin ham pedagogik markaz surati qo‘shiladi', () => {
+    const { universities } = upgrade(old);
+    const najot = { image: '/images/najot-talim-bino.jpg' };
+    const { photos } = upgrade({ universities, photos: [najot, graduation] });
+    expect(photos.map(({ image }) => image)).toEqual([
+      ...buildings,
       graduation.image,
     ]);
   });

@@ -1395,6 +1395,8 @@ dialog .btn {
 }
 .training .gallery {
   margin: 0;
+  /* Uchta surat planshetda ham bitta qatorga sig‘adi. */
+  --smallest: 205px;
 }
 .training figure {
   background: var(--card);

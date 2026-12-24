@@ -77,27 +77,32 @@ export function moveOutOfCertificates(all: Record<string, Data>) {
 
 /**
  * Bekzod yuborgan yangi suratlar: TATU binosi almashadi, bitiruv suratidan oldin
- * Najot Ta'lim binosi qo'shiladi. Belgisi eski TATU surati, shuning uchun bir marta ishlaydi
- * va admin keyin o'chirgan surat qaytib chiqmaydi.
+ * pedagogik markaz va Najot Ta'lim binosi qo'shiladi. Belgisi eski fayl nomlari, shuning
+ * uchun bir marta ishlaydi va admin keyin o'chirgan surat qaytib chiqmaydi.
  */
+const OLD_TATU = '/images/tatu.jpg';
+const OLD_NAJOT = '/images/najot-talim-bino.jpg';
+
 function upgradeEducation(data: Data) {
   type Photo = { image: string };
-  const universities = (data.universities ?? []) as Data[];
-  const isOld = ({ photo }: Data) => photo === '/images/tatu.jpg';
-  if (!universities.some(isOld)) return data;
-
   const { photos: known, universities: defaults } = DEFAULT_CONTENT.education;
+  const universities = (data.universities ?? []) as Data[];
+  const photos = (data.photos ?? []) as Photo[];
+  const hasOldTatu = universities.some((item) => item.photo === OLD_TATU);
+  if (!hasOldTatu && !photos.some(({ image }) => image === OLD_NAJOT))
+    return data;
+
   const { photo, credit } = (defaults as Data[])[1];
-  const photos = (data.photos ?? known) as Photo[];
-  const building = (known as Photo[])[0];
+  const buildings = (known as Photo[]).slice(0, 2);
   return {
     ...data,
     universities: universities.map((item) =>
-      isOld(item) ? { ...item, photo, credit } : item,
+      item.photo === OLD_TATU ? { ...item, photo, credit } : item,
     ),
-    photos: photos.some(({ image }) => image === building.image)
-      ? photos
-      : [building, ...photos],
+    photos: [
+      ...buildings,
+      ...photos.filter(({ image }) => image !== OLD_NAJOT),
+    ],
   };
 }
 

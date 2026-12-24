@@ -2418,7 +2418,15 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
     ],
     photos: [
       {
-        image: '/images/najot-talim-bino.jpg',
+        image: '/images/pedagogik-markaz.jpg',
+        caption: t(
+          'Toshkent viloyati pedagogik mahorat markazi',
+          'Центр педагогического мастерства Ташкентской области',
+          'Tashkent Region Pedagogical Skills Centre',
+        ),
+      },
+      {
+        image: '/images/najot-talim-markazi.jpg',
         caption: t(
           'Najot Ta’lim o‘quv markazi binosi',
           'Здание учебного центра Najot Ta’lim',
