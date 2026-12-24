@@ -206,4 +206,37 @@ describe('upgradeSection: kunma-kun reja', () => {
     const data = { items };
     expect(upgradeSubjects(data)).toBe(data);
   });
+
+  it('matn ko‘rinishida saqlangan reja bandlarga bo‘linadi, admin yozgani yo‘qolmaydi', () => {
+    const text = (uz: string, ru = '', en = '') => ({ uz, ru, en });
+    const plan = {
+      weeks: [
+        {
+          title: text('Asos'),
+          goal: text(''),
+          days: text('Bir\nMening kunim\n', 'Один'),
+        },
+      ],
+      project: text('Sayt\nMenyu', 'Сайт\nМеню'),
+      checkpoints: text(''),
+    };
+    const items = itemsOf([{ ...saved('React.js'), plan } as Item]) as Record<
+      string,
+      unknown
+    >[];
+    expect(items[0].plan).toEqual({
+      weeks: [
+        {
+          title: text('Asos'),
+          goal: text(''),
+          days: [{ text: text('Bir', 'Один') }, { text: text('Mening kunim') }],
+        },
+      ],
+      projectTitle: text('Sayt', 'Сайт'),
+      project: [{ text: text('Menyu', 'Меню') }],
+      checkpoints: [],
+    });
+    const data = { items };
+    expect(upgradeSubjects(data)).toBe(data);
+  });
 });

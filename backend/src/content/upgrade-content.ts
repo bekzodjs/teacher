@@ -5,9 +5,44 @@ type Subject = Record<string, unknown> & { title: { uz: string } };
 
 const NO_PLAN = {
   weeks: [],
-  project: { uz: '', ru: '', en: '' },
-  checkpoints: { uz: '', ru: '', en: '' },
+  projectTitle: { uz: '', ru: '', en: '' },
+  project: [],
+  checkpoints: [],
 };
+
+type Text = Record<'uz' | 'ru' | 'en', string>;
+type TextPlan = {
+  weeks: { title: Text; goal: Text; days: Text }[];
+  project: Text;
+  checkpoints: Text;
+};
+
+/** Rejaning birinchi ko'rinishida kunlar bitta matn edi, har qatorda bittadan. */
+const isTextPlan = (plan: unknown): plan is TextPlan =>
+  !Array.isArray((plan as Data).project);
+
+function splitTextPlan({ weeks, project, checkpoints }: TextPlan) {
+  const rows = ({ uz, ru, en }: Text) => {
+    const [ruRows, enRows] = [ru, en].map((text) => text.split('\n'));
+    return uz
+      .split('\n')
+      .map((text, index) => ({
+        text: {
+          uz: text.trim(),
+          ru: ruRows[index]?.trim() ?? '',
+          en: enRows[index]?.trim() ?? '',
+        },
+      }))
+      .filter(({ text }) => text.uz);
+  };
+  const [title, ...tasks] = rows(project);
+  return {
+    weeks: weeks.map((week) => ({ ...week, days: rows(week.days) })),
+    projectTitle: title?.text ?? NO_PLAN.projectTitle,
+    project: tasks,
+    checkpoints: rows(checkpoints),
+  };
+}
 
 /**
  * Kunma-kun reja paydo bo'lguncha fan sahifasida "6 mavzu" degan umumiy katak turardi.
@@ -15,10 +50,14 @@ const NO_PLAN = {
  */
 function upgradePlans(data: Data) {
   const saved = (data.items ?? []) as Subject[];
-  if (saved.every((item) => 'plan' in item)) return data;
+  if (saved.every((item) => 'plan' in item && !isTextPlan(item.plan)))
+    return data;
   type Fact = { value: { uz: string }; label: { uz: string } };
   const items = saved.map((item) => {
-    if ('plan' in item) return item;
+    if ('plan' in item)
+      return isTextPlan(item.plan)
+        ? { ...item, plan: splitTextPlan(item.plan) }
+        : item;
     const known = (DEFAULT_CONTENT.subjects.items as Subject[]).find(
       ({ title }) => title.uz === item.title.uz,
     );

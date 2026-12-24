@@ -1,26 +1,15 @@
 import type { Plan } from '../content'
-import type { Lang, Text } from '../i18n'
 
-/** Matnning qatorlari. Tarjimasi yetishmagan qator o‘zbekcha chiqadi, kun raqami har tilda bir xil qoladi. */
-export function linesOf(text: Text, lang: Lang) {
-  const translated = text[lang].split('\n')
-  return text.uz
-    .split('\n')
-    .map((line, index) => translated[index]?.trim() || line.trim())
-    .filter(Boolean)
-}
-
-export const planDays = (plan?: Plan) => (plan?.weeks ?? []).reduce((sum, { days }) => sum + linesOf(days, 'uz').length, 0)
-
-/** Haftalar kunlari bilan. Kun raqami haftadan haftaga davom etadi. */
-export function planWeeks({ weeks }: Plan, lang: Lang) {
+/** Kunlari bor haftalar. Kun raqami haftadan haftaga davom etadi, kuni yo‘q hafta sanalmaydi. */
+export function planWeeks(plan?: Plan) {
   let last = 0
-  return weeks.map((week) => {
-    const days = linesOf(week.days, lang)
-    const first = last + 1
-    last += days.length
-    return { ...week, days, first, last }
-  })
+  return (plan?.weeks ?? [])
+    .filter(({ days }) => days.length > 0)
+    .map((week) => {
+      const first = last + 1
+      last += week.days.length
+      return { ...week, first, last }
+    })
 }
 
 const plural = new Intl.PluralRules('ru')
@@ -29,9 +18,13 @@ const ru = (count: number, one: string, few: string, many: string) =>
 const en = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`
 
 /** Rejaning uzunligi bilan bog‘liq yozuvlar. */
-export function planTexts(days: number, weeks: number) {
+export function planTexts(plan?: Plan) {
+  const found = planWeeks(plan)
+  const weeks = found.length
+  const days = found.at(-1)?.last ?? 0
   const ruDays = ru(days, 'день', 'дня', 'дней')
   return {
+    days,
     length: { uz: `≈ ${days} kun`, ru: `≈ ${ruDays}`, en: `≈ ${en(days, 'day')}` },
     open: { uz: 'har kunlik mavzular', ru: 'темы по дням', en: 'topics day by day' },
     openAll: {

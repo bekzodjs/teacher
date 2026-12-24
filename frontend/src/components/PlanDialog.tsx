@@ -1,33 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Plan, Subject } from '../content'
 import { useContent } from '../content-context'
-import { useLanguage, type Text } from '../i18n'
+import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
-import { linesOf, planDays, planTexts, planWeeks } from './plan'
+import { planTexts, planWeeks } from './plan'
 import { isTech } from './SubjectCards'
 import { TechLogo } from './TechLogo'
 
 /** `docker ps` kabi buyruqlar matnda ajralib turadi. */
 function Line({ text }: { text: string }) {
-  return text.split('`').map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part))
+  // Yopilmay qolgan belgi keyingi matnni kodga aylantirmaydi.
+  return text.split(/`([^`]+)`/).map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part))
 }
 
 /** Fanning kunma-kun rejasi: haftalar, yakuniy loyiha va belgilab boriladigan checkpointlar. */
 export function PlanDialog({ subject, plan, onClose }: { subject: Subject; plan: Plan; onClose: () => void }) {
   const { ui } = useContent()
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
   const { title, art } = subject
   const dialog = useRef<HTMLDialogElement>(null)
-  const words = planTexts(planDays(plan), plan.weeks.length)
-  const [goal, ...tasks] = linesOf(plan.project, lang)
+  const words = planTexts(plan)
+  const goal = t(plan.projectTitle)
 
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
     return () => element?.close()
   }, [])
-
-  const weeks = planWeeks(plan, lang)
 
   return (
     <dialog
@@ -50,18 +49,20 @@ export function PlanDialog({ subject, plan, onClose }: { subject: Subject; plan:
         </button>
       </header>
       <div className="plan-body">
-        {weeks.map((week, index) => (
+        {planWeeks(plan).map((week, index) => (
           <section key={index}>
             <div className="week-name">
               <h3>
                 {t({ uz: `${index + 1}-hafta`, ru: `Неделя ${index + 1}`, en: `Week ${index + 1}` })}: {t(week.title)}
               </h3>
               <span>
-                {t({
-                  uz: `${week.first}–${week.last}-kun`,
-                  ru: `Дни ${week.first}–${week.last}`,
-                  en: `Days ${week.first}–${week.last}`,
-                })}
+                {week.first === week.last
+                  ? t({ uz: `${week.first}-kun`, ru: `День ${week.first}`, en: `Day ${week.first}` })
+                  : t({
+                      uz: `${week.first}–${week.last}-kun`,
+                      ru: `Дни ${week.first}–${week.last}`,
+                      en: `Days ${week.first}–${week.last}`,
+                    })}
               </span>
             </div>
             {t(week.goal) && (
@@ -77,11 +78,11 @@ export function PlanDialog({ subject, plan, onClose }: { subject: Subject; plan:
                 </tr>
               </thead>
               <tbody>
-                {week.days.map((text, number) => (
+                {week.days.map(({ text }, number) => (
                   <tr key={number}>
                     <th scope="row">{week.first + number}</th>
                     <td>
-                      <Line text={text} />
+                      <Line text={t(text)} />
                     </td>
                   </tr>
                 ))}
@@ -89,26 +90,28 @@ export function PlanDialog({ subject, plan, onClose }: { subject: Subject; plan:
             </table>
           </section>
         ))}
-        {goal && (
+        {(goal || plan.project.length > 0) && (
           <section className="final">
             <h3>{t({ uz: 'Yakuniy loyiha', ru: 'Итоговый проект', en: 'Final project' })}</h3>
             <p>{t(words.project)}</p>
-            <h4>
-              <Line text={goal} />
-            </h4>
+            {goal && (
+              <h4>
+                <Line text={goal} />
+              </h4>
+            )}
             <ul>
-              {tasks.map((task, index) => (
+              {plan.project.map(({ text }, index) => (
                 <li key={index}>
                   <Icon name="check" />
                   <span>
-                    <Line text={task} />
+                    <Line text={t(text)} />
                   </span>
                 </li>
               ))}
             </ul>
           </section>
         )}
-        <Checkpoints subject={title.uz} texts={plan.checkpoints} />
+        <Checkpoints subject={title.uz} items={plan.checkpoints} />
         <p className="plan-note">
           {t({
             uz: 'Kunlar soni taxminiy: o‘quvchining darajasi va mashqqa ajratgan vaqtiga qarab o‘zgaradi.',
@@ -143,12 +146,15 @@ function useSavedTicks(key: string) {
   return [ticks, toggle] as const
 }
 
-function Checkpoints({ subject, texts }: { subject: string; texts: Text }) {
-  const { t, lang } = useLanguage()
+function Checkpoints({ subject, items }: { subject: string; items: Plan['checkpoints'] }) {
+  const { t } = useLanguage()
   const [ticks, toggle] = useSavedTicks(`reja: ${subject}`)
   // Belgi o‘zbekcha matn bilan saqlanadi: til yoki tartib o‘zgarsa ham joyida qoladi.
-  const names = linesOf(texts, 'uz')
-  const shown = linesOf(texts, lang)
+  // Bir xil yozilgan ikkitasi alohida belgilanadi.
+  const names = items.map(({ text: { uz } }, index) => {
+    const same = items.slice(0, index).filter(({ text }) => text.uz === uz).length
+    return same ? `${uz} (${same + 1})` : uz
+  })
   const done = names.filter((name) => ticks.includes(name)).length
   if (!names.length) return null
   const percent = Math.round((done / names.length) * 100)
@@ -172,7 +178,7 @@ function Checkpoints({ subject, texts }: { subject: string; texts: Text }) {
             <label>
               <input type="checkbox" checked={ticks.includes(name)} onChange={() => toggle(name)} />
               <span>
-                <Line text={shown[index]} />
+                <Line text={t(items[index].text)} />
               </span>
             </label>
           </li>

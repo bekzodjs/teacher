@@ -5,7 +5,7 @@ import type { Text } from '../i18n'
 export const text = (uz: string): Text => ({ uz, ru: `${uz} (ru)`, en: `${uz} (en)` })
 export const empty: Text = { uz: '', ru: '', en: '' }
 
-const noPlan: Plan = { weeks: [], project: empty, checkpoints: empty }
+const noPlan: Plan = { weeks: [], projectTitle: empty, project: [], checkpoints: [] }
 
 /** Testlar uchun kichik, lekin to‘liq sayt ma’lumoti. Har chaqiruvda yangi nusxa. */
 export const makeContent = (): Content => ({
@@ -52,11 +52,12 @@ export const makeContent = (): Content => ({
         result: text('Masala yecha oladi'),
         plan: {
           weeks: [
-            { title: text('Sonlar'), goal: text('Hisoblash'), days: { uz: 'Kasrlar\n`a + b`', ru: 'Дроби', en: '' } },
-            { title: text('Tenglamalar'), goal: empty, days: { uz: 'Chiziqli', ru: '', en: '' } },
+            { title: text('Sonlar'), goal: text('Hisoblash'), days: [{ text: { uz: 'Kasrlar', ru: 'Дроби', en: '' } }, { text: text('`a + b`') }] },
+            { title: text('Tenglamalar'), goal: empty, days: [{ text: { uz: 'Chiziqli', ru: '', en: '' } }] },
           ],
-          project: { uz: 'Yakuniy test\nXatolar tahlili', ru: '', en: '' },
-          checkpoints: { uz: 'Kasrlar\nTenglama', ru: 'Дроби\nУравнение', en: '' },
+          projectTitle: text('Yakuniy test'),
+          project: [{ text: text('Xatolar tahlili') }],
+          checkpoints: [{ text: { uz: 'Kasrlar', ru: 'Дроби', en: '' } }, { text: { uz: 'Tenglama', ru: 'Уравнение', en: '' } }],
         },
       },
       { title: text('Fizika'), text: text('Izoh'), art: 'maths', image: '/uploads/fizika.webp', details: empty, facts: [], topics: [], result: empty, plan: noPlan },

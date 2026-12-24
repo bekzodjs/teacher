@@ -1,13 +1,11 @@
 type Text = { uz: string; ru: string; en: string };
+type Row = { text: Text };
 export type Plan = {
-  weeks: { title: Text; goal: Text; days: Text }[];
-  /** Har qatorda bitta talab. */
-  project: Text;
-  /** Har qatorda bittadan. */
-  checkpoints: Text;
+  weeks: { title: Text; goal: Text; days: Row[] }[];
+  projectTitle: Text;
+  project: Row[];
+  checkpoints: Row[];
 };
-
-const LANGS = ['uz', 'ru', 'en'] as const;
 
 /** "Shart | Условие | Condition". Bitta bo'lsa (masalan, faqat kod), uch tilda ham o'sha. */
 function texts(line: string): Text {
@@ -18,12 +16,8 @@ function texts(line: string): Text {
   return { uz, ru, en };
 }
 
-const joined = (lines: string[]): Text => {
-  const all = lines.map(texts);
-  return Object.fromEntries(
-    LANGS.map((lang) => [lang, all.map((text) => text[lang]).join('\n')]),
-  ) as Text;
-};
+const rows = (lines: string[]): Row[] =>
+  lines.map((line) => ({ text: texts(line) }));
 
 /**
  * Rejalar oddiy matn bo'lib yoziladi, har qator uch tilda:
@@ -31,7 +25,7 @@ const joined = (lines: string[]): Text => {
  *   @ docker                      fan (subjects.items dagi `art`)
  *   # Hafta nomi :: Maqsad        yangi hafta
  *   Kun mavzusi                   har qator bitta kun, ~kod~ shunday yoziladi
- *   ! Izoh                        yakuniy loyiha nomi, birinchi band bo'ladi
+ *   ! Izoh                        yakuniy loyiha nomi
  *   - Talab                       yakuniy loyiha talabi
  *   ? Checkpoint
  */
@@ -53,10 +47,11 @@ export function parsePlans(source: string): Record<string, Plan> {
       const plan: Plan = {
         weeks: weeks.map(({ head, days }) => {
           const [title, goal] = head.split(' :: ');
-          return { title: texts(title), goal: texts(goal), days: joined(days) };
+          return { title: texts(title), goal: texts(goal), days: rows(days) };
         }),
-        project: joined([...starting('!'), ...starting('-')]),
-        checkpoints: joined(starting('?')),
+        projectTitle: texts(starting('!')[0]),
+        project: rows(starting('-')),
+        checkpoints: rows(starting('?')),
       };
       return [art, plan];
     }),

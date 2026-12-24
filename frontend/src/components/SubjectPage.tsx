@@ -6,7 +6,7 @@ import { Contact } from './Contact'
 import { demos } from './demos'
 import { Icon } from './Icon'
 import { HomeLink } from './SiteLink'
-import { planDays, planTexts } from './plan'
+import { planTexts } from './plan'
 import { PlanDialog } from './PlanDialog'
 import { isTech, SubjectCards } from './SubjectCards'
 import { SubjectScene } from './SubjectScene'
@@ -24,8 +24,8 @@ export function SubjectPage({ subject }: { subject: Subject }) {
   const { art, image, title, text, details, facts, topics, result, plan } = subject
   const [planOpen, setPlanOpen] = useState(false)
   const openPlan = () => setPlanOpen(true)
-  const days = planDays(plan)
-  const words = planTexts(days, plan?.weeks.length ?? 0)
+  const words = planTexts(plan)
+  const { days } = words
   // O‘z rasmi qo‘yilgan fan tayyor fanlardan emas, unga boshqa fanning misoli tushib qolmasin.
   const Demo = image ? undefined : demos[art]
 

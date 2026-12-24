@@ -19,11 +19,14 @@ export type Subject = {
   plan?: Plan
 }
 
-/** Kunma-kun reja. `days`, `project` va `checkpoints` da har qator alohida band. */
+type Row = { text: Text }
+
+/** Kunma-kun reja. Matnda `kod` shunday belgi ichida yoziladi. */
 export type Plan = {
-  weeks: { title: Text; goal: Text; days: Text }[]
-  project: Text
-  checkpoints: Text
+  weeks: { title: Text; goal: Text; days: Row[] }[]
+  projectTitle: Text
+  project: Row[]
+  checkpoints: Row[]
 }
 
 export type Method = {

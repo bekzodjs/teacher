@@ -13,47 +13,47 @@ it('hamma fanning rejasi bor', () => {
   );
 });
 
-describe.each(plans)('%s rejasi', (_, { weeks, project, checkpoints }) => {
-  const lists = [...weeks.map(({ days }) => days), project, checkpoints];
+describe.each(plans)('%s rejasi', (_, plan) => {
+  const { weeks, projectTitle, project, checkpoints } = plan;
+  const days = weeks.flatMap((week) => week.days);
+  const texts = [
+    projectTitle,
+    ...[...days, ...project, ...checkpoints].map(({ text }) => text),
+  ];
 
-  it('uch tilda ham qatorlar soni teng va bo‘sh qator yo‘q', () => {
-    for (const list of lists)
+  it('uch tilda ham yozilgan, kod belgilari juft', () => {
+    for (const text of texts)
       for (const lang of LANGS) {
-        expect(rows(list[lang])).toHaveLength(rows(list.uz).length);
-        expect(rows(list[lang]).every((row) => row.trim())).toBe(true);
+        expect(text[lang].trim()).not.toBe('');
+        expect(text[lang].split('`').length % 2, text[lang]).toBe(1);
       }
   });
 
   it('har hafta 7 kun, faqat oxirgisi uzunroq bo‘lishi mumkin', () => {
-    const lengths = weeks.map(({ days }) => rows(days.uz).length);
+    const lengths = weeks.map((week) => week.days.length);
     expect(lengths.slice(0, -1).every((length) => length === 7)).toBe(true);
     expect(lengths.at(-1)).toBeGreaterThanOrEqual(7);
   });
 
-  it('mavzu takrorlanmaydi, kod belgilari juft', () => {
-    for (const list of lists)
-      for (const lang of LANGS)
-        for (const row of rows(list[lang]))
-          expect(row.split('`').length % 2, row).toBe(1);
-    expect(new Set(rows(checkpoints.uz)).size).toBe(
-      rows(checkpoints.uz).length,
-    );
+  it('checkpoint takrorlanmaydi', () => {
+    const names = checkpoints.map(({ text }) => text.uz);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('ruscha matnda o‘zbekcha, inglizchada kirillcha qolmagan', () => {
     const outside = (text: string) => text.replace(/`[^`]*`/g, '');
-    for (const list of lists) {
-      expect(outside(list.ru)).not.toMatch(/[‘]/);
-      expect(outside(list.en)).not.toMatch(/[а-яё]|o‘|g‘/i);
-      expect(outside(list.uz)).not.toMatch(/[а-яё]/i);
+    for (const { uz, ru, en } of texts) {
+      expect(outside(ru)).not.toMatch(/[‘]/);
+      expect(outside(en)).not.toMatch(/[а-яё]|o‘|g‘/i);
+      expect(outside(uz)).not.toMatch(/[а-яё]/i);
     }
   });
 });
 
 it('Docker rejasi Bekzod yuborgan 30 kun va 15 ta checkpoint', () => {
   const { weeks, checkpoints } = SUBJECT_PLANS.docker;
-  expect(weeks.flatMap(({ days }) => rows(days.uz))).toHaveLength(30);
-  expect(rows(checkpoints.uz)).toHaveLength(15);
+  expect(weeks.flatMap(({ days }) => days)).toHaveLength(30);
+  expect(checkpoints).toHaveLength(15);
 });
 
 describe('parsePlans', () => {
@@ -61,15 +61,21 @@ describe('parsePlans', () => {
     const { css }: Record<string, Plan> = parsePlans(
       '@ css\n# A | Б | C :: X | Y | Z\n~flex~\nBir | Один | One\n! Sayt | Сайт | Site\n- Menyu | Меню | Menu\n? Tayyor | Готово | Done',
     );
-    expect(css.weeks).toHaveLength(1);
-    expect(css.weeks[0].goal.ru).toBe('Y');
-    expect(css.weeks[0].days).toEqual({
-      uz: '`flex`\nBir',
-      ru: '`flex`\nОдин',
-      en: '`flex`\nOne',
+    expect(css).toEqual({
+      weeks: [
+        {
+          title: { uz: 'A', ru: 'Б', en: 'C' },
+          goal: { uz: 'X', ru: 'Y', en: 'Z' },
+          days: [
+            { text: { uz: '`flex`', ru: '`flex`', en: '`flex`' } },
+            { text: { uz: 'Bir', ru: 'Один', en: 'One' } },
+          ],
+        },
+      ],
+      projectTitle: { uz: 'Sayt', ru: 'Сайт', en: 'Site' },
+      project: [{ text: { uz: 'Menyu', ru: 'Меню', en: 'Menu' } }],
+      checkpoints: [{ text: { uz: 'Tayyor', ru: 'Готово', en: 'Done' } }],
     });
-    expect(css.project.en).toBe('Site\nMenu');
-    expect(css.checkpoints.uz).toBe('Tayyor');
   });
 
   it('tarjima yetishmasa, darrov aytadi', () => {

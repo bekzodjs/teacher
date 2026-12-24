@@ -344,13 +344,15 @@
   border-radius: 28px;
   background: var(--cream);
   color: var(--ink);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
+}
+/* Faqat pastki qism aylanadi: aylantirish chizig‘i sarlavha va burchaklarni buzmaydi. */
+.plan[open] {
+  display: flex;
+  flex-direction: column;
 }
 .plan header {
-  position: sticky;
-  z-index: 1;
-  top: 0;
+  flex: none;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -407,6 +409,10 @@
   rotate: 45deg;
 }
 .plan-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9db0cd transparent;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: break-word;

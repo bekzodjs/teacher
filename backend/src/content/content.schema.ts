@@ -188,6 +188,8 @@ const group = (
 const PRIVATE =
   'Pasport raqami yoki tug‘ilgan sana ko‘rinib turgan rasmni qo‘ymang, avval kesib oling.';
 
+const CODE_HELP = 'Buyruq va kodni `shunday` belgi ichiga oling.';
+
 export const SECTIONS: Section[] = [
   {
     key: 'person',
@@ -289,19 +291,30 @@ export const SECTIONS: Section[] = [
         ]),
         paragraph('result', 'O‘quvchi oxirida nima qila oladi', 300),
         group('plan', 'Kunma-kun reja', [
-          list('weeks', 'Haftalar', 'hafta', 20, [
+          list('weeks', 'Haftalar', 'hafta', 30, [
             line('title', 'Nomi', 80),
             line('goal', 'Maqsad', 160, { required: false }),
-            paragraph('days', 'Kunlar', 1200, {
-              help: 'Har qatorga bitta kun mavzusini yozing, kun raqami o‘zi qo‘yiladi. Buyruq va kodni `shunday` belgi ichiga oling.',
-            }),
+            list(
+              'days',
+              'Kunlar',
+              'kun',
+              31,
+              [line('text', 'Mavzu', 200, { help: CODE_HELP })],
+              'Kun raqamlari va jami kunlar o‘zi hisoblanadi. Kuni yo‘q hafta saytda chiqmaydi.',
+            ),
           ]),
-          paragraph('project', 'Yakuniy loyiha', 900, {
-            help: 'Har qatorga bitta talab yozing.',
-          }),
-          paragraph('checkpoints', 'Muhim checkpointlar', 1500, {
-            help: 'Har qatorga bittadan. O‘quvchi ularni o‘z brauzerida belgilab boradi.',
-          }),
+          line('projectTitle', 'Yakuniy loyiha nomi', 120, { required: false }),
+          list('project', 'Yakuniy loyiha talablari', 'talab', 20, [
+            line('text', 'Talab', 200, { help: CODE_HELP }),
+          ]),
+          list(
+            'checkpoints',
+            'Muhim checkpointlar',
+            'checkpoint',
+            40,
+            [line('text', 'Checkpoint', 200, { help: CODE_HELP })],
+            'O‘quvchi ularni o‘z brauzerida belgilab boradi, foiz o‘zi hisoblanadi.',
+          ),
         ]),
       ]),
     ],
