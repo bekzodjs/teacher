@@ -1,0 +1,20 @@
+import type { DataSource } from 'typeorm';
+import { Admin } from '../auth/admin.entity.js';
+import { ContentVersion } from '../content/content-version.entity.js';
+import { ContentSection } from '../content/content.entity.js';
+import { Message } from '../messages/message.entity.js';
+type Row = Record<string, unknown>;
+declare const TABLES: {
+    admin: typeof Admin;
+    content: typeof ContentSection;
+    content_versions: typeof ContentVersion;
+    messages: typeof Message;
+};
+export type TableName = keyof typeof TABLES;
+export type Snapshot = Record<TableName, Row[]>;
+export declare function takeSnapshot(database: DataSource): Promise<Snapshot>;
+export declare function applySnapshot(database: DataSource, snapshot: Snapshot): Promise<void>;
+export declare function isEmpty(database: DataSource): Promise<boolean>;
+export declare function saveSnapshot(path: string, snapshot: Snapshot): Promise<void>;
+export declare function loadSnapshot(path: string): Promise<Snapshot>;
+export {};

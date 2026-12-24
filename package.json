@@ -1,0 +1,9 @@
+{
+  "name": "teacher-hosting",
+  "private": true,
+  "scripts": {
+    "start": "node app.cjs",
+    "admin": "node backend/dist/auth/set-admin.js",
+    "restore": "node backend/dist/database/restore-backup.js"
+  }
+}
