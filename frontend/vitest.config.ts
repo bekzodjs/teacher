@@ -4,6 +4,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
   test: {
+    // Uslub fayllari testga matn sifatida kerak (styles.test.ts).
+    css: { include: [/\.css\?raw/] },
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: 'src/test/setup.ts',
