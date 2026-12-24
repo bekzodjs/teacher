@@ -5,7 +5,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import compression from 'compression';
 import type { NextFunction, Request, Response } from 'express';
 import { smallImages } from './images/small-images.js';
-import { NotFoundFilter } from './pages/not-found.filter.js';
+import { NotFoundFilter, unknownPage } from './pages/not-found.filter.js';
 import { PAGE_ROUTES } from './pages/pages.controller.js';
 import { imageCacheDir, siteDir, uploadsDir } from './paths.js';
 
@@ -32,7 +32,6 @@ export function configureApp(app: NestExpressApplication) {
   // Har bir yuklangan fayl yangi nom oladi, shuning uchun brauzer uni uzoq saqlayversin.
   app.useStaticAssets(uploads, {
     prefix: '/uploads/',
-    fallthrough: false,
     immutable: true,
     maxAge: '1y',
   });
@@ -47,6 +46,7 @@ export function configureApp(app: NestExpressApplication) {
           : 'public, max-age=86400',
       ),
   });
+  app.use(unknownPage);
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

@@ -107,7 +107,7 @@ const scenes: Partial<Record<string, ReactNode>> = {
 export function SubjectScene({ art }: { art: string }) {
   if (code[art])
     return (
-      <div className="editor" aria-hidden="true">
+      <div className="code-editor" aria-hidden="true">
         <i />
         <pre>{code[art]}</pre>
       </div>

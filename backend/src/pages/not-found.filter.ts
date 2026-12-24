@@ -4,7 +4,8 @@ import {
   ExceptionFilter,
   NotFoundException,
 } from '@nestjs/common';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
+import { PAGE_ROUTES } from './pages.controller.js';
 
 const PAGE = `<!doctype html>
 <html lang="uz">
@@ -21,6 +22,29 @@ a{background:#0a1c40;color:#fff;border-radius:99px;padding:13px 28px;font-weight
 <p>Страница не найдена. Page not found.</p>
 <a href="/">Bosh sahifa</a>
 </html>`;
+
+const ROUTES = PAGE_ROUTES.map(
+  (route) => new RegExp(`^${route.replace(':name', '[^/]+')}/?$`),
+);
+
+/** Sayt, API va fayllardan boshqa manzil so'ralsa, Express'ning inglizcha xatosi o'rniga o'z sahifamiz chiqadi. */
+export function unknownPage(
+  { path }: Request,
+  response: Response,
+  next: NextFunction,
+) {
+  const known = path.startsWith('/api/') || ROUTES.some((it) => it.test(path));
+  if (known && isDecodable(path)) next();
+  else response.status(404).type('html').send(PAGE);
+}
+
+function isDecodable(path: string) {
+  try {
+    return Boolean(decodeURIComponent(path));
+  } catch {
+    return false;
+  }
+}
 
 /** API xatoni JSON qilib, qolgan manzillar esa odam o'qiydigan sahifa qilib qaytaradi. */
 @Catch(NotFoundException)

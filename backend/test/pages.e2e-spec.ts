@@ -90,7 +90,7 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
   it('yo‘q fan 404 beradi', async () => {
     await get('/metod/kimyo').expect(404);
     await get('/fan/kimyo').expect(404).expect('Content-Type', /html/);
-    await get('/en/fan/%E0%A4%A').expect(400);
+    await get('/en/fan/%E0%A4%A').expect(404).expect('Content-Type', /html/);
   });
 
   it('matndagi HTML sahifani buzmaydi', async () => {
@@ -115,7 +115,10 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
 
   it('admin panel qidiruvga tushmaydi, yo‘q sahifa 404 beradi', async () => {
     await get('/admin').expect(200).expect('X-Robots-Tag', 'noindex');
-    await get('/yoq').expect(404).expect('Content-Type', /html/);
+    for (const path of ['/yoq', '/ru/yoq/yana', '/uploads/yoq.png']) {
+      const { text } = await get(path).expect(404);
+      expect(text).toContain('Bunday sahifa yo‘q');
+    }
     await get('/api/yoq').expect(404).expect('Content-Type', /json/);
     await get('/images/yuz.jpg').expect(200);
   });
