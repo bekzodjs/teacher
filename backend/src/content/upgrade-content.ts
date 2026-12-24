@@ -181,10 +181,29 @@ function upgradeEducation(data: Data) {
   };
 }
 
+/** Sertifikat surati chetidagi oq-kulrang hoshiyasiz qayta kesilgan. Fayl nomi yangi: eskisi brauzerlarda saqlanib qolgan. */
+const OLD_CERTIFICATE = '/images/najot-talim-sertifikat.jpg';
+
+function upgradeCertificates(data: Data) {
+  const items = (data.items ?? []) as Data[];
+  const isOld = (image: unknown) => image === OLD_CERTIFICATE;
+  if (!isOld(data.cover) && !items.some(({ image }) => isOld(image)))
+    return data;
+  const { cover } = DEFAULT_CONTENT.certificates;
+  return {
+    ...data,
+    cover: isOld(data.cover) ? cover : data.cover,
+    items: items.map((item) =>
+      isOld(item.image) ? { ...item, image: cover } : item,
+    ),
+  };
+}
+
 /** Avval saqlangan bo'limni hozirgi sxemaga moslaydi. Moslangan bo'limga tegmaydi. */
 export function upgradeSection(key: string, data: Data): Data {
   if (key === 'subjects') return upgradePlans(upgradeSubjects(data));
   if (key === 'ui') return upgradeUi(data);
+  if (key === 'certificates') return upgradeCertificates(data);
   if (key === 'education') return upgradeEducation(data);
   if (key === 'experience')
     return {

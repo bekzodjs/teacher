@@ -240,3 +240,15 @@ describe('upgradeSection: kunma-kun reja', () => {
     expect(upgradeSubjects(data)).toBe(data);
   });
 });
+
+it('sertifikat surati yangi kesilganiga almashadi, admin yuklagani qoladi', () => {
+  const old = '/images/najot-talim-sertifikat.jpg';
+  const { cover } = DEFAULT_CONTENT.certificates;
+  const own = { image: '/uploads/a.webp' };
+  const upgraded = upgradeSection('certificates', {
+    cover: old,
+    items: [{ image: old }, own],
+  });
+  expect(upgraded).toEqual({ cover, items: [{ image: cover }, own] });
+  expect(upgradeSection('certificates', upgraded)).toBe(upgraded);
+});

@@ -122,6 +122,10 @@ export type Content = {
     cover: string
     coverTitle: Text
     coverText: Text
+    /** Katta sertifikatni bergan markaz logosi. Bo‘sh bo‘lsa, chiqmaydi. */
+    coverLogo: string
+    /** Ro‘yxat ostidagi qo‘lyozma gap. */
+    motto: Text
     items: Certificate[]
   }
   extra: { sections: ExtraSection[] }

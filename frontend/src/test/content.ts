@@ -147,6 +147,8 @@ export const makeContent = (): Content => ({
     cover: '/images/sertifikat.webp',
     coverTitle: text('Kursni tugatganman'),
     coverText: text('Kurs haqida'),
+    coverLogo: '/images/markaz.png',
+    motto: text('Bilim kuch'),
     items: [
       { title: text('Rasmli'), text: text('2024'), icon: 'medal', image: '/images/a.webp', link: '' },
       { title: text('Havolali'), text: text('2025'), icon: 'book', image: '', link: 'https://example.uz/b' },

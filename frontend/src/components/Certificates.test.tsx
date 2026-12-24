@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
-import { makeContent } from '../test/content'
+import { empty, makeContent } from '../test/content'
 import { renderSite } from '../test/render'
 import { Certificates } from './Certificates'
 
@@ -38,4 +38,15 @@ it('faqat sertifikatlar chiqadi: rezyume va suratlar boshqa bo‘limlarda', () =
   const { container } = renderSite(<Certificates onOpen={vi.fn()} />)
   expect(container.querySelector('.cv, figure')).toBeNull()
   expect(screen.getAllByRole('listitem')).toHaveLength(2)
+})
+
+it('markaz logosi va qo‘lyozma gap chiqadi, admin o‘chirsa bo‘sh joy qolmaydi', () => {
+  const content = makeContent()
+  const { container, unmount } = renderSite(<Certificates onOpen={vi.fn()} />, content, 'ru')
+  expect(container.querySelector('.cover-name img')).toHaveAttribute('src', '/images/markaz.png')
+  expect(screen.getByText('Bilim kuch (ru)')).toBeInTheDocument()
+  unmount()
+  Object.assign(content.certificates, { coverLogo: '', coverTitle: empty, motto: empty })
+  const changed = renderSite(<Certificates onOpen={vi.fn()} />, content).container
+  expect(changed.querySelector('.cover-name, .motto')).toBeNull()
 })

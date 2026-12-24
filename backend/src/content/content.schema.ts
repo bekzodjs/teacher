@@ -477,6 +477,11 @@ export const SECTIONS: Section[] = [
         required: false,
       }),
       paragraph('coverText', 'Katta sertifikat izohi', 250),
+      image('coverLogo', 'Katta sertifikatni bergan markaz logosi'),
+      line('motto', 'Ro‘yxat ostidagi qo‘lyozma gap', 60, {
+        required: false,
+        help: 'Bo‘sh qolsa, chiqmaydi.',
+      }),
       list('items', 'Sertifikatlar', 'sertifikat', 40, [
         line('title', 'Nomi', 80),
         line('text', 'Kim bergan, qachon', 100, { required: false }),

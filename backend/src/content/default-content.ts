@@ -2515,7 +2515,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
       'Сертификаты и документы',
       'Certificates and documents',
     ),
-    cover: '/images/najot-talim-sertifikat.jpg',
+    cover: '/images/najot-talim-sertifikati.jpg',
     coverTitle: t(
       'Najot Ta’limda o‘qiganman',
       'Окончен курс в Najot Ta’lim',
@@ -2525,6 +2525,12 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
       'Najot Ta’lim markazining “Bootcamp Full Stack (NodeJS + VueJS)” kursini muvaffaqiyatli tamomlaganman. Sertifikat sanasi: 2024-yil 7-sentabr.',
       'Курс “Bootcamp Full Stack (NodeJS + VueJS)” в центре Najot Ta’lim успешно завершён. Дата сертификата: 7 сентября 2024 года.',
       'I completed the Bootcamp Full Stack (NodeJS + VueJS) course at the Najot Ta’lim centre. Certificate dated 7 September 2024.',
+    ),
+    coverLogo: '/images/najot-talim-logo.png',
+    motto: t(
+      'Bilim muvaffaqiyat kalitidir!',
+      'Знание – ключ к успеху!',
+      'Knowledge is the key to success!',
     ),
     items: [
       {
@@ -2572,7 +2578,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Najot Ta’lim, 7 September 2024',
         ),
         icon: 'code',
-        image: '/images/najot-talim-sertifikat.jpg',
+        image: '/images/najot-talim-sertifikati.jpg',
         link: '',
       },
     ],
