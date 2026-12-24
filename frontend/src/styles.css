@@ -1394,25 +1394,36 @@ a.exam-card:hover {
   padding: 24px;
   text-align: center;
 }
+/* Kattalashtirilgan rasm: atrofida oq ramka yo‘q. */
 dialog {
   border: 0;
-  padding: 14px;
-  border-radius: 16px;
-  background: #fff;
+  padding: 0;
+  background: none;
   max-width: min(94vw / var(--zoom), 780px);
   max-height: calc(94vh / var(--zoom));
 }
 dialog::backdrop {
   background: rgba(6, 16, 40, 0.8);
 }
+/* O‘lcham rasm nisbatidan hisoblanadi: zich ekranli telefonda ham butun joyni egallaydi. */
 dialog img {
   display: block;
-  max-width: 100%;
-  max-height: calc(94vh / var(--zoom) - 100px);
-  margin: 0 auto 12px;
+  width: min(94vw / var(--zoom), 780px, (94vh / var(--zoom) - 72px) * var(--ratio, 1));
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 14px;
 }
 dialog .btn {
-  width: 100%;
+  display: flex;
+  width: max-content;
+  margin-inline: auto;
+  background: #fff;
+  color: var(--navy);
+}
+@media (hover: hover) {
+  dialog .btn:hover {
+    background: var(--sand);
+  }
 }
 .certs li > * {
   display: flex;

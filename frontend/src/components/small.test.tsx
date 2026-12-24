@@ -36,6 +36,14 @@ describe('OpenDocument', () => {
 })
 
 describe('DocumentDialog', () => {
+  it('rasm yuklangach, o‘lchami uchun nisbatini beradi', () => {
+    renderSite(<DocumentDialog src="/a.webp" title="SAT" onClose={vi.fn()} />)
+    const image = screen.getByAltText('SAT')
+    Object.defineProperties(image, { naturalWidth: { value: 300 }, naturalHeight: { value: 400 } })
+    fireEvent.load(image)
+    expect(image.style.getPropertyValue('--ratio')).toBe('0.75')
+  })
+
   const open = () => {
     const onClose = vi.fn()
     renderSite(<DocumentDialog src="/a.webp" title="SAT" onClose={onClose} />)
