@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ApiError, uploadFile } from '../api'
 import { prepareImage } from './prepare-image'
 
@@ -12,6 +12,11 @@ type Props = {
 export function UploadButton({ kind, label, token, onUploaded }: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // Fayl yuborilayotganda boshqa maydonlar ham yoziladi: oxirgi chizilgan funksiya chaqirilmasa, ular o‘chib ketardi.
+  const latest = useRef(onUploaded)
+  useEffect(() => {
+    latest.current = onUploaded
+  })
 
   async function upload(input: HTMLInputElement) {
     const file = input.files?.[0]
@@ -20,7 +25,8 @@ export function UploadButton({ kind, label, token, onUploaded }: Props) {
     setError('')
     try {
       const blob = kind === 'image' ? await prepareImage(file) : file
-      onUploaded(await uploadFile(token, blob))
+      const url = await uploadFile(token, blob)
+      latest.current(url)
     } catch (reason) {
       setError(uploadError(reason, kind))
     } finally {

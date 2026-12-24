@@ -172,7 +172,7 @@ export default function AdminPage() {
               onDraft={(draft) => setDraft(section.key, draft)}
               onSaved={(values) => {
                 setError('')
-                setData({ ...data, content: { ...data.content, [section.key]: values } })
+                setData((now) => now && { ...now, content: { ...now.content, [section.key]: values } })
                 setDraft(section.key, undefined)
               }}
               onError={showError}
@@ -183,9 +183,9 @@ export default function AdminPage() {
             <Messages
               token={token}
               messages={data.messages}
-              onChange={(messages) => {
+              onChange={(change) => {
                 setError('')
-                setData({ ...data, messages })
+                setData((now) => now && { ...now, messages: change(now.messages) })
               }}
               onError={showError}
             />

@@ -57,7 +57,7 @@ export function seoHead(content: Content, lang: Lang, origin: string, page: stri
     `<link rel="canonical" href="${url}">`,
     ...LANGS.map((item) => `<link rel="alternate" hreflang="${item}" href="${address(item)}">`),
     `<link rel="alternate" hreflang="x-default" href="${address('uz')}">`,
-    meta('property', 'og:type', item ? 'website' : 'profile'),
+    meta('property', 'og:type', item ? (found.kind === 'metod' ? 'article' : 'website') : 'profile'),
     meta('property', 'og:site_name', person.name),
     meta('property', 'og:title', title),
     meta('property', 'og:description', description),

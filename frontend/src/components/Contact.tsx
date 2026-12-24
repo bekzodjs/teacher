@@ -72,10 +72,10 @@ export function Contact() {
               </a>
             )}
             {person.linkedin && (
-            <a href={`https://www.linkedin.com/in/${person.linkedin}/`} target="_blank" rel="noopener">
-              <Icon name="in" />
-              in/{person.linkedin}
-            </a>
+              <a href={`https://www.linkedin.com/in/${person.linkedin}/`} target="_blank" rel="noopener">
+                <Icon name="in" />
+                in/{person.linkedin}
+              </a>
             )}
             <div>
               <Icon name="pin" />

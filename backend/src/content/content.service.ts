@@ -71,12 +71,11 @@ export class ContentService implements OnModuleInit {
     );
   }
 
+  /** Oxirgi o'qilgan ma'lumotning vaqti: baza javob bermaganda ham ma'lum. */
   async lastChange(): Promise<Date> {
-    const [latest] = await this.sections.find({
-      order: { updatedAt: 'DESC' },
-      take: 1,
-    });
-    return latest.updatedAt;
+    if (!this.lastRead) await this.findAll();
+    const times = this.lastRead!.map(({ updatedAt }) => updatedAt.getTime());
+    return new Date(Math.max(...times));
   }
 
   async update(key: string, input: unknown): Promise<Record<string, unknown>> {

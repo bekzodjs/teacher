@@ -1,9 +1,9 @@
 import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
+import { PORTRAIT_SIZES } from '../images'
 import { Formulas, HeroShapes } from './Art'
 import { CvButton } from './CvButton'
 import { Icon } from './Icon'
-import { PORTRAIT_SIZES } from '../images'
 import { SiteImage } from './SiteImage'
 
 export function Hero() {

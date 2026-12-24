@@ -41,7 +41,7 @@ it('o‘qildi deb belgilaydi, boshqa xabarlarga tegmaydi', async () => {
   fakeServer({ 'PATCH /api/messages/1': { body: message(1, { isRead: true }) } })
   const { onChange } = show([message(1), read])
   await click('O‘qildi deb belgilash')
-  expect(onChange).toHaveBeenCalledWith([message(1, { isRead: true }), read])
+  expect(onChange.mock.lastCall?.[0]([message(1), read])).toEqual([message(1, { isRead: true }), read])
 })
 
 it('o‘qilganini yana o‘qilmagan qilsa bo‘ladi', async () => {
@@ -59,7 +59,7 @@ it('tasdiqlamasdan o‘chirmaydi', async () => {
   expect(server.requests()).toEqual([])
   await click('O‘chirish')
   await click('Ha, butunlay o‘chirish')
-  expect(onChange).toHaveBeenCalledWith([])
+  expect(onChange.mock.lastCall?.[0]([message(1)])).toEqual([])
 })
 
 it('server xato qaytarsa, ro‘yxat o‘zgarmaydi', async () => {

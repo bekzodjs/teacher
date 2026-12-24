@@ -74,3 +74,15 @@ it('rasm ochilmasa va internet uzilsa, xabarlar har xil', async () => {
   await userEvent.upload(screen.getByLabelText('Yuklash'), pdf)
   expect(await screen.findByRole('alert')).toHaveTextContent('Internetni tekshirib')
 })
+
+it('yuklanayotganda sahifa o‘zgarsa, natija oxirgi holatga yoziladi', async () => {
+  let answer = () => {}
+  fakeServer({ [POST]: () => new Promise((resolve) => (answer = () => resolve({ body: { url: '/a' } }))) })
+  const [before, after] = [vi.fn(), vi.fn()]
+  const { rerender } = render(<UploadButton kind="pdf" label="Yuklash" token="sir" onUploaded={before} />)
+  await userEvent.upload(screen.getByLabelText('Yuklash'), pdf)
+  rerender(<UploadButton kind="pdf" label="Yuklash" token="sir" onUploaded={after} />)
+  answer()
+  await vi.waitFor(() => expect(after).toHaveBeenCalledWith('/a'))
+  expect(before).not.toHaveBeenCalled()
+})

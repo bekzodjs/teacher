@@ -67,7 +67,7 @@ describe('PagesController', () => {
     ['https://bekzod.uz', 'https://bekzod.uz'],
     ['https://bekzod.uz/ru/?a=1', 'https://bekzod.uz'],
     ['', 'http://localhost:3000'],
-    ['noto‘g‘ri manzil', ''],
+    ['noto‘g‘ri manzil', 'http://localhost:3000'],
   ])('sayt manzili "%s" bo‘lsa, havolalar "%s" bilan', async (site, origin) => {
     const robots = await controllerWith(site).controller.robots(request);
     expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml\n`);

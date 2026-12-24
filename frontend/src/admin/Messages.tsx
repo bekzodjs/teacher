@@ -5,7 +5,8 @@ import { formatDate } from './format-date'
 type Props = {
   token: string
   messages: Message[]
-  onChange: (messages: Message[]) => void
+  /** Ro‘yxatning eng oxirgi holatini o‘zgartiradi. */
+  onChange: (change: (messages: Message[]) => Message[]) => void
   onError: (reason: unknown) => void
 }
 
@@ -15,7 +16,7 @@ export function Messages({ token, messages, onChange, onError }: Props) {
   async function toggleRead(message: Message) {
     try {
       const updated = await setMessageRead(token, message.id, !message.isRead)
-      onChange(messages.map((item) => (item.id === updated.id ? updated : item)))
+      onChange((current) => current.map((item) => (item.id === updated.id ? updated : item)))
     } catch (reason) {
       onError(reason)
     }
@@ -24,7 +25,7 @@ export function Messages({ token, messages, onChange, onError }: Props) {
   async function remove(id: number) {
     try {
       await deleteMessage(token, id)
-      onChange(messages.filter((item) => item.id !== id))
+      onChange((current) => current.filter((item) => item.id !== id))
       setConfirmId(null)
     } catch (reason) {
       onError(reason)

@@ -1,8 +1,9 @@
-import compression from 'compression';
 import { join } from 'node:path';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import compression from 'compression';
+import type { NextFunction, Request, Response } from 'express';
 import { smallImages } from './images/small-images.js';
 import { NotFoundFilter } from './pages/not-found.filter.js';
 import { PAGE_ROUTES } from './pages/pages.controller.js';
@@ -14,6 +15,15 @@ export function configureApp(app: NestExpressApplication) {
   app.useGlobalFilters(new NotFoundFilter());
   app.useBodyParser('json', { limit: '1mb' });
   app.disable('x-powered-by');
+  app.use((_request: Request, response: Response, next: NextFunction) => {
+    response.set({
+      'X-Content-Type-Options': 'nosniff',
+      // Begona sayt admin panelni o'z ichiga joylab, tugmalarini bostira olmasin.
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    });
+    next();
+  });
   app.use(compression());
   const uploads = uploadsDir(app.get(ConfigService));
   const cache = imageCacheDir(app.get(ConfigService));
@@ -25,8 +35,6 @@ export function configureApp(app: NestExpressApplication) {
     fallthrough: false,
     immutable: true,
     maxAge: '1y',
-    setHeaders: (response) =>
-      response.setHeader('X-Content-Type-Options', 'nosniff'),
   });
   // index.html ni PagesController beradi, bu yerdan faqat rasm, CSS va JS olinadi.
   app.useStaticAssets(siteDir, {

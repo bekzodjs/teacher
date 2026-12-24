@@ -145,8 +145,10 @@ ${urls.join('\n')}
   /** Admin panelda yozilgan manzil, u bo'sh bo'lsa, so'rov kelgan manzil. */
   private origin(content: Record<string, unknown>, request: Request): string {
     const { siteUrl } = content.seo as Seo;
-    const address = siteUrl || `${request.protocol}://${request.get('host')}`;
+    const address = [siteUrl, `${request.protocol}://${request.get('host')}`]
+      // Noto'g'ri yozilgan manzil butun saytni ochilmaydigan qilib qo'ymasin.
+      .find((item) => /^https?:/.test(item) && URL.canParse(item));
     // URL noto'g'ri belgilarni o'tkazmaydi, shuning uchun natija HTML va XML uchun xavfsiz.
-    return URL.canParse(address) ? new URL(address).origin : '';
+    return new URL(address ?? 'http://localhost').origin;
   }
 }
