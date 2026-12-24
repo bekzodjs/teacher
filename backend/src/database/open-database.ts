@@ -10,6 +10,7 @@ import { ContentSection } from '../content/content.entity.js';
 import { Message } from '../messages/message.entity.js';
 import { backendDir } from '../paths.js';
 import { startLocalPostgres } from './local-postgres.js';
+import { isMysql, mysqlOptions } from './mysql.js';
 import { readOldSqlite } from './old-sqlite.js';
 import { applySnapshot, isEmpty } from './snapshot.js';
 
@@ -17,18 +18,33 @@ const ENTITIES = [Admin, AdminSession, Message, ContentSection, ContentVersion];
 
 export const connect = (url: string) =>
   new DataSource({
-    type: 'postgres',
-    url,
+    ...(isMysql(url)
+      ? mysqlOptions(url)
+      : {
+          type: 'postgres',
+          url,
+          // Baza javob bermasa, mehmon uzoq kutib qolmasin.
+          extra: { connectionTimeoutMillis: 5000 },
+        }),
     entities: ENTITIES,
     // Jadvallarni entity fayllariga qarab o'zi yaratadi. Loyiha kattalashsa, migratsiyaga o'ting.
     synchronize: true,
-    // Baza javob bermasa, mehmon uzoq kutib qolmasin.
-    extra: { connectionTimeoutMillis: 5000 },
   }).initialize();
+
+/** Parol alohida yozilsa (hosting panelidagi maxfiy maydon), manzilga qo'shiladi: istalgan belgi to'g'ri keladi. */
+export function withPassword(url?: string, password?: string) {
+  if (!url || !password) return url;
+  const full = new URL(url);
+  full.password = encodeURIComponent(password);
+  return full.href;
+}
 
 /** DATABASE_URL dagi bazaga ulanadi. U yozilmagan bo'lsa, shu kompyuterdagi o'z bazasini yoqadi. */
 export async function openDatabase(config: ConfigService): Promise<DataSource> {
-  const url = config.get<string>('DATABASE_URL');
+  const url = withPassword(
+    config.get<string>('DATABASE_URL'),
+    config.get<string>('DATABASE_PASSWORD'),
+  );
   if (url) return withOldData(await connect(url), config);
 
   const local = await startLocalPostgres(resolve(backendDir, 'data'));
@@ -56,7 +72,7 @@ async function withOldData(database: DataSource, config: ConfigService) {
   const old = await readOldSqlite(file);
   await applySnapshot(database, old);
   new Logger('Baza').log(
-    `Eski ma'lumotlar PostgreSQL ga ko'chirildi: ${old.content.length} ta bo'lim, ${old.messages.length} ta xabar`,
+    `Eski ma'lumotlar yangi bazaga ko'chirildi: ${old.content.length} ta bo'lim, ${old.messages.length} ta xabar`,
   );
   return database;
 }

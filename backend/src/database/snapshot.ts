@@ -20,8 +20,8 @@ export type TableName = keyof typeof TABLES;
 export type Snapshot = Record<TableName, Row[]>;
 
 const NAMES = Object.keys(TABLES) as TableName[];
-/** PostgreSQL bitta so'rovda 65 535 tadan ortiq qiymat olmaydi. */
-const CHUNK = 500;
+/** Bitta so'rovga shuncha qator: MySQL juda katta so'rovni qabul qilmaydi. */
+const CHUNK = 50;
 
 /** Hamma jadval bitta paytdagi holatda o'qiladi, o'sha paytda yozilayotgan narsa xalaqit bermaydi. */
 export function takeSnapshot(database: DataSource): Promise<Snapshot> {
@@ -36,13 +36,13 @@ export function takeSnapshot(database: DataSource): Promise<Snapshot> {
 /** Bazadagi hamma narsani nusxadagisiga almashtiradi. Xato chiqsa, baza avvalgidek qoladi. */
 export function applySnapshot(database: DataSource, snapshot: Snapshot) {
   return database.transaction(async (manager) => {
-    await manager.clear(AdminSession);
+    await deleteAll(manager, AdminSession);
     for (const name of NAMES) {
       const table = TABLES[name] as EntityTarget<Row>;
       const columns = database
         .getMetadata(table)
         .columns.map(({ propertyName }) => propertyName);
-      await manager.clear(table);
+      await deleteAll(manager, table);
       for (let from = 0; from < snapshot[name].length; from += CHUNK)
         await manager
           .createQueryBuilder()
@@ -58,11 +58,17 @@ export function applySnapshot(database: DataSource, snapshot: Snapshot) {
   });
 }
 
-/** Yangi yozuv nusxadagi eng katta raqamdan keyingisini oladi. */
-const continueNumbering = (manager: EntityManager, table: TableName) =>
-  manager.query(
+/** clear() emas: MySQL da u tranzaksiyani yopib qo'yadi, xato chiqsa ma'lumot qaytmay qoladi. */
+const deleteAll = (manager: EntityManager, table: EntityTarget<object>) =>
+  manager.createQueryBuilder().delete().from(table).execute();
+
+/** Yangi yozuv nusxadagi eng katta raqamdan keyingisini oladi. MySQL buni o'zi qiladi. */
+async function continueNumbering(manager: EntityManager, table: TableName) {
+  if (manager.connection.options.type !== 'postgres') return;
+  await manager.query(
     `SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE(MAX(id), 0) + 1, false) FROM ${table}`,
   );
+}
 
 export async function isEmpty(database: DataSource): Promise<boolean> {
   for (const name of NAMES)
