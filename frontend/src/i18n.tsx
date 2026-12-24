@@ -6,7 +6,7 @@ export type Lang = (typeof LANGS)[number]
 export type Text = Record<Lang, string>
 
 /** Har til o‘z manzilida turadi. backend/src/pages/pages.controller.ts dagi manzillar bilan bir xil. */
-export const LANG_PATHS: Record<Lang, string> = { uz: '/', ru: '/ru', en: '/en' }
+const LANG_PATHS: Record<Lang, string> = { uz: '/', ru: '/ru', en: '/en' }
 
 /** `page` ochilgan sahifa: "fan/react-js" yoki "metod/klaster". Bosh sahifada null. */
 export type Place = { lang: Lang; page: string | null }

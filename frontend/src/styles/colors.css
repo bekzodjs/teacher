@@ -1,0 +1,74 @@
+:root {
+  color-scheme: only light;
+  /* Juda katta ekranlarda butun sayt shuncha marta kattalashadi. */
+  --zoom: 1;
+  --cream: #fdf6ec;
+  --sand: #fbe9c8;
+  --card: #fffdf9;
+  --navy: #0a1c40;
+  --blue: #17498f;
+  --sky: #4a7fc4;
+  --gold: #f8b936;
+  --ink: #0d1a36;
+  --soft: #4b556b;
+  --line: #ecdfcb;
+  /* Tungi rejimda almashadigan ranglar: sarlavha va belgilar, havola, to‘ldirilgan tugma, iliq fon, kiritish maydoni. */
+  --title: var(--navy);
+  --link: var(--blue);
+  --fill: var(--navy);
+  --warm: var(--sand);
+  --shade: rgba(87, 60, 10, 0.09);
+  --glow: #fbe3b4;
+  --rule: #b9a988;
+  --field: #fff;
+  --field-line: #cfc3af;
+  --pale: #e3ecf8;
+  --pale-ink: #123b78;
+  --track: #dfe7f3;
+  --cool-panel: #eaf1fb;
+  --warm-panel: #fdf3df;
+  --cool-edge: #c9d5e8;
+  --warm-edge: #e3cfa3;
+  --chip-warm: #6d4a00;
+  --good: #17603b;
+  --bad: #a61b1b;
+  --shape: #f3e6d6;
+  --pencil: #776c61;
+  --font: "Plus Jakarta Sans", Manrope, system-ui, sans-serif;
+}
+/* Tungi rejim: tugmasi tepada (ThemeSwitch.tsx). Sahifa chizilguncha index.html dagi kod yoqib qo‘yadi. */
+:root[data-theme="dark"] {
+  color-scheme: only dark;
+  --cream: #081226;
+  --card: #0f1d3b;
+  --navy: #112852;
+  --blue: #245aa6;
+  --ink: #e9eefa;
+  --soft: #b4c0d8;
+  --line: #243861;
+  --title: #f3f6fd;
+  --link: #93bbf2;
+  --fill: #2660b0;
+  --warm: #0b1930;
+  --shade: rgba(0, 0, 0, 0.32);
+  --glow: rgba(248, 185, 54, 0.16);
+  --rule: #3a4f7c;
+  --field: #0a1730;
+  --field-line: #5b74a6;
+  --pale: #1c3563;
+  --pale-ink: #cfe0fa;
+  --track: #22355e;
+  --cool-panel: #10224a;
+  --warm-panel: #16254a;
+  --cool-edge: #2c4474;
+  --warm-edge: #3b4a70;
+  --chip-warm: #f8d27f;
+  --good: #7fd6a4;
+  --bad: #ff9d8a;
+  --shape: #10203f;
+  --pencil: #9fb0d0;
+}
+/* Plus Jakarta Sans’da rus harflari yo‘q. */
+:root:lang(ru) {
+  --font: Manrope, system-ui, sans-serif;
+}

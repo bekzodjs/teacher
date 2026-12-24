@@ -1,0 +1,271 @@
+section {
+  padding-block: clamp(48px, 6vw, 84px);
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 28px;
+  padding-top: 44px;
+}
+/* columns.ts eng ko‘p ustun sonini beradi, joy yetmasa ustunlar o‘zi kamayadi. */
+.grid {
+  --gap: 24px;
+  --smallest: 270px;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(100%, max(var(--smallest), (100% - (var(--columns) - 1) * var(--gap)) / var(--columns))),
+      1fr
+    )
+  );
+}
+.note {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 28px);
+  padding: clamp(20px, 3vw, 30px) clamp(22px, 3vw, 38px);
+  border-radius: 26px;
+  background: var(--gold);
+  color: var(--navy);
+}
+.note .ic {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+.note h2 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+.note p {
+  margin-top: 4px;
+  font-weight: 500;
+}
+.about {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(24px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+/* Fanlar 4 tadan ko‘p bo‘lsa, “Men haqimda” tepada, fanlar esa butun kenglikda turadi. */
+.two.many {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 32px;
+}
+.many .about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.many .ticks {
+  grid-area: 1 / 2 / span 2;
+}
+/* Harflar kattalashtirilib sarlavha rasm yoniga sig‘may qolsa, pastga tushadi. */
+.about .top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+/* Sig‘guncha rasm yonida turadi, so‘zi sig‘masa pastga tushadi. */
+.about .top h2 {
+  flex: 1 1 0;
+  min-width: min-content;
+  max-width: 100%;
+}
+.about .face {
+  width: clamp(150px, 15vw, 190px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 3px var(--gold);
+  flex: none;
+  cursor: zoom-in;
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+.about .face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .about .face:hover {
+    transform: perspective(500px) rotateX(calc(var(--y, 0) * -24deg)) rotateY(calc(var(--x, 0) * 24deg)) scale(1.06);
+    box-shadow:
+      0 0 0 7px var(--gold),
+      0 18px 34px rgba(10, 28, 64, 0.25);
+  }
+}
+.about .face:active {
+  transform: scale(0.96);
+}
+.ticks li {
+  display: flex;
+  gap: 11px;
+  padding: 5px 0;
+  font-weight: 500;
+}
+.ticks .ic {
+  color: var(--navy);
+  background: var(--gold);
+  border-radius: 6px;
+  padding: 3px;
+  margin-top: 2px;
+}
+.subj > p {
+  margin: 10px 0 22px;
+  max-width: 36em;
+}
+.cards {
+  display: grid;
+  gap: 16px;
+}
+.cards {
+  grid-template-columns: 1fr 1fr;
+}
+@media (min-width: 900px) {
+  .many .cards,
+  .more-subjects .cards {
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  }
+}
+.cards li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.cards svg,
+.cards img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+/* Toq sonli fanlarda oxirgisi butun qatorni egallaydi. */
+@media (max-width: 899px) {
+  .cards li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+.cards div {
+  padding: 16px 18px 19px;
+}
+.cards li {
+  display: flex;
+  flex-direction: column;
+}
+.cards div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* Havola butun kartani egallaydi: qayeriga bosilsa ham sahifasi ochiladi. */
+.opens {
+  position: relative;
+}
+.opens h3 a {
+  text-decoration: none;
+}
+.opens h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+}
+.opens h3 a:focus-visible {
+  outline: 0;
+}
+.opens h3 a:focus-visible::after {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.cards .more {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 700;
+}
+.cards .more .ic {
+  width: 18px;
+  height: 18px;
+}
+.tech-title {
+  margin: clamp(36px, 4.5vw, 56px) 0 20px;
+}
+.tech {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+@media (max-width: 1023px) {
+  .tech li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+.tech li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.tech .logos {
+  flex: none;
+  gap: 8px;
+  min-width: 48px;
+  height: 48px;
+}
+.tech .logos img {
+  width: 44px;
+  height: 44px;
+}
+.tech .logo-git img {
+  width: 34px;
+}
+.tech p {
+  margin-top: 2px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .opens:hover {
+    border-color: var(--sky);
+  }
+  .cards .opens:hover .more {
+    text-decoration: underline;
+  }
+}
+.cards :is(h3, p, .more),
+.tech :is(h3, p) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.cards p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+  margin-top: 4px;
+}

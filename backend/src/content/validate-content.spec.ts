@@ -119,6 +119,7 @@ describe('cleanFields', () => {
       'https://example.uz/a.png',
       'http://example.uz',
       '/images/a.png',
+      '/images/logolar/a.webp',
       '/uploads/3f-1.webp',
     ])('"%s" qabul qilinadi', (value) => {
       expect(check({ type }, value)).toEqual({ value, errors: {} });
@@ -131,6 +132,7 @@ describe('cleanFields', () => {
       '//example.uz/a.png',
       '/uploads/../../.env',
       '/boshqa/a.png',
+      '/images/../a.png',
     ])('"%s" rad etiladi', (value) => {
       expect(check({ type }, value).errors).toEqual({
         x: 'Havola https:// bilan boshlanishi kerak',

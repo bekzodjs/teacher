@@ -4,7 +4,7 @@ import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { SiteImage } from './SiteImage'
 
-/** Rasmning eni bo‘yiga nisbati styles.css ga beriladi. */
+/** Rasmning eni bo‘yiga nisbati CSS ga beriladi. */
 const saveRatio = ({ currentTarget: image }: SyntheticEvent<HTMLImageElement>) => {
   if (image.naturalHeight) image.style.setProperty('--ratio', String(image.naturalWidth / image.naturalHeight))
 }

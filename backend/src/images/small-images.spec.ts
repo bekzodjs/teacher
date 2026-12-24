@@ -28,6 +28,8 @@ describe('smallImages', () => {
       .withMetadata({ orientation: 6 })
       .jpeg()
       .toFile(join(dir, 'katta.jpg'));
+    mkdirSync(join(dir, 'logolar'));
+    await sharp(join(dir, 'katta.jpg')).toFile(join(dir, 'logolar', 'a.png'));
     writeFileSync(join(dir, 'buzuq.png'), 'rasm emas');
     writeFileSync(join(dir, 'sir.txt'), 'sir');
   });
@@ -45,6 +47,17 @@ describe('smallImages', () => {
       expect([width, height]).toEqual([480, 960]);
     }
     expect(readdirSync(cache)).toHaveLength(1);
+  });
+
+  it('papka ichidagi rasm ham kichrayadi, papkadan tashqariga chiqib bo‘lmaydi', async () => {
+    const { headers } = await get('/uploads/logolar/a.png?w=160').expect(200);
+    expect(headers['content-type']).toBe('image/webp');
+    const inner = express().use(
+      '/logolar',
+      smallImages(join(dir, 'logolar'), cache),
+    );
+    await request(inner).get('/logolar/..%2Fkatta.jpg?w=160').expect(404);
+    await request(inner).get('/logolar/a.png?w=160').expect(200);
   });
 
   it('boshqa kenglik so‘ralsa, asl rasm ketadi', async () => {

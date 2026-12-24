@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Icon } from './Icon'
 
-/** Metodning rasmi. Ranglari kartaning rangidan olinadi: styles.css dagi .method-… */
+/** Metodning rasmi. Ranglari kartaning rangidan olinadi: styles/methods.css dagi .method-… */
 const scenes: Partial<Record<string, ReactNode>> = {
   brainstorm: (
     <>

@@ -133,13 +133,16 @@ describe('upgradeSection: ta’lim suratlari', () => {
   const upgrade = (data: Record<string, unknown>) =>
     upgradeSection('education', data) as Education;
   const buildings = [
-    '/images/pedagogik-markaz.jpg',
-    '/images/najot-talim-markazi.jpg',
+    '/images/talim/pedagogik-markaz.webp',
+    '/images/talim/najot-talim-markazi.webp',
   ];
-  const graduation = { image: '/images/bitiruv-marosimi.jpg' };
+  const graduation = { image: '/images/talim/bitiruv-marosimi.webp' };
   const old = {
     universities: [
-      { photo: '/images/milliy-universitet.jpg', credit: { author: 'Mina' } },
+      {
+        photo: '/images/talim/milliy-universitet.webp',
+        credit: { author: 'Mina' },
+      },
       {
         photo: '/images/tatu.jpg',
         credit: { author: 'Humoyun' },
@@ -154,7 +157,7 @@ describe('upgradeSection: ta’lim suratlari', () => {
     expect(universities[0]).toEqual(old.universities[0]);
     expect(universities[1]).toMatchObject({
       name: 'TATU',
-      photo: '/images/tatu-bino.jpg',
+      photo: '/images/talim/tatu-bino.webp',
       credit: { author: '' },
     });
     expect(photos.map(({ image }) => image)).toEqual([
@@ -251,6 +254,24 @@ it('sertifikat surati yangi kesilganiga almashadi, admin yuklagani qoladi', () =
   });
   expect(upgraded).toEqual({ cover, items: [{ image: cover }, own] });
   expect(upgradeSection('certificates', upgraded)).toBe(upgraded);
+});
+
+it('rasmlarning eski manzili papkali WebP ga almashadi, yuklangan rasm qoladi', () => {
+  const data = {
+    portrait: '/images/portret.webp',
+    face: '/images/yuz.jpg',
+    items: [{ logo: '/images/tatu-logo.jpg' }, { logo: '/uploads/yuz.jpg' }],
+  };
+  const upgraded = upgradeSection('person', data);
+  expect(upgraded).toEqual({
+    portrait: '/images/portret/portret.webp',
+    face: '/images/portret/yuz.webp',
+    items: [
+      { logo: '/images/logolar/tatu-logo.webp' },
+      { logo: '/uploads/yuz.jpg' },
+    ],
+  });
+  expect(upgradeSection('person', upgraded)).toBe(upgraded);
 });
 
 describe('upgradeSection: aloqa', () => {

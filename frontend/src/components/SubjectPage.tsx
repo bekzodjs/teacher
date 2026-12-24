@@ -17,7 +17,7 @@ import { SiteImage } from './SiteImage'
 /** Fan nomi yonidagi belgi. Texnologiyalarda uning o‘rnida logo turadi. */
 const SIGNS: Partial<Record<string, string>> = { maths: 'x²', informatics: '01', sat: 'SAT', programming: '</>' }
 
-/** Fanning o‘z sahifasi: ranglari subject.css da, jonli misoli demos/ da. */
+/** Fanning o‘z sahifasi: ranglari styles/subject-colors.css da, jonli misoli demos/ da. */
 export function SubjectPage({ subject }: { subject: Subject }) {
   const { subjects, ui } = useContent()
   const { t } = useLanguage()

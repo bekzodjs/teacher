@@ -1,0 +1,408 @@
+/* Sertifikatlar: ramkasiz, sahifa foniga qo‘shilib ketadi. */
+.proof {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --leaf: #249a55;
+}
+.proof::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  left: max(-60px, calc(50% - 760px));
+  width: 380px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(200deg, var(--glow), transparent);
+}
+.proof-wave {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: clamp(230px, 25vw, 400px);
+}
+.certs {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: center;
+}
+.certs:not(.no-cover) .proof-list {
+  padding-left: clamp(24px, 4vw, 52px);
+  border-left: 1px solid var(--rule);
+}
+.proof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+.proof-head h2 {
+  flex: 1;
+}
+.proof-head h2::after,
+.cover-name + p::before {
+  content: "";
+  display: block;
+  width: min(230px, 60%);
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 8px 100% 100% 8px;
+  background: var(--leaf);
+}
+.cover-name + p::before {
+  width: 56px;
+  height: 3px;
+  margin: 0 0 8px;
+}
+.cap-art {
+  flex: none;
+  width: clamp(110px, 16vw, 200px);
+}
+.certs ul {
+  display: grid;
+  gap: 12px;
+  max-width: 660px;
+  margin-top: 20px;
+}
+.cover-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cover-name img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.motto {
+  max-width: 660px;
+  margin-top: 26px;
+  color: var(--title);
+  font: 600 clamp(29px, 3.6vw, 42px) / 1.15 "Caveat Text", cursive;
+  text-align: center;
+  rotate: -3deg;
+}
+#zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+  font:
+    600 14px/1.4 var(--font);
+  color: var(--title);
+}
+#zoom span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+}
+#zoom ~ p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+#zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Rasm kelguncha joyi band turadi, keyin o‘z o‘lchamini oladi: sahifa sakramaydi. */
+  aspect-ratio: auto 3/4;
+  background: var(--warm);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(87, 60, 10, 0.22);
+  margin-bottom: 14px;
+}
+figure {
+  margin: 0;
+  background: var(--warm);
+  border-radius: 26px;
+  overflow: hidden;
+}
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.gallery {
+  margin-top: 20px;
+  --gap: 20px;
+}
+/* Sertifikatlar ko‘p: ro‘yxat to‘liq kenglikda, ichida bir necha ustun. */
+.many .certs {
+  align-items: start;
+}
+.many .certs ul {
+  max-width: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  column-gap: 32px;
+}
+.certs.no-cover {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tiles {
+  margin-top: 28px;
+}
+.tiles li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.tiles li > div {
+  padding: 20px 22px 24px;
+}
+.tiles p {
+  margin-top: 6px;
+  color: var(--soft);
+  white-space: pre-line;
+}
+.tiles a {
+  display: inline-block;
+  padding: 10px 0 2px;
+  font-weight: 700;
+  color: var(--link);
+}
+.extra {
+  padding-top: 0;
+}
+.extra .intro {
+  margin-top: 12px;
+  max-width: 44em;
+}
+figcaption {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 22px 15px;
+}
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin: 24px 0 28px;
+}
+.paper {
+  display: block;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  cursor: zoom-in;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 6/5;
+}
+.big {
+  display: block;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.skills {
+  width: 100%;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.ielts .skills {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.skills li {
+  flex: 1;
+  align-items: center;
+  max-height: 68px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #4a7fc4;
+  padding: 8px 0;
+}
+.others {
+  grid-column: 1/-1;
+}
+.others li {
+  display: grid;
+}
+.exam-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  border: 1.5px solid #3e6cb0;
+  border-radius: 20px;
+  padding: 22px 24px;
+  background: none;
+  color: #ccd8ee;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+button.exam-card,
+a.exam-card {
+  cursor: pointer;
+}
+button.exam-card:hover,
+a.exam-card:hover {
+  border-color: var(--gold);
+}
+.exam {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #fff;
+}
+.exam-card .big {
+  font-size: 40px;
+  color: var(--gold);
+  margin: 8px 0;
+}
+.exam-card small {
+  font-size: 0.5em;
+  color: #fff;
+}
+.loading {
+  min-height: calc(100vh / var(--zoom));
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+}
+/* Kattalashtirilgan rasm: atrofida oq ramka yo‘q. */
+dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: min(94vw / var(--zoom), 780px);
+  max-height: calc(94vh / var(--zoom));
+}
+dialog::backdrop {
+  background: rgba(6, 16, 40, 0.8);
+}
+/* O‘lcham rasm nisbatidan hisoblanadi: zich ekranli telefonda ham butun joyni egallaydi. */
+dialog img {
+  display: block;
+  width: min(94vw / var(--zoom), 780px, (94vh / var(--zoom) - 72px) * var(--ratio, 1));
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+}
+dialog .btn {
+  display: flex;
+  width: max-content;
+  margin-inline: auto;
+  background: #fff;
+  color: var(--navy);
+}
+@media (hover: hover) {
+  dialog .btn:hover {
+    background: var(--sand);
+  }
+}
+.certs li > * {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  padding: 9px 26px 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: var(--card);
+  box-shadow: 0 5px 14px rgba(87, 60, 10, 0.07);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.certs li > :is(a, button) {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .certs li > :is(a, button):hover {
+    border-color: var(--leaf);
+  }
+}
+.certs li .ic {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 14px;
+  border-radius: 50%;
+  background: #d5ecd9;
+  color: #0c3a38;
+}
+.certs li b,
+.certs li span {
+  display: block;
+  line-height: 1.4;
+}
+.certs li span span {
+  font-size: 15px;
+  color: var(--soft);
+}
+@media (max-width: 1300px) {
+  .proof {
+    padding-bottom: 130px;
+  }
+  .proof-wave {
+    width: 21vw;
+  }
+}
+@media (max-width: 767px) {
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #zoom {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+  .certs:not(.no-cover) .proof-list {
+    padding: 0;
+    border: 0;
+  }
+  .proof {
+    padding-bottom: 170px;
+  }
+  .proof-wave {
+    width: 190px;
+  }
+  .certs li > * {
+    gap: 14px;
+    padding-right: 18px;
+  }
+  .certs li .ic {
+    width: 52px;
+    height: 52px;
+    padding: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .cap-art {
+    display: none;
+  }
+}

@@ -6,9 +6,9 @@ type Values = Record<string, unknown>;
 const isObject = (value: unknown): value is Values =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Saytning o'zidagi fayl: /images/... yoki /uploads/... */
+/** Saytning o'zidagi fayl: /images/portret/yuz.webp yoki /uploads/... */
 const isLocalFile = (value: string) =>
-  /^\/(images|uploads)\/[\w.-]+$/.test(value);
+  /^\/(images\/([\w-]+\/)?|uploads\/)[\w.-]+$/.test(value);
 
 /** Faqat http va https: "javascript:" kabi xavfli havolalar saytga tushmaydi. */
 function isWebAddress(value: string) {

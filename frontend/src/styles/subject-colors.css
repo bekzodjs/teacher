@@ -1,0 +1,70 @@
+/* Har fanning rangi. */
+.art-informatics,
+.art-programming,
+.art-react,
+.art-node,
+.art-nextjs,
+.art-docker,
+.art-flutter,
+.art-nestjs {
+  --panel: var(--navy);
+  --panel-ink: #e6edf9;
+  --edge: #35568f;
+}
+.art-informatics,
+.art-node,
+.art-nextjs,
+.art-docker {
+  --top: var(--navy);
+  --top2: #17305f;
+}
+.art-programming,
+.art-javascript,
+.art-python,
+.art-git {
+  --top: var(--gold);
+  --top2: #ffcd61;
+  --sign-ink: var(--navy);
+  --chip: var(--warm);
+  --chip-ink: var(--chip-warm);
+}
+.art-html,
+.art-nestjs,
+.art-express {
+  --top: #fbe0ab;
+  --top2: var(--gold);
+  --chip: var(--warm);
+  --chip-ink: var(--chip-warm);
+}
+.art-sat,
+.art-css,
+.art-tailwind,
+.art-typescript,
+.art-flutter {
+  --top: var(--sky);
+  --top2: var(--blue);
+}
+.art-sat,
+.art-html,
+.art-python,
+.art-git {
+  --panel: var(--warm-panel);
+  --edge: var(--warm-edge);
+}
+.art-css,
+.art-typescript,
+.art-postgresql,
+.art-tailwind {
+  --panel: var(--cool-panel);
+}
+.art-css,
+.art-typescript,
+.art-javascript,
+.art-express,
+.art-git,
+.art-python,
+.art-html,
+.art-postgresql {
+  --accent: var(--fill);
+  --accent-ink: #fff;
+}

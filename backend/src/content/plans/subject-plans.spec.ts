@@ -3,7 +3,6 @@ import { parsePlans, type Plan } from './parse-plans.js';
 import { SUBJECT_PLANS } from './subject-plans.js';
 
 const LANGS = ['uz', 'ru', 'en'] as const;
-const rows = (text: string) => text.split('\n');
 const plans = Object.entries(SUBJECT_PLANS);
 
 it('hamma fanning rejasi bor', () => {

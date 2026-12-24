@@ -1,0 +1,123 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  margin-right: auto;
+}
+/* Joy torayganda ism ikki qatorga tushadi, menyu esa bir qatorda qoladi. */
+header .logo {
+  flex-shrink: 1000;
+}
+.logo span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  max-width: 13em;
+  line-height: 1.2;
+}
+.logo img {
+  width: 38px;
+  height: 32px;
+  flex: none;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 18px;
+}
+nav a {
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 12px 0;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  nav a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 7px;
+  }
+}
+.lang {
+  display: flex;
+  flex: none;
+  border: 1.5px solid var(--title);
+  border-radius: 99px;
+  padding: 2px;
+}
+.lang a {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: var(--title);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 44px;
+  height: 40px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.lang a[aria-current] {
+  background: var(--fill);
+  color: #fff;
+}
+/* Kunduzi chapda oy, tunda o‘ngda quyosh to‘ldirilgan doirada turadi: bosilsa, shu rejimga o‘tadi. */
+.theme {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1.5px solid var(--title);
+  border-radius: 99px;
+  background: none;
+  color: var(--title);
+  cursor: pointer;
+}
+.theme .ic {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+}
+:root:not([data-theme="dark"]) .theme .ic:first-child,
+:root[data-theme="dark"] .theme .ic:last-child {
+  background: var(--fill);
+  color: #fff;
+}
+/* Qora logolar tungi fonda ko‘rinmay qolmasin. */
+:root[data-theme="dark"] .tech :is(.logo-express img, .logo-git img + img) {
+  filter: invert(1);
+}
+:root[data-theme="dark"] .cap-art {
+  filter: brightness(1.75);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+#menu {
+  display: none;
+}

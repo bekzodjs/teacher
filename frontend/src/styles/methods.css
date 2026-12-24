@@ -1,0 +1,139 @@
+/* Metodlar: karta va rasm rangi har metodda boshqacha, sayt ranglaridan. */
+.methods-panel {
+  padding: clamp(24px, 4.5vw, 60px) clamp(16px, 4.5vw, 60px);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: var(--navy);
+  color: #fff;
+}
+#metodlar {
+  padding-top: 0;
+}
+.methods-panel > p {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: #c9d7ee;
+  font-size: 17px;
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 16px;
+}
+.methods-panel .methods {
+  margin-top: clamp(22px, 3vw, 36px);
+}
+.methods li,
+.method-page,
+.choices.method label {
+  --m-back: var(--blue);
+  --m-ink: #fff;
+  --m-main: var(--gold);
+  --m-card: #fff;
+  --m-line: #8fb2e2;
+  --m-dot: var(--sky);
+}
+.methods .method-brainstorm,
+.method-page.method-brainstorm {
+  --m-back: var(--gold);
+  --m-ink: var(--navy);
+  --m-main: #fff;
+  --m-card: #ffe3a6;
+  --m-line: var(--navy);
+}
+.methods .method-kwl,
+.method-page.method-kwl {
+  --m-back: var(--sand);
+  --m-ink: var(--navy);
+  --m-main: var(--gold);
+  --m-card: #fff;
+  --m-line: var(--navy);
+}
+.methods .method-project,
+.method-page.method-project {
+  --m-back: #cfe0f6;
+  --m-ink: var(--navy);
+  --m-main: var(--gold);
+  --m-card: #fff;
+  --m-line: var(--blue);
+  --m-dot: #c2452d;
+}
+.methods li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 24px;
+  background: var(--m-back);
+  color: var(--m-ink);
+}
+.methods li > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.methods li > .ic {
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  color: var(--m-main);
+}
+.methods h3 {
+  font-size: clamp(20px, 2vw, 25px);
+}
+.methods p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.methods .more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.methods .more .ic {
+  width: 18px;
+  height: 18px;
+}
+.methods .opens h3 a::after {
+  border-radius: 24px;
+}
+.methods .method-brainstorm h3 a:focus-visible::after {
+  outline-color: var(--navy);
+}
+@media (hover: hover) {
+  .methods .opens:hover .more {
+    text-decoration: underline;
+  }
+}
+.method-scene {
+  display: block;
+  width: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s-main {
+  fill: var(--m-main);
+}
+.s-card {
+  fill: var(--m-card);
+}
+.s-dot {
+  fill: var(--m-dot);
+}
+.s-line {
+  fill: none;
+  stroke: var(--m-line);
+  stroke-width: 4;
+}
+@media (max-width: 420px) {
+  .methods li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .methods .method-scene {
+    max-width: 210px;
+  }
+}

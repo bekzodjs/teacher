@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { rename, rm, stat } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import type { NextFunction, Request, Response } from 'express';
 import sharp from 'sharp';
 
 /** frontend/src/images.ts dagi bilan bir xil. Boshqa kenglik yasalmaydi, disk to'lib qolmasin. */
-export const WIDTHS = [160, 320, 480, 800, 1200, 1600];
+const WIDTHS = [160, 320, 480, 800, 1200, 1600];
 const YEAR = 'public, max-age=31536000, immutable';
 
 /**
@@ -20,11 +20,16 @@ export function smallImages(sourceDir: string, cacheDir: string) {
 
   return async (request: Request, response: Response, next: NextFunction) => {
     const width = Number(request.query.w);
-    const name = basename(decodeName(request.path));
-    if (!WIDTHS.includes(width) || !/\.(jpe?g|png|webp)$/i.test(name))
+    const root = resolve(sourceDir);
+    const source = join(root, decodePath(request.path));
+    if (
+      !WIDTHS.includes(width) ||
+      !/\.(jpe?g|png|webp)$/i.test(source) ||
+      // "../" bilan rasmlar papkasidan tashqariga chiqib bo'lmaydi.
+      !source.startsWith(root + sep)
+    )
       return next();
     try {
-      const source = join(sourceDir, name);
       const { mtimeMs, size } = await stat(source);
       const key = createHash('sha256')
         .update([source, mtimeMs, size, width].join('|'))
@@ -45,7 +50,7 @@ export function smallImages(sourceDir: string, cacheDir: string) {
   };
 }
 
-function decodeName(path: string) {
+function decodePath(path: string) {
   try {
     return decodeURIComponent(path);
   } catch {

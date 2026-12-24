@@ -42,7 +42,7 @@ export type Method = {
   result: Text
 }
 
-export type Certificate = { title: Text; text: Text; icon: string; image: string; link: string }
+type Certificate = { title: Text; text: Text; icon: string; image: string; link: string }
 export type University = {
   name: Text
   status: Text
@@ -53,8 +53,8 @@ export type University = {
   logo: string
   credit: { author: string; source: string; license: string; licenseUrl: string }
 }
-export type OtherScore = { name: Text; score: string; max: string; text: Text; image: string; link: string }
-export type ExtraSection = {
+type OtherScore = { name: Text; score: string; max: string; text: Text; image: string; link: string }
+type ExtraSection = {
   title: Text
   text: Text
   cards: { title: Text; text: Text; image: string; link: string }[]

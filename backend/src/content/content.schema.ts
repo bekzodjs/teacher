@@ -1,11 +1,11 @@
 /**
  * Saytdagi tahrirlanadigan hamma narsa shu yerda tasvirlangan.
  * Admin paneldagi formalar ham, serverdagi tekshiruv ham shundan yasaladi:
- * yangi maydon kerak bo'lsa, shu yerga, default-content.ts ga va
+ * yangi maydon kerak bo'lsa, shu yerga, defaults/ papkasiga va
  * frontend/src/content.ts dagi turga qo'shing.
  */
 export const LANGS = ['uz', 'ru', 'en'] as const;
-export const ICONS = [
+const ICONS = [
   'medal',
   'globe',
   'book',
@@ -44,7 +44,7 @@ export const ICONS = [
   'mobile',
   'search',
 ] as const;
-export const ARTS = [
+const ARTS = [
   'maths',
   'informatics',
   'sat',
@@ -69,7 +69,7 @@ export const ARTS = [
 ] as const;
 
 /** Metodning rasmi va jonli misoli. "own" tanlansa, belgi chiqadi. */
-export const METHOD_ARTS = [
+const METHOD_ARTS = [
   'brainstorm',
   'cluster',
   'kwl',

@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(84px * var(--zoom));
+  /* iPhone yonga burilganda ba'zi matnlarni o'zicha kattalashtirmasin. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 2200px) {
+  :root {
+    --zoom: 1.25;
+  }
+}
+@media (min-width: 3200px) {
+  :root {
+    --zoom: 1.75;
+  }
+}
+body {
+  zoom: var(--zoom);
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font:
+    16px/1.6 var(--font);
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1 {
+  font-size: clamp(min(34px, 10vw), 4.1vw, 50px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(min(27px, 8vw), 3vw, 38px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+a {
+  color: inherit;
+}
+img,
+svg {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1200px, 100% - 40px);
+  margin-inline: auto;
+}
+.soft {
+  color: var(--soft);
+}
+.ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: 99px;
+  border: 1.5px solid var(--fill);
+  background: var(--fill);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+}
+.btn.line {
+  background: transparent;
+  color: var(--title);
+}
+@media (hover: hover) {
+  .btn.line:hover {
+    background: var(--fill);
+    color: #fff;
+  }
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+@media (hover: hover) {
+  .btn.gold:hover {
+    background: #ffcd61;
+    border-color: #ffcd61;
+  }
+}
+.btn .ic {
+  width: 19px;
+  height: 19px;
+}

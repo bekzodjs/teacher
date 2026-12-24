@@ -201,30 +201,50 @@ function upgradeEducation(data: Data) {
   };
 }
 
-/** Sertifikat surati chetidagi oq-kulrang hoshiyasiz qayta kesilgan. Fayl nomi yangi: eskisi brauzerlarda saqlanib qolgan. */
-const OLD_CERTIFICATE = '/images/najot-talim-sertifikat.jpg';
+/** Nomi, formati yoki papkasi almashgan rasmlar. Admin yuklagan rasmlar (/uploads) bu yerga kirmaydi. */
+const MOVED_IMAGES: Record<string, string> = {
+  // Chetidagi oq-kulrang hoshiyasiz qayta kesilgan.
+  '/images/najot-talim-sertifikat.jpg':
+    '/images/sertifikatlar/najot-talim-sertifikati.webp',
+  '/images/portret.webp': '/images/portret/portret.webp',
+  '/images/yuz.jpg': '/images/portret/yuz.webp',
+  '/images/milliy-universitet.jpg': '/images/talim/milliy-universitet.webp',
+  '/images/tatu-bino.jpg': '/images/talim/tatu-bino.webp',
+  '/images/pedagogik-markaz.jpg': '/images/talim/pedagogik-markaz.webp',
+  '/images/najot-talim-markazi.jpg': '/images/talim/najot-talim-markazi.webp',
+  '/images/bitiruv-marosimi.jpg': '/images/talim/bitiruv-marosimi.webp',
+  '/images/najot-talim-sertifikati.jpg':
+    '/images/sertifikatlar/najot-talim-sertifikati.webp',
+  '/images/sat-matematika.png': '/images/sertifikatlar/sat-matematika.webp',
+  '/images/ielts-ballar.png': '/images/sertifikatlar/ielts-ballar.webp',
+  '/images/milliy-logo.jpg': '/images/logolar/milliy-logo.webp',
+  '/images/tatu-logo.jpg': '/images/logolar/tatu-logo.webp',
+  '/images/najot-talim-logo.png': '/images/logolar/najot-talim-logo.webp',
+};
 
-function upgradeCertificates(data: Data) {
-  const items = (data.items ?? []) as Data[];
-  const isOld = (image: unknown) => image === OLD_CERTIFICATE;
-  if (!isOld(data.cover) && !items.some(({ image }) => isOld(image)))
-    return data;
-  const { cover } = DEFAULT_CONTENT.certificates;
-  return {
-    ...data,
-    cover: isOld(data.cover) ? cover : data.cover,
-    items: items.map((item) =>
-      isOld(item.image) ? { ...item, image: cover } : item,
-    ),
-  };
+/** Bo'limning istalgan joyidagi eski rasm manzilini yangisiga almashtiradi. O'zgarmasa, o'zini qaytaradi. */
+function moveImages<T>(value: T): T {
+  if (typeof value === 'string')
+    return (MOVED_IMAGES[value] as T | undefined) ?? value;
+  if (typeof value !== 'object' || value === null) return value;
+  const entries = Object.entries(value);
+  const moved = entries.map(([key, item]) => [key, moveImages(item)]);
+  if (entries.every(([, item], index) => item === moved[index][1]))
+    return value;
+  return Array.isArray(value)
+    ? (moved.map(([, item]) => item as unknown) as T)
+    : (Object.fromEntries(moved) as T);
 }
 
 /** Avval saqlangan bo'limni hozirgi sxemaga moslaydi. Moslangan bo'limga tegmaydi. */
 export function upgradeSection(key: string, data: Data): Data {
+  return moveImages(upgradeFields(key, data));
+}
+
+function upgradeFields(key: string, data: Data): Data {
   if (key === 'subjects') return upgradePlans(upgradeSubjects(data));
   if (key === 'ui') return upgradeUi(data);
   if (key === 'contact') return upgradeContact(data);
-  if (key === 'certificates') return upgradeCertificates(data);
   if (key === 'education') return upgradeEducation(data);
   if (key === 'experience')
     return {

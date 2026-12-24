@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { SECTIONS, type Field } from './content.schema.js';
 import { DEFAULT_CONTENT } from './default-content.js';
 import { cleanFields, type Errors } from './validate-content.js';
@@ -33,4 +35,14 @@ describe('sxema va boshlang‘ich ma’lumot', () => {
   it.each(SECTIONS)('$key: maydon nomi takrorlanmaydi', ({ fields }) => {
     expect(repeatedKeys(fields)).toEqual([]);
   });
+});
+
+it('boshlang‘ich ma’lumotdagi har bir rasm saytning rasmlar papkasida bor', () => {
+  const images = JSON.stringify(DEFAULT_CONTENT).match(/\/images\/[^"]+/g)!;
+  expect(images.length).toBeGreaterThan(10);
+  const missing = images.filter(
+    (path) =>
+      !existsSync(join(import.meta.dirname, '../../../frontend/public', path)),
+  );
+  expect(missing).toEqual([]);
 });

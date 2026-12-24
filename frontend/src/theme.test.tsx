@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import page from '../index.html?raw'
 import { ThemeSwitch } from './components/ThemeSwitch'
-import styles from './styles.css?raw'
+import colors from './styles/colors.css?raw'
 import { renderSite } from './test/render'
 import { currentTheme, setTheme, THEME_KEY } from './theme'
 
@@ -95,7 +95,7 @@ describe('sahifa ochilganda', () => {
     expect(root.dataset.theme).toBeUndefined()
     const color = open('/ru')
     expect(root.dataset.theme).toBe('dark')
-    expect(styles).toContain(`--cream: ${color};`)
+    expect(colors).toContain(`--cream: ${color};`)
   })
 
   it('tanlov bo‘lmasa, sayt kunduzgi ochiladi', () => {

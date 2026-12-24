@@ -119,6 +119,6 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
       expect(text).toContain('Bunday sahifa yo‘q');
     }
     await get('/api/yoq').expect(404).expect('Content-Type', /json/);
-    await get('/images/yuz.jpg').expect(200);
+    await get('/images/portret/yuz.webp').expect(200);
   });
 });

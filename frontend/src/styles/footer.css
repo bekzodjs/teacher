@@ -1,0 +1,33 @@
+footer {
+  background: var(--navy);
+  color: #fff;
+  padding-block: 30px;
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+footer .logo {
+  flex: none;
+  max-width: 100%;
+  margin: 0;
+}
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+footer li a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  footer li a:hover {
+    color: var(--gold);
+  }
+}

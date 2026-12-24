@@ -9,7 +9,7 @@ import { MethodScene } from './MethodScene'
 import { HomeLink } from './SiteLink'
 import '../subject.css'
 
-/** Metodning o‘z sahifasi. Tuzilishi fan sahifasi bilan bir xil, ranglari subject.css da. */
+/** Metodning o‘z sahifasi. Tuzilishi fan sahifasi bilan bir xil, ranglari styles/method-page.css da. */
 export function MethodPage({ method }: { method: Method }) {
   const { methods, ui } = useContent()
   const { t } = useLanguage()

@@ -108,12 +108,15 @@ Boshqa serverda qo‘lda yoqish uchun `npm install`, `npm run build`, `npm start
 | --- | --- |
 | Matn, rasm, havola, sertifikat va boshqa ma’lumotlar | `/admin` sahifasi |
 | Admin paneldagi maydonlar ro‘yxati | `backend/src/content/content.schema.ts` |
-| Bo‘sh bazaga yoziladigan boshlang‘ich ma’lumot | `backend/src/content/default-content.ts` |
-| Ranglar va joylashuv | `frontend/src/styles.css` |
+| Bo‘sh bazaga yoziladigan boshlang‘ich ma’lumot | `backend/src/content/defaults` papkasi, kunma-kun rejalar `backend/src/content/plans` da |
+| Kunduzgi va tungi ranglar | `frontend/src/styles/colors.css` |
+| Har bo‘limning joylashuvi | `frontend/src/styles` papkasi, kichik ekranlar `responsive.css` da |
+| Saytning o‘zidagi rasmlar | `frontend/public/images`: `portret`, `talim`, `sertifikatlar`, `logolar` papkalari (WebP) |
+| Rasmlarning asl nusxalari | `asl-rasmlar` papkasi, saytga chiqmaydi |
 | Sahifa bo‘limlari | `frontend/src/components` |
 | Sarlavha, tavsif va boshqa SEO teglari kodi | `frontend/src/seo.ts` |
 | Baza jadvallari | `backend/src/content/content.entity.ts`, `backend/src/messages/message.entity.ts` |
-| Shriftlar | `frontend/public/fonts`, `frontend/src/styles.css` ning boshi |
+| Shriftlar | `frontend/public/fonts`, `frontend/src/styles/fonts.css` |
 | Rasmlarning kichik nusxalari | `backend/src/images/small-images.ts`, `frontend/src/images.ts` |
 | Server sozlamasi (nginx, systemd) | `server` papkasi |
 | Baza manzili, zaxira papkasi, port | `backend/.env` |

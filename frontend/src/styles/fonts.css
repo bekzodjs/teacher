@@ -1,0 +1,52 @@
+/* Shriftlar o‘zimizning serverda turadi: Google’ga ulanish kutilmaydi. Fayllar: public/fonts */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Faqat rasmlardagi formulalar: faylda shu belgilargina bor. */
+@font-face {
+  font-family: "Caveat";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/caveat-formulas.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00B2, U+222B;
+}
+/* Sertifikatlar bo‘limidagi qo‘lyozma gap. Admin uni o‘zgartira oladi, shuning uchun hamma harflar bor. */
+@font-face {
+  font-family: "Caveat Text";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+02BB-02BC, U+2013-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: "Caveat Text";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-cyrillic.woff2") format("woff2");
+  unicode-range: U+0401, U+0410-044F, U+0451, U+040E, U+045E, U+049A-049B, U+0492-0493, U+04B2-04B3;
+}

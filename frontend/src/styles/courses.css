@@ -1,0 +1,82 @@
+.cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 26px;
+  background: var(--navy);
+  color: #fff;
+}
+.cv p {
+  margin-top: 6px;
+  color: #ccd8ee;
+}
+.job-document {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--link);
+  font-weight: 700;
+}
+.training {
+  display: grid;
+  gap: 24px clamp(28px, 4vw, 56px);
+  margin-top: 28px;
+}
+.training > div:first-child:not(.gallery) {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 26px;
+  background: var(--card);
+}
+.training h3 {
+  font-size: 22px;
+}
+.training .gallery {
+  margin: 0;
+  /* Uchta surat planshetda ham bitta qatorga sig‘adi. */
+  --smallest: 205px;
+}
+.training figure {
+  background: var(--card);
+}
+@media (min-width: 900px) {
+  .training.beside {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+.courses {
+  display: grid;
+  gap: 22px;
+  margin-top: 20px;
+}
+.training:not(.beside) .courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+.courses li {
+  display: flex;
+  gap: 16px;
+}
+.courses .ic {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--warm);
+  color: var(--title);
+}
+.courses b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.courses span {
+  font-weight: 600;
+}
+.courses p {
+  color: var(--soft);
+  font-size: 15px;
+}
