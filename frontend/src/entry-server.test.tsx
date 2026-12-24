@@ -12,6 +12,8 @@ it('brauzersiz ham tayyor sahifa beradi', () => {
   expect(body).toMatch(/^<div id="root">.*<header.*<footer/)
   expect(body).toContain('Bosh sarlavha (ru)')
   const json = /<script type="application\/json" id="content">(.*?)<\/script>/s.exec(body)![1]
+  // Rejalar uzun: bosh sahifa ularsiz keladi.
+  for (const item of content.subjects.items) delete item.plan
   expect(JSON.parse(json)).toEqual(content)
   // useLayoutEffect kabi serverda ishlamaydigan narsa bo‘lsa, React shu yerga yozadi.
   expect(console.error).not.toHaveBeenCalled()
@@ -24,6 +26,8 @@ it('fan sahifasini chizadi, sahifasi yo‘q fan uchun null qaytaradi', () => {
   expect(head).toContain('<title>Matematika, Ali Valiyev</title>')
   expect(body).toContain('Batafsil matn')
   expect(body).toContain('<h1>Matematika</h1>')
+  expect(body).toContain('≈ 3 kun')
+  expect(body.match(/"plan":/g)).toHaveLength(1)
   expect(render({ ...page, page: 'fan/fizika' })).toBeNull()
 })
 

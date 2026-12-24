@@ -178,3 +178,32 @@ describe('upgradeSection: ta’lim suratlari', () => {
     expect(upgrade(edited)).toBe(edited);
   });
 });
+
+describe('upgradeSection: kunma-kun reja', () => {
+  const six = { value: { uz: '6' }, label: { uz: 'mavzu' } };
+  const own = { value: { uz: 'UZ / RU' }, label: { uz: 'dars tili' } };
+  const saved = (uz: string) => ({
+    ...old(uz),
+    details: { uz: 'Admin matni' },
+    facts: [six, own],
+  });
+
+  it('“6 mavzu” o‘rniga tayyor reja qo‘yiladi, qolgani o‘zgarmaydi', () => {
+    const [react] = itemsOf([saved('React.js')]) as Record<string, unknown>[];
+    expect(react.facts).toEqual([own]);
+    expect(react.details).toEqual({ uz: 'Admin matni' });
+    expect(react.plan).toEqual(
+      (defaults as Record<string, unknown>[]).find(
+        ({ title }) => (title as { uz: string }).uz === 'React.js',
+      )!.plan,
+    );
+  });
+
+  it('admin qo‘shgan fanda reja bo‘sh, keyin o‘chirilgan reja qaytmaydi', () => {
+    const items = itemsOf([saved('Fizika')]) as Record<string, unknown>[];
+    expect(items).toHaveLength(1);
+    expect(items[0].plan).toMatchObject({ weeks: [] });
+    const data = { items };
+    expect(upgradeSubjects(data)).toBe(data);
+  });
+});

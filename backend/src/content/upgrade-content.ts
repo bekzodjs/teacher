@@ -3,6 +3,41 @@ import { DEFAULT_CONTENT } from './default-content.js';
 type Data = Record<string, unknown>;
 type Subject = Record<string, unknown> & { title: { uz: string } };
 
+const NO_PLAN = {
+  weeks: [],
+  project: { uz: '', ru: '', en: '' },
+  checkpoints: { uz: '', ru: '', en: '' },
+};
+
+/**
+ * Kunma-kun reja paydo bo'lguncha fan sahifasida "6 mavzu" degan umumiy katak turardi.
+ * Uni olib tashlab, o'rniga tayyor rejani qo'yadi. Rejasi bor (bo'sh bo'lsa ham) fanga tegmaydi.
+ */
+function upgradePlans(data: Data) {
+  const saved = (data.items ?? []) as Subject[];
+  if (saved.every((item) => 'plan' in item)) return data;
+  type Fact = { value: { uz: string }; label: { uz: string } };
+  const items = saved.map((item) => {
+    if ('plan' in item) return item;
+    const known = (DEFAULT_CONTENT.subjects.items as Subject[]).find(
+      ({ title }) => title.uz === item.title.uz,
+    );
+    return {
+      ...item,
+      facts: ((item.facts ?? []) as Fact[]).filter(
+        ({ value, label }) => !(value.uz === '6' && label.uz === 'mavzu'),
+      ),
+      plan: known?.plan ?? NO_PLAN,
+    };
+  });
+  return { ...data, items };
+}
+
+/** Fanlarda batafsil qism yo'q paytdagi yozuv. */
+export const hasOldSubjects = ({ items = [] }: Data) =>
+  (items as Subject[]).length > 0 &&
+  !(items as Subject[]).some((item) => 'details' in item);
+
 /**
  * Avval fanlarda faqat nom va izoh bor edi. O'sha paytda saqlangan ro'yxatga
  * batafsil matn va mavzularni, so'ng yangi fanlarni qo'shadi.
@@ -11,7 +46,7 @@ type Subject = Record<string, unknown> & { title: { uz: string } };
  */
 function upgradeSubjects(data: Data) {
   const saved = (data.items ?? []) as Subject[];
-  if (!saved.length || saved.some((item) => 'details' in item)) return data;
+  if (!hasOldSubjects(data)) return data;
 
   const defaults = DEFAULT_CONTENT.subjects.items as Subject[];
   const sameTitle = (list: Subject[], { title }: Subject) =>
@@ -25,6 +60,7 @@ function upgradeSubjects(data: Data) {
         facts: known?.facts ?? [],
         topics: known?.topics ?? [],
         result: known?.result ?? { uz: '', ru: '', en: '' },
+        plan: known?.plan ?? NO_PLAN,
       };
     }),
     ...defaults.filter((item) => !sameTitle(saved, item)),
@@ -108,7 +144,7 @@ function upgradeEducation(data: Data) {
 
 /** Avval saqlangan bo'limni hozirgi sxemaga moslaydi. Moslangan bo'limga tegmaydi. */
 export function upgradeSection(key: string, data: Data): Data {
-  if (key === 'subjects') return upgradeSubjects(data);
+  if (key === 'subjects') return upgradePlans(upgradeSubjects(data));
   if (key === 'ui') return upgradeUi(data);
   if (key === 'education') return upgradeEducation(data);
   if (key === 'experience')

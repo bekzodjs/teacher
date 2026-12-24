@@ -35,6 +35,22 @@ export function ContentProvider({ initial, children }: { initial: Content | null
     }
   }, [initial, attempt])
 
+  // Sahifa yengil ochilishi uchun rejalarsiz kelgan. Ular sahifa chizilgach, orqa fonda olinadi.
+  const incomplete = Boolean(content?.subjects.items.some(({ plan }) => !plan))
+  useEffect(() => {
+    if (!incomplete) return
+    let active = true
+    fetchContent()
+      .then((data) => {
+        if (active) setContent(data)
+      })
+      // Internet uzilgan bo‘lsa, keyingi sahifa ochilganda yana urinadi.
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [incomplete, page])
+
   const found = content && findPage(content, page)
   const title = content && (found ? pageTitle(content, found.item, t) : t(content.seo.title))
   useEffect(() => {

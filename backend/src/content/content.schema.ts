@@ -288,6 +288,21 @@ export const SECTIONS: Section[] = [
           line('text', 'Izoh', 160, { required: false }),
         ]),
         paragraph('result', 'O‘quvchi oxirida nima qila oladi', 300),
+        group('plan', 'Kunma-kun reja', [
+          list('weeks', 'Haftalar', 'hafta', 20, [
+            line('title', 'Nomi', 80),
+            line('goal', 'Maqsad', 160, { required: false }),
+            paragraph('days', 'Kunlar', 1200, {
+              help: 'Har qatorga bitta kun mavzusini yozing, kun raqami o‘zi qo‘yiladi. Buyruq va kodni `shunday` belgi ichiga oling.',
+            }),
+          ]),
+          paragraph('project', 'Yakuniy loyiha', 900, {
+            help: 'Har qatorga bitta talab yozing.',
+          }),
+          paragraph('checkpoints', 'Muhim checkpointlar', 1500, {
+            help: 'Har qatorga bittadan. O‘quvchi ularni o‘z brauzerida belgilab boradi.',
+          }),
+        ]),
       ]),
     ],
   },

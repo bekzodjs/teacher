@@ -13,6 +13,7 @@ import { ContentSection } from './content.entity.js';
 import { SECTIONS } from './content.schema.js';
 import { DEFAULT_CONTENT } from './default-content.js';
 import {
+  hasOldSubjects,
   moveOutOfCertificates,
   upgradeSection,
   upgradeTexts,
@@ -48,7 +49,7 @@ export class ContentService implements OnModuleInit {
       (await this.sections.find()).map(({ key, data }) => [key, data]),
     );
     // Matnlar faqat bir marta, fanlar yangilanganda almashadi.
-    const isOld = upgradeSection('subjects', all.subjects) !== all.subjects;
+    const isOld = hasOldSubjects(all.subjects);
     for (const [key, data] of Object.entries(moveOutOfCertificates(all)))
       await this.replace(
         key,

@@ -18,7 +18,7 @@ async function open(path: string, body = '<div id="root"></div>') {
 
 it('serverdan kelgan HTML ni qayta chizmaydi, jonlantiradi', async () => {
   const errors = vi.spyOn(console, 'error').mockReturnValue()
-  const server = fakeServer({})
+  const server = fakeServer({ 'GET /api/content': { body: makeContent() } })
   const { body } = render({ content: makeContent(), lang: 'ru', origin: 'https://ali.uz' })!
   window.history.replaceState(null, '', '/ru')
   document.body.innerHTML = body
@@ -26,7 +26,8 @@ it('serverdan kelgan HTML ni qayta chizmaydi, jonlantiradi', async () => {
   await act(() => import('./main'))
   expect(screen.getByRole('heading', { level: 1 })).toBe(heading)
   expect(heading).toHaveTextContent('Bosh sarlavha (ru)')
-  expect(server.requests()).toEqual([])
+  // Faqat rejalar orqa fonda olinadi, sahifa ularni kutmaydi.
+  expect([...new Set(server.requests())]).toEqual(['GET /api/content'])
   // Server va brauzer har xil chizsa, React shu yerga yozadi.
   expect(errors).not.toHaveBeenCalled()
 })

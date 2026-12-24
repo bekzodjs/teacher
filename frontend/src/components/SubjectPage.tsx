@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Subject } from '../content'
 import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
@@ -5,6 +6,8 @@ import { Contact } from './Contact'
 import { demos } from './demos'
 import { Icon } from './Icon'
 import { HomeLink } from './SiteLink'
+import { planDays, planTexts } from './plan'
+import { PlanDialog } from './PlanDialog'
 import { isTech, SubjectCards } from './SubjectCards'
 import { SubjectScene } from './SubjectScene'
 import { TechLogo } from './TechLogo'
@@ -18,7 +21,11 @@ const SIGNS: Partial<Record<string, string>> = { maths: 'x²', informatics: '01'
 export function SubjectPage({ subject }: { subject: Subject }) {
   const { subjects, ui } = useContent()
   const { t } = useLanguage()
-  const { art, image, title, text, details, facts, topics, result } = subject
+  const { art, image, title, text, details, facts, topics, result, plan } = subject
+  const [planOpen, setPlanOpen] = useState(false)
+  const openPlan = () => setPlanOpen(true)
+  const days = planDays(plan)
+  const words = planTexts(days, plan?.weeks.length ?? 0)
   // O‘z rasmi qo‘yilgan fan tayyor fanlardan emas, unga boshqa fanning misoli tushib qolmasin.
   const Demo = image ? undefined : demos[art]
 
@@ -44,8 +51,16 @@ export function SubjectPage({ subject }: { subject: Subject }) {
                 <p>{t(text)}</p>
               </div>
             </div>
-            {facts.length > 0 && (
+            {(facts.length > 0 || days > 0) && (
               <ul className="short">
+                {days > 0 && (
+                  <li className="plan-fact">
+                    <button type="button" aria-haspopup="dialog" onClick={openPlan}>
+                      <b>{t(words.length)}</b> <span>{t(words.open)}</span>
+                      <Icon name="arrow" />
+                    </button>
+                  </li>
+                )}
                 {facts.map(({ value, label }, index) => (
                   <li key={index}>
                     <b>{t(value)}</b> <span>{t(label)}</span>
@@ -68,11 +83,25 @@ export function SubjectPage({ subject }: { subject: Subject }) {
             {topics.map((topic, index) => (
               <li key={index}>
                 <Icon name={topic.icon} />
-                <h3>{t(topic.title)}</h3>
+                <h3>
+                  {days > 0 ? (
+                    <button type="button" aria-haspopup="dialog" onClick={openPlan}>
+                      {t(topic.title)}
+                    </button>
+                  ) : (
+                    t(topic.title)
+                  )}
+                </h3>
                 <p>{t(topic.text)}</p>
               </li>
             ))}
           </ul>
+          {days > 0 && (
+            <button type="button" className="btn plan-open" aria-haspopup="dialog" onClick={openPlan}>
+              <span>{t(words.openAll)}</span>
+              <Icon name="arrow" />
+            </button>
+          )}
         </section>
       )}
       {Demo && (
@@ -107,6 +136,7 @@ export function SubjectPage({ subject }: { subject: Subject }) {
           <SubjectCards except={subject} />
         </section>
       )}
+      {plan && planOpen && <PlanDialog subject={subject} plan={plan} onClose={() => setPlanOpen(false)} />}
     </main>
   )
 }

@@ -15,6 +15,15 @@ export type Subject = {
   topics: { icon: string; title: Text; text: Text }[]
   /** O‘quvchi oxirida nima qila oladi. */
   result: Text
+  /** Uzun matn: birinchi sahifada faqat ochilgan fanniki keladi, qolganini content-context keyin so‘raydi. */
+  plan?: Plan
+}
+
+/** Kunma-kun reja. `days`, `project` va `checkpoints` da har qator alohida band. */
+export type Plan = {
+  weeks: { title: Text; goal: Text; days: Text }[]
+  project: Text
+  checkpoints: Text
 }
 
 export type Method = {

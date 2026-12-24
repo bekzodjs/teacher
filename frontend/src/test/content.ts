@@ -1,9 +1,11 @@
-import type { Content } from '../content'
+import type { Content, Plan } from '../content'
 import type { Text } from '../i18n'
 
 /** Uch tildagi matn: "Salom", "Salom (ru)", "Salom (en)". */
 export const text = (uz: string): Text => ({ uz, ru: `${uz} (ru)`, en: `${uz} (en)` })
 export const empty: Text = { uz: '', ru: '', en: '' }
+
+const noPlan: Plan = { weeks: [], project: empty, checkpoints: empty }
 
 /** Testlar uchun kichik, lekin to‘liq sayt ma’lumoti. Har chaqiruvda yangi nusxa. */
 export const makeContent = (): Content => ({
@@ -48,8 +50,16 @@ export const makeContent = (): Content => ({
         facts: [{ value: text('790/800'), label: text('SAT ballim') }],
         topics: [{ icon: 'calc', title: text('Algebra'), text: text('Tenglamalar') }],
         result: text('Masala yecha oladi'),
+        plan: {
+          weeks: [
+            { title: text('Sonlar'), goal: text('Hisoblash'), days: { uz: 'Kasrlar\n`a + b`', ru: 'Дроби', en: '' } },
+            { title: text('Tenglamalar'), goal: empty, days: { uz: 'Chiziqli', ru: '', en: '' } },
+          ],
+          project: { uz: 'Yakuniy test\nXatolar tahlili', ru: '', en: '' },
+          checkpoints: { uz: 'Kasrlar\nTenglama', ru: 'Дроби\nУравнение', en: '' },
+        },
       },
-      { title: text('Fizika'), text: text('Izoh'), art: 'maths', image: '/uploads/fizika.webp', details: empty, facts: [], topics: [], result: empty },
+      { title: text('Fizika'), text: text('Izoh'), art: 'maths', image: '/uploads/fizika.webp', details: empty, facts: [], topics: [], result: empty, plan: noPlan },
     ],
   },
   methods: {

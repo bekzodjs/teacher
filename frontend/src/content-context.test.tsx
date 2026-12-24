@@ -28,6 +28,25 @@ describe('ContentProvider', () => {
     expect(server.requests()).toEqual([])
   })
 
+  it('rejalarsiz kelgan bo‘lsa, ularni orqa fonda oladi', async () => {
+    const light = makeContent()
+    for (const item of light.subjects.items) delete item.plan
+    const server = fakeServer({ 'GET /api/content': { body: { ...makeContent(), person: { ...light.person, name: 'To‘liq' } } } })
+    open(light)
+    expect(screen.getByText('Ali Valiyev')).toBeInTheDocument()
+    expect(await screen.findByText('To‘liq')).toBeInTheDocument()
+    expect(server.requests()).toHaveLength(1)
+  })
+
+  it('rejalar olinmasa ham sahifa ishlayveradi', async () => {
+    const light = makeContent()
+    delete light.subjects.items[0].plan
+    const server = fakeServer({ 'GET /api/content': { status: 500 } })
+    open(light)
+    await waitFor(() => expect(server.requests()).toHaveLength(1))
+    expect(screen.getByText('Ali Valiyev')).toBeInTheDocument()
+  })
+
   it('kelmagan bo‘lsa, o‘zi yuklaydi', async () => {
     fakeServer({ 'GET /api/content': { body: makeContent() } })
     const { container } = open(null)

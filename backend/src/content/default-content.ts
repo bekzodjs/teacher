@@ -1,8 +1,13 @@
+import { SUBJECT_PLANS } from './plans/subject-plans.js';
 /** Baza bo'sh bo'lganda saytga shu ma'lumotlar yoziladi. Keyin hammasi /admin da tahrirlanadi. */
 const t = (uz: string, ru = '', en = '') => ({ uz, ru, en });
 const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
 const SAT_LINK = drive('1CRuAbJYd1qzrQ1I6cQwknJiDNoxgtJlj');
+
+/** Kunma-kun rejalar matni uzun, shuning uchun plans/ papkasida turadi. */
+const withPlans = <T extends { art: string }>(items: T[]) =>
+  items.map((item) => ({ ...item, plan: SUBJECT_PLANS[item.art] }));
 
 export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
   person: {
@@ -110,7 +115,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
       'Технологии программирования',
       'Programming technologies',
     ),
-    items: [
+    items: withPlans([
       {
         title: t('Matematika', 'Математика', 'Mathematics'),
         text: t(
@@ -530,7 +535,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Every site starts with HTML: it says what is on the page. The result shows on screen at once, which makes it a good place to begin. Students open a page of their own in the first lesson.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Noldan', 'С нуля', 'From zero'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -633,7 +637,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'CSS can make the same page look completely different. In class we turn a finished design into a real page and check it on a phone and on a computer.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('HTML’dan keyin', 'После HTML', 'After HTML'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -728,7 +731,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'A language that runs in the browser and on the server. Here you learn what happens on a click, where data comes from and how the page changes. The foundation for TypeScript, React and Node.js.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('HTML’dan keyin', 'После HTML', 'After HTML'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -819,7 +821,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Types are added to the code, and the editor shows a mistake before the program even runs. Large projects stay readable and easy to change. The natural step after JavaScript.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t(
               'JavaScript’dan keyin',
@@ -918,7 +919,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'A site is assembled from small parts called components, each of which can be reused. The next step for students who know basic JavaScript. The site you are looking at is made with React too.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t(
               'JavaScript’dan keyin',
@@ -1017,7 +1017,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Pages are prepared on the server, so they open quickly and search engines read them easily. Students who know React build a complete site here from start to finish.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('React’dan keyin', 'После React', 'After React'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1112,7 +1111,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Instead of a separate CSS file, the look is set with classes right in the HTML. Spacing and colours come from a ready scale, so pages look tidy. Students should know CSS first.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('CSS’dan keyin', 'После CSS', 'After CSS'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1211,7 +1209,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'JavaScript on the server. Students write the back end of a site: take a request, check the data and save it to a database. Part of my Full-Stack bootcamp at Najot Ta’lim.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t(
               'JavaScript’dan keyin',
@@ -1310,7 +1307,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'A framework on top of Node.js, written in TypeScript. Code is split into modules, controllers and services, which makes teamwork easy. The server of this site is written in NestJS too.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Node.js’dan keyin', 'После Node.js', 'After Node.js'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1405,7 +1401,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'A working server takes a few lines of code. It is the easiest way to see how a request arrives and a response leaves. Moving on to NestJS is simple afterwards.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Node.js’dan keyin', 'После Node.js', 'After Node.js'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1496,7 +1491,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Data must survive after the program is closed. Students learn to design tables, add data and search it, first in plain SQL and then from code.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Noldan', 'С нуля', 'From zero'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1583,7 +1577,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'A program is packed into a container with everything it needs, so “it works on my machine” stops being a problem. Students start a site, a server and a database with one command.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Node.js’dan keyin', 'После Node.js', 'After Node.js'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1678,7 +1671,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Git remembers every change, so a mistake can be undone. On GitHub students keep their work, cooperate with a team and show it to a future employer.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Noldan', 'С нуля', 'From zero'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1769,7 +1761,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'It reads almost like plain text, so attention goes to the problem and not to the rules of the language. School students write working programs from the first lessons. It also links well with maths.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Noldan', 'С нуля', 'From zero'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1864,7 +1855,6 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Code written once in Dart runs on both kinds of phone. Students see their own app on their own phone, which keeps them interested.',
         ),
         facts: [
-          { value: t('6'), label: t('mavzu', 'тем', 'topics') },
           {
             value: t('Noldan', 'С нуля', 'From zero'),
             label: t('boshlanadi', 'можно начинать', 'when to start'),
@@ -1948,7 +1938,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'The student installs an app of their own that loads data from the internet.',
         ),
       },
-    ],
+    ]),
   },
   methods: {
     title: t(

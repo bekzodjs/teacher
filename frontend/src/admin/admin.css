@@ -194,8 +194,11 @@ p.versions {
 .admin textarea {
   margin-top: 5px;
 }
+/* Ko‘p qatorli ro‘yxatlar (masalan, kunma-kun reja) siljitmasdan ko‘rinadi. */
 .admin textarea {
+  field-sizing: content;
   min-height: 132px;
+  max-height: 460px;
 }
 .help {
   display: block;
