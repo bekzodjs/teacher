@@ -1,0 +1,39 @@
+# Saytni yig'ib, tayyor to'plamni "deploy" branch'iga qo'yadi. Plesk uni o'sha yerdan oladi.
+name: Deploy
+on:
+  push:
+    branches: [main, mysql]
+permissions:
+  contents: write
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Git nomi
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # Bir martalik: patch bo'lsa, kodga qo'shadi va o'chiradi.
+      - name: Patch
+        if: hashFiles('server/mysql.patch') != ''
+        run: |
+          git apply server/mysql.patch
+          rm server/mysql.patch
+          npm install --no-audit --no-fund
+          git add -A
+          git commit -m "MySQL va oddiy hosting (Plesk) uchun moslash"
+          git push
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:hosting
+      - name: deploy branch
+        run: |
+          cd hosting
+          git init -q -b deploy
+          git add -A -f
+          git commit -qm "Build ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deploy
