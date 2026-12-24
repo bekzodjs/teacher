@@ -1,5 +1,7 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import { BadRequestException, Logger, NotFoundException } from '@nestjs/common';
+import type { DataSource } from 'typeorm';
+import { createTestDatabase } from '../../test/setup/test-database.js';
+import { connect } from '../database/open-database.js';
 import { ContentVersion } from './content-version.entity.js';
 import { ContentSection } from './content.entity.js';
 import { SECTIONS } from './content.schema.js';
@@ -11,24 +13,25 @@ const contact = (uz: string) => ({
   title: { uz, ru: '', en: '' },
 });
 
+const test = await createTestDatabase();
+afterAll(() => test.drop());
+
 describe('ContentService', () => {
   let database: DataSource;
   let service: ContentService;
 
   beforeEach(async () => {
-    database = await new DataSource({
-      type: 'better-sqlite3',
-      database: ':memory:',
-      entities: [ContentSection, ContentVersion],
-      synchronize: true,
-    }).initialize();
+    database = await connect(test.url);
     service = new ContentService(
       database.getRepository(ContentSection),
       database.getRepository(ContentVersion),
       database,
     );
   });
-  afterEach(() => database.destroy());
+  afterEach(async () => {
+    await database.destroy();
+    await test.empty();
+  });
 
   const title = async () =>
     ((await service.findAll()).contact as { title: { uz: string } }).title.uz;
@@ -68,6 +71,18 @@ describe('ContentService', () => {
     );
     const versions = await service.findVersions('subjects');
     expect(versions.map(({ data }) => data)).toEqual([old]);
+  });
+
+  it('baza to‘xtab qolsa, oxirgi o‘qilgan ma’lumotni beradi', async () => {
+    const logged = vi.spyOn(Logger.prototype, 'error').mockReturnValue();
+    const find = vi.spyOn(database.getRepository(ContentSection), 'find');
+    find.mockRejectedValueOnce(new Error('ulanish yo‘q'));
+    await expect(service.findAll()).rejects.toThrow('ulanish yo‘q');
+    await service.onModuleInit();
+    const before = await service.findAll();
+    find.mockRejectedValueOnce(new Error('ulanish yo‘q'));
+    expect(await service.findAll()).toEqual(before);
+    expect(logged).toHaveBeenCalledOnce();
   });
 
   it('noma’lum bo‘limni saqlamaydi', async () => {

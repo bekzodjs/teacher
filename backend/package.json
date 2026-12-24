@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "restore": "nest build && node dist/database/restore-backup.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -26,12 +27,18 @@
     "@nestjs/platform-express": "^12.0.1",
     "@nestjs/throttler": "^6.8.0",
     "@nestjs/typeorm": "^12.0.4",
-    "better-sqlite3": "^13.2.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "typeorm": "^1.1.4"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/darwin-arm64": "18.7.0-beta.19",
+    "@embedded-postgres/darwin-x64": "18.7.0-beta.19",
+    "@embedded-postgres/linux-x64": "18.7.0-beta.19",
+    "@embedded-postgres/windows-x64": "18.7.0-beta.19"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",
@@ -39,6 +46,7 @@
     "@nestjs/testing": "^12.0.1",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
     "@types/supertest": "^7.0.0",
     "@vitest/coverage-v8": "^5.1.2",
     "oxlint": "^1.58.0",

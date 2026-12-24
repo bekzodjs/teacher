@@ -6,9 +6,9 @@ export class ContentSection {
   @PrimaryColumn({ type: 'varchar', length: 40 })
   key: string;
 
-  @Column({ type: 'simple-json' })
+  @Column({ type: 'json' })
   data: Record<string, unknown>;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt: Date;
 }

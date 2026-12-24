@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import { Test } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
+import { createTestDatabase } from './setup/test-database.js';
 
-process.env.DATABASE_FILE = ':memory:';
+const database = await createTestDatabase();
+process.env.DATABASE_URL = database.url;
 process.env.UPLOADS_DIR = join(tmpdir(), 'bekzod-sayt-test');
 process.env.BACKUP_DIR = join(tmpdir(), 'bekzod-sayt-test-zaxira');
 process.env.TELEGRAM_BOT_TOKEN = '';
@@ -36,7 +38,11 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
     await app.init();
     admin = await logIn(app);
   });
-  afterEach(() => app.close());
+  afterEach(async () => {
+    await app.close();
+    await database.empty();
+  });
+  afterAll(() => database.drop());
 
   it.each([
     ['/', 'uz', 'Ish tajribam'],
@@ -74,7 +80,11 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
     expect(text.match(/<h1/g)).toHaveLength(1);
     expect(text).toContain(`rel="canonical" href="https://bekzod.uz${path}"`);
     const [, json] = /ld\+json">(.*?)<\/script>/s.exec(text)!;
-    expect(JSON.parse(json)).toMatchObject({ '@type': 'Course', name: title });
+    expect(JSON.parse(json)).toMatchObject(
+      path.includes('/metod/')
+        ? { '@type': 'Article', headline: title }
+        : { '@type': 'Course', name: title },
+    );
   });
 
   it('yo‘q fan 404 beradi', async () => {
@@ -96,7 +106,7 @@ describe('qidiruv tizimlari ko‘radigan sahifalar', () => {
   it('sitemap va robots.txt bor', async () => {
     await saveSeo({ siteUrl: 'https://bekzod.uz' });
     const sitemap = await get('/sitemap.xml').expect('Content-Type', /xml/);
-    expect(sitemap.text.match(/<url>/g)).toHaveLength(3 * (1 + 19));
+    expect(sitemap.text.match(/<url>/g)).toHaveLength(3 * (1 + 19 + 4));
     expect(sitemap.text).toContain('<loc>https://bekzod.uz/ru/fan/css</loc>');
     expect(sitemap.text).toContain('<loc>https://bekzod.uz/ru</loc>');
     const robots = await get('/robots.txt').expect('Content-Type', /plain/);

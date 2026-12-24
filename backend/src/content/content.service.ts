@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
   OnModuleInit,
 } from '@nestjs/common';
@@ -23,6 +24,9 @@ const KEEP_VERSIONS = 30;
 
 @Injectable()
 export class ContentService implements OnModuleInit {
+  private readonly logger = new Logger(ContentService.name);
+  private lastRead: ContentSection[] | undefined;
+
   constructor(
     @InjectRepository(ContentSection)
     private readonly sections: Repository<ContentSection>,
@@ -52,8 +56,15 @@ export class ContentService implements OnModuleInit {
       );
   }
 
+  /** Baza bir muddat javob bermasa, sayt o'chib qolmaydi: oxirgi o'qilgan ma'lumot ko'rsatiladi. */
   async findAll(): Promise<Record<string, unknown>> {
-    const saved = await this.sections.find();
+    try {
+      this.lastRead = await this.sections.find();
+    } catch (error) {
+      if (!this.lastRead) throw error;
+      this.logger.error(`Baza javob bermadi: ${String(error)}`);
+    }
+    const saved = this.lastRead;
     // Keyinchalik sxemaga maydon qo'shilsa, eski yozuvda u boshlang'ich qiymat bilan chiqadi.
     return Object.fromEntries(
       saved.map(({ key, data }) => [key, { ...DEFAULT_CONTENT[key], ...data }]),

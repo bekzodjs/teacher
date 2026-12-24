@@ -6,6 +6,6 @@ export class AdminSession {
   @PrimaryColumn({ type: 'varchar', length: 64 })
   tokenHash: string;
 
-  @Column({ type: 'datetime' })
+  @Column({ type: 'timestamptz' })
   expiresAt: Date;
 }

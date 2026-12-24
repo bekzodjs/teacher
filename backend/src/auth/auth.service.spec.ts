@@ -1,22 +1,22 @@
 import { ConflictException, UnauthorizedException } from '@nestjs/common';
-import { DataSource } from 'typeorm';
+import type { DataSource } from 'typeorm';
+import { createTestDatabase } from '../../test/setup/test-database.js';
+import { connect } from '../database/open-database.js';
 import { AdminSession } from './admin-session.entity.js';
 import { Admin } from './admin.entity.js';
 import { AuthService } from './auth.service.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 
+const test = await createTestDatabase();
+afterAll(() => test.drop());
+
 describe('AuthService', () => {
   let database: DataSource;
   let auth: AuthService;
 
   beforeEach(async () => {
-    database = await new DataSource({
-      type: 'better-sqlite3',
-      database: ':memory:',
-      entities: [Admin, AdminSession],
-      synchronize: true,
-    }).initialize();
+    database = await connect(test.url);
     auth = new AuthService(
       database.getRepository(Admin),
       database.getRepository(AdminSession),
@@ -25,6 +25,7 @@ describe('AuthService', () => {
   afterEach(async () => {
     vi.useRealTimers();
     await database.destroy();
+    await test.empty();
   });
 
   it('parol qo‘yilgach tayyor bo‘ladi va darrov kiritadi', async () => {

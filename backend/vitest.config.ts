@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
+    globalSetup: './test/setup/postgres.ts',
+    // Testlar saytning eski bazasini ko'chirib olmasin.
+    env: { DATABASE_FILE: '' },
     include: ['src/**/*.spec.ts'],
     coverage: {
       include: ['src/**/*.ts'],
@@ -16,6 +19,7 @@ export default defineConfig({
         'src/configure-app.ts',
         'src/auth/set-admin.ts',
         'src/**/*.module.ts',
+        'src/database/restore-backup.ts',
       ],
     },
   },

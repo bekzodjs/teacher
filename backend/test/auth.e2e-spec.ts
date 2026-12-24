@@ -5,9 +5,11 @@ import { join, resolve } from 'node:path';
 import { Test } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
+import { createTestDatabase } from './setup/test-database.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'bekzod-kirish-'));
-process.env.DATABASE_FILE = join(dir, 'sayt.db');
+const database = await createTestDatabase();
+process.env.DATABASE_URL = database.url;
 process.env.UPLOADS_DIR = join(dir, 'uploads');
 process.env.BACKUP_DIR = join(dir, 'backups');
 process.env.TELEGRAM_BOT_TOKEN = '';
@@ -34,9 +36,12 @@ describe('/api/auth', () => {
   beforeEach(start);
   afterEach(async () => {
     await app.close();
-    rmSync(join(dir, 'sayt.db'));
+    await database.empty();
   });
-  afterAll(() => rmSync(dir, { recursive: true }));
+  afterAll(async () => {
+    await database.drop();
+    rmSync(dir, { recursive: true });
+  });
 
   it('birinchi safar login va parol qo‘yiladi, keyin shular bilan kiriladi', async () => {
     await http().get('/api/auth').expect({ ready: false, canSetUp: true });

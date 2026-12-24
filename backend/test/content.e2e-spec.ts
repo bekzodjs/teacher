@@ -4,9 +4,11 @@ import { join } from 'node:path';
 import { Test } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
+import { createTestDatabase } from './setup/test-database.js';
 
 const uploads = mkdtempSync(join(tmpdir(), 'bekzod-sayt-'));
-process.env.DATABASE_FILE = ':memory:';
+const database = await createTestDatabase();
+process.env.DATABASE_URL = database.url;
 process.env.UPLOADS_DIR = uploads;
 process.env.BACKUP_DIR = join(
   process.env.UPLOADS_DIR,
@@ -36,7 +38,11 @@ describe('/api/content', () => {
     await app.init();
     admin = await logIn(app);
   });
-  afterEach(() => app.close());
+  afterEach(async () => {
+    await app.close();
+    await database.empty();
+  });
+  afterAll(() => database.drop());
   afterAll(() => rmSync(uploads, { recursive: true }));
 
   it.each(SECTIONS.map((section) => [section.key, section] as const))(

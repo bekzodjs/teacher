@@ -28,6 +28,6 @@ export class Message {
   @Column({ type: 'boolean', default: false })
   isRead: boolean;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }

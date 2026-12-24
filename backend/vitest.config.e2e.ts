@@ -5,6 +5,9 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
+    globalSetup: './test/setup/postgres.ts',
+    // Testlar saytning eski bazasini ko'chirib olmasin.
+    env: { DATABASE_FILE: '' },
     include: ['**/*.e2e-spec.ts'],
   },
 });

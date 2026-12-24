@@ -10,10 +10,10 @@ export class ContentVersion {
   @Column({ type: 'varchar', length: 40 })
   key: string;
 
-  @Column({ type: 'simple-json' })
+  @Column({ type: 'json' })
   data: Record<string, unknown>;
 
   /** Shu holat yangisiga almashtirilgan vaqt. */
-  @Column({ type: 'datetime' })
+  @Column({ type: 'timestamptz' })
   replacedAt: Date;
 }

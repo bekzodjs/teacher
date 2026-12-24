@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 
 const root = import.meta.dirname
 const [major, minor] = process.versions.node.split('.').map(Number)
-if (major < 22 || (major === 22 && minor < 12))
+if (major < 22 || (major === 22 && minor < 13))
   stop(`Node.js ${process.versions.node} eskirgan. https://nodejs.org dan yangisini o‘rnating.`)
 
 /** Shu manzilda aynan bizning sayt ishlayaptimi? */
@@ -39,7 +39,7 @@ const server = spawn(process.execPath, ['dist/main.js'], {
 server.on('exit', () => stop('Server to‘xtadi. Yuqoridagi yozuvni Claude’ga yuboring.'))
 
 const url = 'http://localhost:3000'
-const deadline = Date.now() + 60_000
+const deadline = Date.now() + 180_000
 while (!(await isOurSite(url))) {
   if (Date.now() > deadline) {
     server.kill()

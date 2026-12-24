@@ -12,18 +12,20 @@ import { join } from 'node:path';
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { DataSource } from 'typeorm';
+import * as snapshots from '../database/snapshot.js';
 import { BackupController } from './backup.controller.js';
 import { BackupService } from './backup.service.js';
 
 const HOUR = 60 * 60 * 1000;
+
+vi.mock('../database/snapshot.js');
+const { applySnapshot, loadSnapshot, saveSnapshot } = vi.mocked(snapshots);
 
 describe('BackupService', () => {
   let dir: string;
   let backups: string;
   let uploads: string;
   let service: BackupService;
-  /** "VACUUM INTO" o'rnida: bazaning nusxasi o'rniga oddiy fayl yozadi. */
-  const query = vi.fn();
   const logged = vi.spyOn(Logger.prototype, 'error').mockReturnValue(undefined);
 
   beforeEach(() => {
@@ -33,13 +35,14 @@ describe('BackupService', () => {
     mkdirSync(backups);
     mkdirSync(uploads);
     logged.mockClear();
-    query.mockReset().mockImplementation((_: string, [path]: [string]) => {
+    // Bazaning nusxasi o'rniga oddiy fayl yozadi.
+    saveSnapshot.mockReset().mockImplementation((path) => {
       writeFileSync(path, 'baza');
       return Promise.resolve();
     });
     service = new BackupService(
       new ConfigService({ BACKUP_DIR: backups, UPLOADS_DIR: uploads }),
-      { query } as unknown as DataSource,
+      {} as DataSource,
     );
   });
   afterEach(async () => {
@@ -50,7 +53,7 @@ describe('BackupService', () => {
 
   const databases = () =>
     readdirSync(backups)
-      .filter((name) => name.endsWith('.db'))
+      .filter((name) => name.endsWith('.json.gz'))
       .sort();
   /** Berilgan yoshdagi tayyor nusxa. */
   const oldBackup = (name: string, hours: number) => {
@@ -69,8 +72,8 @@ describe('BackupService', () => {
   });
 
   it('begona fayllarni nusxa deb hisoblamaydi', async () => {
-    writeFileSync(join(backups, 'sayt.db'), '');
-    writeFileSync(join(backups, 'sayt-2026.db.tmp'), '');
+    writeFileSync(join(backups, 'sayt.json.gz'), '');
+    writeFileSync(join(backups, 'sayt-2026.json.gz.tmp'), '');
     expect((await service.status()).count).toBe(0);
   });
 
@@ -80,7 +83,9 @@ describe('BackupService', () => {
     expect(status.count).toBe(1);
     expect(status.lastAt).toBeInstanceOf(Date);
     const [name] = databases();
-    expect(name).toMatch(/^sayt-\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d-\d{3}\.db$/);
+    expect(name).toMatch(
+      /^sayt-\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d-\d{3}\.json\.gz$/,
+    );
     expect(readFileSync(join(backups, name), 'utf8')).toBe('baza');
     expect(readFileSync(join(backups, 'uploads/a.png'), 'utf8')).toBe('rasm');
   });
@@ -97,14 +102,14 @@ describe('BackupService', () => {
 
   it('30 tadan oshsa, eng eskilarini o‘chiradi', async () => {
     for (let day = 10; day < 41; day++)
-      oldBackup(`sayt-2025-01-${day}_00-00-00-000.db`, 1);
+      oldBackup(`sayt-2025-01-${day}_00-00-00-000.json.gz`, 1);
     const { count } = await service.create();
     expect(count).toBe(30);
-    expect(databases()[0]).toBe('sayt-2025-01-12_00-00-00-000.db');
+    expect(databases()[0]).toBe('sayt-2025-01-12_00-00-00-000.json.gz');
   });
 
   it('nusxa yarmida uzilsa, chala fayl qolmaydi va keyingisi ishlaydi', async () => {
-    query.mockImplementationOnce((_: string, [path]: [string]) => {
+    saveSnapshot.mockImplementationOnce((path) => {
       writeFileSync(path, 'chala');
       return Promise.reject(new Error('disk to‘la'));
     });
@@ -116,7 +121,7 @@ describe('BackupService', () => {
   it('bir vaqtda so‘ralgan nusxalar navbat bilan olinadi', async () => {
     let running = 0;
     let most = 0;
-    query.mockImplementation(async (_: string, [path]: [string]) => {
+    saveSnapshot.mockImplementation(async (path) => {
       most = Math.max(most, ++running);
       await new Promise((resolve) => setTimeout(resolve, 5));
       writeFileSync(path, 'baza');
@@ -139,14 +144,14 @@ describe('BackupService', () => {
     });
 
     it('oxirgisi 24 soatdan yangi bo‘lsa, olmaydi', async () => {
-      oldBackup('sayt-2026-01-01_00-00-00-000.db', 23);
+      oldBackup('sayt-2026-01-01_00-00-00-000.json.gz', 23);
       await start();
       expect(databases()).toHaveLength(1);
-      expect(query).not.toHaveBeenCalled();
+      expect(saveSnapshot).not.toHaveBeenCalled();
     });
 
     it('oxirgisi 24 soatdan eski bo‘lsa, yangisini oladi', async () => {
-      oldBackup('sayt-2026-01-01_00-00-00-000.db', 25);
+      oldBackup('sayt-2026-01-01_00-00-00-000.json.gz', 25);
       await start();
       expect(databases()).toHaveLength(2);
     });
@@ -163,12 +168,25 @@ describe('BackupService', () => {
     });
 
     it('nusxa olinmasa, server yiqilmaydi, xato jurnalga yoziladi', async () => {
-      query.mockRejectedValue(new Error('disk to‘la'));
+      saveSnapshot.mockRejectedValue(new Error('disk to‘la'));
       await start();
       expect(logged).toHaveBeenCalledWith(
         'Zaxira nusxa olinmadi: Error: disk to‘la',
       );
     });
+  });
+
+  it('nusxadan bazani ham, yo‘q fayllarni ham qaytaradi', async () => {
+    const saved = { content: [] } as unknown as snapshots.Snapshot;
+    loadSnapshot.mockResolvedValue(saved);
+    mkdirSync(join(backups, 'uploads'));
+    writeFileSync(join(backups, 'uploads/a.png'), 'eski');
+    writeFileSync(join(backups, 'uploads/b.png'), 'b');
+    writeFileSync(join(uploads, 'a.png'), 'hozirgi');
+    await service.restore(join(backups, 'nusxa.json.gz'));
+    expect(applySnapshot).toHaveBeenCalledWith(expect.anything(), saved);
+    expect(readFileSync(join(uploads, 'a.png'), 'utf8')).toBe('hozirgi');
+    expect(readFileSync(join(uploads, 'b.png'), 'utf8')).toBe('b');
   });
 
   it('BackupController shu xizmatdan foydalanadi', async () => {

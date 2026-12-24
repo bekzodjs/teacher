@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import { Test } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
+import { createTestDatabase } from './setup/test-database.js';
 
-process.env.DATABASE_FILE = ':memory:';
+const database = await createTestDatabase();
+process.env.DATABASE_URL = database.url;
 process.env.UPLOADS_DIR = join(tmpdir(), 'bekzod-sayt-test');
 process.env.BACKUP_DIR = join(
   process.env.UPLOADS_DIR,
@@ -38,7 +40,11 @@ describe('/api/messages', () => {
     await app.init();
     admin = await logIn(app);
   });
-  afterEach(() => app.close());
+  afterEach(async () => {
+    await app.close();
+    await database.empty();
+  });
+  afterAll(() => database.drop());
 
   it("xabarni saqlaydi, o'qilgan deb belgilaydi va o'chiradi", async () => {
     await http()

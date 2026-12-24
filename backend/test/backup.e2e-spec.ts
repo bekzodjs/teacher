@@ -10,21 +10,24 @@ import { join } from 'node:path';
 import { Test } from '@nestjs/testing';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
-import { DataSource } from 'typeorm';
+import { createTestDatabase } from './setup/test-database.js';
+import { BackupService } from '../src/backup/backup.service.js';
+import { loadSnapshot } from '../src/database/snapshot.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'bekzod-zaxira-'));
 const backups = join(dir, 'backups');
-process.env.DATABASE_FILE = join(dir, 'sayt.db');
+const database = await createTestDatabase();
+process.env.DATABASE_URL = database.url;
 process.env.UPLOADS_DIR = join(dir, 'uploads');
 process.env.BACKUP_DIR = backups;
 process.env.TELEGRAM_BOT_TOKEN = '';
 
 const { AppModule } = await import('../src/app.module.js');
 const { configureApp } = await import('../src/configure-app.js');
-const { logIn } = await import('./log-in.js');
+const { logIn, logInAgain } = await import('./log-in.js');
 
-const databases = () =>
-  readdirSync(backups).filter((name) => name.endsWith('.db'));
+const copies = () =>
+  readdirSync(backups).filter((name) => name.endsWith('.json.gz'));
 
 describe('tarix va zaxira nusxa', () => {
   let app: NestExpressApplication;
@@ -42,10 +45,14 @@ describe('tarix va zaxira nusxa', () => {
   });
   afterEach(async () => {
     await app.close();
+    await database.empty();
     for (const name of readdirSync(dir))
       rmSync(join(dir, name), { recursive: true });
   });
-  afterAll(() => rmSync(dir, { recursive: true }));
+  afterAll(async () => {
+    await database.drop();
+    rmSync(dir, { recursive: true });
+  });
 
   const contact = async () => (await http().get('/api/content')).body.contact;
   const versions = async () =>
@@ -100,35 +107,41 @@ describe('tarix va zaxira nusxa', () => {
     expect(body.lastAt).toBeTruthy();
     expect(readdirSync(join(backups, 'uploads'))).toEqual(['rasm.png']);
 
-    const copy = await new DataSource({
-      type: 'better-sqlite3',
-      database: join(backups, databases().sort().at(-1)!),
-      readonly: true,
-    }).initialize();
-    const [row] = await copy.query(
-      "SELECT data FROM content WHERE key = 'contact'",
+    const file = join(backups, copies().sort().at(-1)!);
+    const { content } = await loadSnapshot(file);
+    expect(content.find(({ key }) => key === 'contact')).toHaveProperty(
+      'data.title.uz',
+      'Nusxadagi sarlavha',
     );
-    expect(JSON.parse(row.data).title.uz).toBe('Nusxadagi sarlavha');
-    await copy.destroy();
     expect(readdirSync(backups).some((name) => name.endsWith('.tmp'))).toBe(
       false,
     );
+
+    // Hammasi o'chib ketsa ham, shu nusxadan qaytadi.
+    await saveTitle('Keyingi sarlavha');
+    rmSync(join(dir, 'uploads', 'rasm.png'));
+    await app.get(BackupService).restore(file);
+    expect((await contact()).title.uz).toBe('Nusxadagi sarlavha');
+    expect(readdirSync(join(dir, 'uploads'))).toEqual(['rasm.png']);
+    await http().get('/api/backups').set(admin).expect(401);
+    admin = await logInAgain(app);
+    await saveTitle('Tiklashdan keyin ham yozsa bo‘ladi');
   });
 
   it('ishga tushganda o‘zi nusxa oladi va 30 tadan ortig‘ini o‘chiradi', async () => {
-    await vi.waitFor(() => expect(databases()).toHaveLength(1));
+    await vi.waitFor(() => expect(copies()).toHaveLength(1));
     for (let i = 0; i < 32; i++)
       writeFileSync(
         join(
           backups,
-          `sayt-2020-01-01_00-00-00-${String(i).padStart(3, '0')}.db`,
+          `sayt-2020-01-01_00-00-00-${String(i).padStart(3, '0')}.json.gz`,
         ),
         '',
       );
-    writeFileSync(join(backups, 'mening-faylim.db'), '');
+    writeFileSync(join(backups, 'mening-faylim.json.gz'), '');
     const { body } = await http().post('/api/backups').set(admin).expect(201);
     expect(body.count).toBe(30);
-    expect(databases()).toContain('mening-faylim.db');
+    expect(copies()).toContain('mening-faylim.json.gz');
   });
 
   it('kirmasdan tarix va nusxalarga kirib bo‘lmaydi', async () => {
