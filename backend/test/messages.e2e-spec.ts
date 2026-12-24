@@ -13,7 +13,6 @@ process.env.BACKUP_DIR = join(
   '..',
   'bekzod-sayt-test-zaxira',
 );
-process.env.TELEGRAM_BOT_TOKEN = '';
 
 const { AppModule } = await import('../src/app.module.js');
 const { configureApp } = await import('../src/configure-app.js');

@@ -8,4 +8,5 @@ const app = await NestFactory.create<NestExpressApplication>(AppModule);
 configureApp(app);
 app.enableShutdownHooks();
 await app.listen(process.env.PORT ?? 3000);
-console.log(`Sayt va API: http://localhost:${process.env.PORT ?? 3000}`);
+if (!process.env.SAYT_DEV_URL)
+  console.log(`Sayt va API: http://localhost:${process.env.PORT ?? 3000}`);

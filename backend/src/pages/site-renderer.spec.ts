@@ -8,7 +8,7 @@ vi.doMock('../paths.js', () => ({
   siteDir: join(dir, 'dist'),
   siteRenderer: join(dir, 'entry-server.mjs'),
 }));
-const { SiteRenderer } = await import('./site-renderer.js');
+const { SiteNotBuilt, SiteRenderer } = await import('./site-renderer.js');
 
 const TEMPLATE = `<!doctype html>
 <html lang="uz">
@@ -35,7 +35,7 @@ describe('SiteRenderer', () => {
 
   it('sayt yig‘ilmagan bo‘lsa, nima qilishni aytadi, yig‘ilgach o‘zi tuzaladi', async () => {
     const renderer = new SiteRenderer();
-    await expect(renderer.shell()).rejects.toThrow(NotFoundException);
+    await expect(renderer.shell()).rejects.toThrow(SiteNotBuilt);
     await expect(renderer.shell()).rejects.toThrow('npm run build');
     build();
     expect(await renderer.shell()).toBe(TEMPLATE);

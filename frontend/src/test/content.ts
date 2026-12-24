@@ -20,6 +20,7 @@ export const makeContent = (): Content => ({
     linkedin: 'ali-in',
     github: 'ali-git',
     address: text('Toshkent'),
+    map: 'https://xarita.uz/yunusobod',
   },
   hero: {
     title: text('Bosh sarlavha'),

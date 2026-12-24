@@ -59,7 +59,11 @@ export async function startLocalPostgres(
     url,
     stop: async () => {
       if (!isRunning && !(await hasOtherUsers(url)))
-        await run(pg_ctl, ['stop', '-D', cluster, '-m', 'fast', '-w']);
+        // Terminaldagi Ctrl+C pg_ctl ning o'zini ham to'xtatadi. Baza bu signalni
+        // ham oladi va o'zi yopiladi, shuning uchun bu yerda xato chiqarmaymiz.
+        await run(pg_ctl, ['stop', '-D', cluster, '-m', 'fast', '-w']).catch(
+          () => undefined,
+        );
     },
   };
 }

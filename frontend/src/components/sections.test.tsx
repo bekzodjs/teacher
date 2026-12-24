@@ -10,6 +10,17 @@ import { Footer } from './Footer'
 import { Hero } from './Hero'
 
 describe('Hero', () => {
+  it('joylashuv belgili fakt xaritani ochadi, boshqasi oddiy yozuv', () => {
+    const content = makeContent()
+    content.hero.facts = [
+      { icon: 'pin', text: { uz: 'Toshkent', ru: '', en: '' } },
+      { icon: 'globe', text: { uz: 'IELTS 6.0', ru: '', en: '' } },
+    ]
+    renderSite(<Hero />, content)
+    expect(screen.getByRole('link', { name: /^Toshkent/ })).toHaveAttribute('href', content.person.map)
+    expect(screen.queryByRole('link', { name: /IELTS 6.0/ })).not.toBeInTheDocument()
+  })
+
   it('sarlavha, ballar, faktlar va aloqa tugmasi', () => {
     const { container } = renderSite(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Bosh sarlavha')

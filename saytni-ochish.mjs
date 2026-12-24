@@ -1,21 +1,9 @@
 // Saytni VS Code'siz ochadi. Windowsda "Saytni ochish.bat" ni ikki marta bosing.
-import { exec, spawn, spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
+import { checkNode, isOurSite, npm, open, root, stop } from './umumiy.mjs'
 
-const root = import.meta.dirname
-const [major, minor] = process.versions.node.split('.').map(Number)
-if (major < 22 || (major === 22 && minor < 13))
-  stop(`Node.js ${process.versions.node} eskirgan. https://nodejs.org dan yangisini o‘rnating.`)
-
-/** Shu manzilda aynan bizning sayt ishlayaptimi? */
-async function isOurSite(url) {
-  try {
-    const response = await fetch(`${url}/api/content`, { signal: AbortSignal.timeout(2000) })
-    return 'person' in (await response.json())
-  } catch {
-    return false
-  }
-}
+checkNode()
 
 // `npm run dev` ishlab turgan bo‘lsa 5173, avval shu fayl bilan ochilgan bo‘lsa 3000.
 for (const url of ['http://localhost:5173', 'http://localhost:3000'])
@@ -61,17 +49,3 @@ while (!(await isOurSite(url))) {
 opened = true
 open(url)
 console.log(`\nSayt ochildi: ${url}\nBoshqaruv paneli: ${url}/admin\n\nBu oynani yopsangiz, sayt to‘xtaydi.`)
-
-function npm(command) {
-  return spawnSync(`npm ${command}`, { cwd: root, shell: true, stdio: 'inherit' }).status === 0
-}
-
-function open(url) {
-  const command = { win32: 'start ""', darwin: 'open' }[process.platform] ?? 'xdg-open'
-  exec(`${command} ${url}`)
-}
-
-function stop(message) {
-  console.error(`\n${message}`)
-  process.exit(1)
-}

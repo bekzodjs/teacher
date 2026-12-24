@@ -9,15 +9,18 @@ Eng oson yo‘li: Windowsda `Saytni ochish.bat` faylini ikki marta bosing. U pak
 
 Kod yozish uchun:
 
-Node.js 22.13 yoki undan yangi versiya kerak. Shu papkada terminal oching:
+Node.js 22.13 yoki undan yangi versiya kerak. Shu papkani VS Code’da oching va terminalda yozing:
 
 ```
-npm install
 npm run dev
 ```
 
+Bu bitta buyruq yetmayotgan paketlarni o‘rnatadi, backend va frontendni birga yoqadi va tayyor bo‘lgach saytni brauzerda ochadi:
+
 - Sayt: http://localhost:5173
 - Boshqaruv paneli: http://localhost:5173/admin
+
+To‘xtatish uchun terminalda Ctrl+C bosing. Backend 3000-portda (band bo‘lsa, keyingisida) ishlaydi, uni alohida ochish shart emas: brauzerda ochsangiz, o‘zi 5173 ga o‘tkazadi.
 
 `/admin` birinchi ochilganda login va parol qo‘yasiz (parol kamida 8 ta belgi), keyin har safar shular bilan kirasiz. Birinchi parolni faqat server turgan kompyuterning o‘zidan qo‘yish mumkin.
 
@@ -113,7 +116,7 @@ Boshqa serverda qo‘lda yoqish uchun `npm install`, `npm run build`, `npm start
 | Shriftlar | `frontend/public/fonts`, `frontend/src/styles.css` ning boshi |
 | Rasmlarning kichik nusxalari | `backend/src/images/small-images.ts`, `frontend/src/images.ts` |
 | Server sozlamasi (nginx, systemd) | `server` papkasi |
-| Baza manzili, Telegram bot | `backend/.env` |
+| Baza manzili, zaxira papkasi, port | `backend/.env` |
 
 ## API
 

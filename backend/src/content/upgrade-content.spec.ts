@@ -124,3 +124,43 @@ describe('moveOutOfCertificates', () => {
     ]);
   });
 });
+
+describe('upgradeSection: ta’lim suratlari', () => {
+  type Education = {
+    universities: { photo: string; credit: { author: string } }[];
+    photos: { image: string }[];
+  };
+  const upgrade = (data: Record<string, unknown>) =>
+    upgradeSection('education', data) as Education;
+  const graduation = { image: '/images/bitiruv-marosimi.jpg' };
+  const old = {
+    universities: [
+      { photo: '/images/milliy-universitet.jpg', credit: { author: 'Mina' } },
+      {
+        photo: '/images/tatu.jpg',
+        credit: { author: 'Humoyun' },
+        name: 'TATU',
+      },
+    ],
+    photos: [graduation],
+  };
+
+  it('TATU surati muallifi bilan almashadi, Najot Ta’lim binosi bitiruvdan oldin chiqadi', () => {
+    const { universities, photos } = upgrade(old);
+    expect(universities[0]).toEqual(old.universities[0]);
+    expect(universities[1]).toMatchObject({
+      name: 'TATU',
+      photo: '/images/tatu-bino.jpg',
+      credit: { author: '' },
+    });
+    expect(photos.map(({ image }) => image)).toEqual([
+      '/images/najot-talim-bino.jpg',
+      graduation.image,
+    ]);
+  });
+
+  it('bir marta ishlaydi: keyin o‘chirilgan surat qaytmaydi', () => {
+    const edited = { ...upgrade(old), photos: [graduation] };
+    expect(upgrade(edited)).toBe(edited);
+  });
+});

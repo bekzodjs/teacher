@@ -117,4 +117,17 @@ describe('aloqa havolalari', () => {
     renderSite(<Contact />, content)
     expect(screen.queryByRole('link', { name: /^in\/|Instagram/ })).not.toBeInTheDocument()
   })
+
+  it('manzil bosilganda xarita ochiladi, havola bo‘sh bo‘lsa, oddiy yozuv bo‘ladi', () => {
+    const { unmount } = renderSite(<Contact />)
+    const map = screen.getByRole('link', { name: 'Toshkent. Xaritada ochish' })
+    expect(map).toHaveAttribute('href', 'https://xarita.uz/yunusobod')
+    expect(map).toHaveAttribute('target', '_blank')
+    unmount()
+    const content = makeContent()
+    content.person.map = ''
+    renderSite(<Contact />, content)
+    expect(screen.queryByRole('link', { name: /Xaritada/ })).not.toBeInTheDocument()
+    expect(screen.getByText('Toshkent')).toBeInTheDocument()
+  })
 })

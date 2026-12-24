@@ -17,6 +17,9 @@ type EntryServer = {
   pageNames: (content: unknown) => string[];
 };
 
+/** `npm run build` hali ishga tushirilmagan. */
+export class SiteNotBuilt extends NotFoundException {}
+
 /** React saytini serverda tayyor HTML qiladi: qidiruv tizimi matnni JavaScriptsiz o'qiydi. */
 @Injectable()
 export class SiteRenderer {
@@ -47,7 +50,7 @@ export class SiteRenderer {
   private load() {
     this.build ??= this.read().catch(() => {
       this.build = undefined;
-      throw new NotFoundException(
+      throw new SiteNotBuilt(
         'Sayt hali yig‘ilmagan: "npm run build" ni ishga tushiring',
       );
     });

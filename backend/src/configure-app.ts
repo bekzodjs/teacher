@@ -5,7 +5,11 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import compression from 'compression';
 import type { NextFunction, Request, Response } from 'express';
 import { smallImages } from './images/small-images.js';
-import { NotFoundFilter, unknownPage } from './pages/not-found.filter.js';
+import {
+  NotFoundFilter,
+  toDevSite,
+  unknownPage,
+} from './pages/not-found.filter.js';
 import { PAGE_ROUTES } from './pages/pages.controller.js';
 import { imageCacheDir, siteDir, uploadsDir } from './paths.js';
 
@@ -24,6 +28,7 @@ export function configureApp(app: NestExpressApplication) {
     });
     next();
   });
+  if (process.env.SAYT_DEV_URL) app.use(toDevSite(process.env.SAYT_DEV_URL));
   app.use(compression());
   const uploads = uploadsDir(app.get(ConfigService));
   const cache = imageCacheDir(app.get(ConfigService));

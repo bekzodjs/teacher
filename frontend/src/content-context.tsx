@@ -7,6 +7,8 @@ import { pageTitle } from './seo'
 
 const ContentContext = createContext<Content | null>(null)
 
+const RETRY_MS = 3000
+
 export function ContentProvider({ initial, children }: { initial: Content | null; children: ReactNode }) {
   const { t, page } = useLanguage()
   const [content, setContent] = useState(initial)
@@ -16,13 +18,20 @@ export function ContentProvider({ initial, children }: { initial: Content | null
   useEffect(() => {
     if (initial) return
     let active = true
+    let retry: ReturnType<typeof setTimeout>
     fetchContent()
       .then((data) => {
         if (active) setContent(data)
       })
-      .catch(() => active && setFailed(true))
+      .catch(() => {
+        if (!active) return
+        setFailed(true)
+        // Server endi yonayotgan bo‘lsa, sahifa tugma bosilmasa ham o‘zi ochiladi.
+        retry = setTimeout(() => setAttempt((count) => count + 1), RETRY_MS)
+      })
     return () => {
       active = false
+      clearTimeout(retry)
     }
   }, [initial, attempt])
 
@@ -54,7 +63,7 @@ export function ContentProvider({ initial, children }: { initial: Content | null
         className="btn"
         onClick={() => {
           setFailed(false)
-          setAttempt(attempt + 1)
+          setAttempt((count) => count + 1)
         }}
       >
         {t({ uz: 'Qayta urinish', ru: 'Повторить', en: 'Try again' })}

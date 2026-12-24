@@ -4,6 +4,7 @@ import { PORTRAIT_SIZES } from '../images'
 import { Formulas, HeroShapes } from './Art'
 import { CvButton } from './CvButton'
 import { Icon } from './Icon'
+import { MapLink } from './MapLink'
 import { SiteImage } from './SiteImage'
 
 export function Hero() {
@@ -27,8 +28,14 @@ export function Hero() {
           <ul className="facts">
             {hero.facts.map(({ icon, text }, index) => (
               <li key={index}>
-                <Icon name={icon} />
-                <span>{t(text)}</span>
+                {icon === 'pin' ? (
+                  <MapLink>{t(text)}</MapLink>
+                ) : (
+                  <>
+                    <Icon name={icon} />
+                    <span>{t(text)}</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>

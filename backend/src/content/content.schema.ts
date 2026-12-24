@@ -224,6 +224,9 @@ export const SECTIONS: Section[] = [
         help: 'github.com/ dan keyingi qismi.',
       }),
       line('address', 'Manzil', 80),
+      link('map', 'Xaritadagi joy (havola)', {
+        help: 'Manzil bosilganda shu xarita ochiladi. Bo‘sh qolsa, manzil bosilmaydi.',
+      }),
     ],
   },
   {

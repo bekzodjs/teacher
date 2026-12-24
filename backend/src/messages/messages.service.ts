@@ -3,20 +3,16 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateMessageDto } from './message.dto.js';
 import { Message } from './message.entity.js';
-import { TelegramService } from './telegram.service.js';
 
 @Injectable()
 export class MessagesService {
   constructor(
     @InjectRepository(Message) private readonly messages: Repository<Message>,
-    private readonly telegram: TelegramService,
   ) {}
 
   async create({ website, ...data }: CreateMessageDto): Promise<void> {
     if (website) return;
-    const message = await this.messages.save(this.messages.create(data));
-    // Xabar bazada saqlandi, shuning uchun mehmon Telegram javobini kutmaydi.
-    void this.telegram.notify(message);
+    await this.messages.save(this.messages.create(data));
   }
 
   findAll(): Promise<Message[]> {

@@ -291,7 +291,8 @@ nav a {
 
 .hero {
   position: relative;
-  overflow: hidden;
+  /* Faqat yon tomondan: telefonda harflar kattalashtirilsa, ism lavhasi pastdan kesilmasin. */
+  overflow-x: clip;
   isolation: isolate;
 }
 .blob {
@@ -334,6 +335,17 @@ nav a {
   align-items: center;
   gap: 9px;
 }
+.facts .place {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.facts a.place {
+  padding-block: 10px;
+  margin-block: -10px;
+  text-decoration: underline 2px var(--gold);
+  text-underline-offset: 5px;
+}
 .facts .ic {
   color: var(--blue);
 }
@@ -357,6 +369,7 @@ nav a {
   width: 95%;
   max-width: none;
   height: auto;
+  aspect-ratio: auto 1;
   margin-left: 7%;
   flex: none;
 }
@@ -501,10 +514,18 @@ section {
 .many .ticks {
   grid-area: 1 / 2 / span 2;
 }
+/* Harflar kattalashtirilib sarlavha rasm yoniga sig‘may qolsa, pastga tushadi. */
 .about .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 22px;
+}
+/* Sig‘guncha rasm yonida turadi, so‘zi sig‘masa pastga tushadi. */
+.about .top h2 {
+  flex: 1 1 0;
+  min-width: min-content;
+  max-width: 100%;
 }
 .about .face {
   width: clamp(150px, 15vw, 190px);
@@ -624,6 +645,7 @@ section {
   margin-top: auto;
   padding-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   color: var(--blue);
@@ -641,6 +663,11 @@ section {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px;
+}
+@media (max-width: 1023px) {
+  .tech li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
 }
 .tech li {
   display: flex;
@@ -677,6 +704,11 @@ section {
   .cards .opens:hover .more {
     text-decoration: underline;
   }
+}
+.cards :is(h3, p, .more),
+.tech :is(h3, p) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .cards p {
   font-size: 15px;
@@ -847,6 +879,9 @@ section {
   font-size: clamp(min(112px, 33vw), 18vw, 232px);
   color: var(--gold);
   margin: 22px 0 26px -0.04em;
+}
+.num small {
+  display: inline-block;
   white-space: nowrap;
 }
 .num small {
@@ -1091,6 +1126,9 @@ section {
   display: block;
   width: 100%;
   height: auto;
+  /* Rasm kelguncha joyi band turadi, keyin o‘z o‘lchamini oladi: sahifa sakramaydi. */
+  aspect-ratio: auto 3/4;
+  background: var(--sand);
   margin-bottom: 8px;
 }
 figure {
@@ -1183,6 +1221,7 @@ figcaption {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto 6/5;
 }
 .big {
   display: block;
@@ -1371,6 +1410,10 @@ dialog .btn {
   gap: 22px;
   margin-top: 20px;
 }
+.training:not(.beside) .courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
 .courses li {
   display: flex;
   gap: 16px;
@@ -1498,6 +1541,8 @@ footer .wrap {
   justify-content: space-between;
 }
 footer .logo {
+  flex: none;
+  max-width: 100%;
   margin: 0;
 }
 footer ul {
@@ -1667,9 +1712,6 @@ footer li a {
   .tech h3 {
     font-size: 16px;
   }
-  .tech li:last-child:nth-child(odd) {
-    grid-column: 1/-1;
-  }
   .cards svg,
   .cards img {
     height: 84px;
@@ -1758,6 +1800,9 @@ footer li a {
     flex-direction: column;
     align-items: flex-start;
   }
+  .about .top h2 {
+    flex: none;
+  }
   .cards svg,
   .cards img {
     height: 70px;
@@ -1839,7 +1884,7 @@ footer li a {
 #msg:empty {
   display: none;
 }
-@media (max-width: 340px) {
+@media (max-width: 359px) {
   .cards,
   .tech {
     grid-template-columns: minmax(0, 1fr);

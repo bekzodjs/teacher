@@ -2,7 +2,6 @@ import { NotFoundException } from '@nestjs/common';
 import type { Repository } from 'typeorm';
 import type { Message } from './message.entity.js';
 import { MessagesService } from './messages.service.js';
-import type { TelegramService } from './telegram.service.js';
 
 const data = {
   name: 'Aziza',
@@ -19,28 +18,19 @@ describe('MessagesService', () => {
     findOneBy: vi.fn(),
     delete: vi.fn(),
   };
-  const telegram = { notify: vi.fn() };
   const service = new MessagesService(
     messages as unknown as Repository<Message>,
-    telegram as unknown as TelegramService,
   );
   beforeEach(() => vi.clearAllMocks());
 
-  it('xabarni saqlaydi va Telegramga uzatadi', async () => {
+  it('xabarni saqlaydi', async () => {
     await service.create({ ...data, website: '' });
     expect(messages.save).toHaveBeenCalledWith(data);
-    expect(telegram.notify).toHaveBeenCalledWith({ id: 1, ...data });
-  });
-
-  it('mehmon Telegram javobini kutmaydi', async () => {
-    telegram.notify.mockReturnValueOnce(new Promise(() => {}));
-    await expect(service.create(data)).resolves.toBeUndefined();
   });
 
   it('yashirin maydonni to‘ldirgan botning xabari saqlanmaydi', async () => {
     await service.create({ ...data, website: 'https://spam.example' });
     expect(messages.save).not.toHaveBeenCalled();
-    expect(telegram.notify).not.toHaveBeenCalled();
   });
 
   it('yangi xabarlarni birinchi beradi', async () => {

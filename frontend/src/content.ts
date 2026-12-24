@@ -62,6 +62,8 @@ export type Content = {
     linkedin: string
     github: string
     address: Text
+    /** Bo‘sh bo‘lsa, manzil bosilmaydi. */
+    map: string
   }
   hero: { title: Text; lead: Text; facts: { icon: string; text: Text }[] }
   about: { title: Text; text: Text; points: { text: Text }[]; noteTitle: Text; noteText: Text }

@@ -75,10 +75,37 @@ export function moveOutOfCertificates(all: Record<string, Data>) {
   };
 }
 
+/**
+ * Bekzod yuborgan yangi suratlar: TATU binosi almashadi, bitiruv suratidan oldin
+ * Najot Ta'lim binosi qo'shiladi. Belgisi eski TATU surati, shuning uchun bir marta ishlaydi
+ * va admin keyin o'chirgan surat qaytib chiqmaydi.
+ */
+function upgradeEducation(data: Data) {
+  type Photo = { image: string };
+  const universities = (data.universities ?? []) as Data[];
+  const isOld = ({ photo }: Data) => photo === '/images/tatu.jpg';
+  if (!universities.some(isOld)) return data;
+
+  const { photos: known, universities: defaults } = DEFAULT_CONTENT.education;
+  const { photo, credit } = (defaults as Data[])[1];
+  const photos = (data.photos ?? known) as Photo[];
+  const building = (known as Photo[])[0];
+  return {
+    ...data,
+    universities: universities.map((item) =>
+      isOld(item) ? { ...item, photo, credit } : item,
+    ),
+    photos: photos.some(({ image }) => image === building.image)
+      ? photos
+      : [building, ...photos],
+  };
+}
+
 /** Avval saqlangan bo'limni hozirgi sxemaga moslaydi. Moslangan bo'limga tegmaydi. */
 export function upgradeSection(key: string, data: Data): Data {
   if (key === 'subjects') return upgradeSubjects(data);
   if (key === 'ui') return upgradeUi(data);
+  if (key === 'education') return upgradeEducation(data);
   if (key === 'experience')
     return {
       ...data,

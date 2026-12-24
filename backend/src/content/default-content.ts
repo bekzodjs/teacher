@@ -26,6 +26,8 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
       'Ташкент, Узбекистан',
       'Tashkent, Uzbekistan',
     ),
+    // Yunusobod 11-mavze. Uy raqami ataylab yo'q.
+    map: 'https://www.google.com/maps/search/?api=1&query=Yunusabad-11%2C%20100037%2C%20Tashkent',
   },
   hero: {
     title: t(
@@ -2373,15 +2375,9 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
           'Знания о современных технологиях переношу на уроки информатики.',
           'I bring what I learn about modern technology into my informatics lessons.',
         ),
-        photo: '/images/tatu.jpg',
+        photo: '/images/tatu-bino.jpg',
         logo: '/images/tatu-logo.jpg',
-        credit: {
-          author: 'Humoyun Mehridinov',
-          source:
-            'https://commons.wikimedia.org/wiki/File:Toshkent_Axborot_Texnologiyalari_Universiteti_binosi_01.jpg',
-          license: 'CC BY-SA 4.0',
-          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        },
+        credit: { author: '', source: '', license: '', licenseUrl: '' },
       },
     ],
     courses: [
@@ -2421,6 +2417,14 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
       },
     ],
     photos: [
+      {
+        image: '/images/najot-talim-bino.jpg',
+        caption: t(
+          'Najot Ta’lim o‘quv markazi binosi',
+          'Здание учебного центра Najot Ta’lim',
+          'The Najot Ta’lim learning centre building',
+        ),
+      },
       {
         image: '/images/bitiruv-marosimi.jpg',
         caption: t(

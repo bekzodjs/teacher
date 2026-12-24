@@ -44,6 +44,14 @@ describe('ContentProvider', () => {
     expect(await screen.findByText('Ali Valiyev')).toBeInTheDocument()
   })
 
+  it('server endi yonayotgan bo‘lsa, tugma bosilmasa ham o‘zi ochiladi', async () => {
+    const { answers } = fakeServer({ 'GET /api/content': { status: 500 } })
+    open(null)
+    await screen.findByText(/Sahifa yuklanmadi/)
+    answers['GET /api/content'] = { body: makeContent() }
+    expect(await screen.findByText('Ali Valiyev', {}, { timeout: 4000 })).toBeInTheDocument()
+  })
+
   it('javob kelguncha sahifa yopilsa, hech narsa buzilmaydi', async () => {
     const errors = vi.spyOn(console, 'error').mockReturnValue()
     let answer = () => {}

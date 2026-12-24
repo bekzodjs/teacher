@@ -3,6 +3,7 @@ import { ApiError, sendMessage, type NewMessage } from '../api'
 import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
+import { MapLink } from './MapLink'
 
 const EMPTY = { name: '', organization: '', contact: '', subject: 0, text: '', website: '' }
 
@@ -77,10 +78,7 @@ export function Contact() {
                 in/{person.linkedin}
               </a>
             )}
-            <div>
-              <Icon name="pin" />
-              <span>{t(person.address)}</span>
-            </div>
+            <MapLink>{t(person.address)}</MapLink>
           </div>
         </div>
         <form className="card-form" onSubmit={submit}>
