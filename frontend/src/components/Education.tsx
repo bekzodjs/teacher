@@ -4,6 +4,7 @@ import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
 import { Photo } from './Photo'
+import { SiteImage } from './SiteImage'
 
 export function Education({ onOpen }: { onOpen: (picture: Picture) => void }) {
   const { education } = useContent()
@@ -26,9 +27,9 @@ export function Education({ onOpen }: { onOpen: (picture: Picture) => void }) {
         <ul className="grid unis" style={columns(education.universities.length)}>
           {education.universities.map(({ photo, logo, current, status, name, field, text, credit }, index) => (
             <li key={index} className={photo ? undefined : 'no-pic'}>
-              {photo && <img className="pic" src={photo} alt={t(name)} loading="lazy" />}
+              {photo && <SiteImage className="pic" sizes="(max-width: 899px) 92vw, 600px" src={photo} alt={t(name)} loading="lazy" />}
               <div className={logo ? 'body with-logo' : 'body'}>
-                {logo && <img className="logo-u" src={logo} alt="" loading="lazy" />}
+                {logo && <SiteImage className="logo-u" sizes="72px" src={logo} alt="" loading="lazy" />}
                 <span className={current ? 'tag g' : 'tag'}>{t(status)}</span>
                 <h3>{t(name)}</h3>
                 <p>

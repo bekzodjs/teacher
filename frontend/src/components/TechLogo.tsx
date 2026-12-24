@@ -7,8 +7,8 @@ export const hasLogo = (art: string) => Boolean(logo(art))
 export function TechLogo({ name }: { name: string }) {
   return (
     <span className={`logos logo-${name}`} aria-hidden="true">
-      <img src={logo(name)} alt="" />
-      {name === 'git' && <img src={logo('github')} alt="" />}
+      <img src={logo(name)} alt="" loading="lazy" />
+      {name === 'git' && <img src={logo('github')} alt="" loading="lazy" />}
     </span>
   )
 }

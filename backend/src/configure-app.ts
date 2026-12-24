@@ -1,17 +1,26 @@
+import compression from 'compression';
+import { join } from 'node:path';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { smallImages } from './images/small-images.js';
 import { NotFoundFilter } from './pages/not-found.filter.js';
 import { PAGE_ROUTES } from './pages/pages.controller.js';
-import { siteDir, uploadsDir } from './paths.js';
+import { imageCacheDir, siteDir, uploadsDir } from './paths.js';
 
 /** main.ts va testlar bir xil sozlamadan foydalanadi. */
 export function configureApp(app: NestExpressApplication) {
   app.setGlobalPrefix('api', { exclude: PAGE_ROUTES });
   app.useGlobalFilters(new NotFoundFilter());
   app.useBodyParser('json', { limit: '1mb' });
+  app.disable('x-powered-by');
+  app.use(compression());
+  const uploads = uploadsDir(app.get(ConfigService));
+  const cache = imageCacheDir(app.get(ConfigService));
+  app.use('/uploads', smallImages(uploads, cache));
+  app.use('/images', smallImages(join(siteDir, 'images'), cache));
   // Har bir yuklangan fayl yangi nom oladi, shuning uchun brauzer uni uzoq saqlayversin.
-  app.useStaticAssets(uploadsDir(app.get(ConfigService)), {
+  app.useStaticAssets(uploads, {
     prefix: '/uploads/',
     fallthrough: false,
     immutable: true,
@@ -25,7 +34,7 @@ export function configureApp(app: NestExpressApplication) {
     setHeaders: (response, path) =>
       response.setHeader(
         'Cache-Control',
-        /[\\/]assets[\\/]/.test(path)
+        /[\\/](assets|fonts)[\\/]/.test(path)
           ? 'public, max-age=31536000, immutable'
           : 'public, max-age=86400',
       ),

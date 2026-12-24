@@ -1,15 +1,15 @@
 # Bekzod Toxtamuratov: o‘qituvchi sayti
 
 - `frontend`: React, TypeScript va Vite
-- `backend`: NestJS, TypeORM va SQLite
+- `backend`: NestJS, TypeORM va PostgreSQL
 
 ## Ishga tushirish
 
-Eng oson yo‘li: Windowsda `Saytni ochish.bat` faylini ikki marta bosing. U paketlarni o‘rnatadi, saytni yig‘adi va http://localhost:3000 ni brauzerda ochadi. Qora oynani yopsangiz, sayt to‘xtaydi. Node.js o‘rnatilgan bo‘lishi kerak.
+Eng oson yo‘li: Windowsda `Saytni ochish.bat` faylini ikki marta bosing. U paketlarni va bazani o‘rnatadi (birinchi marta internet kerak, bir necha daqiqa olishi mumkin), saytni yig‘adi va http://localhost:3000 ni brauzerda ochadi. Qora oynani yopsangiz, sayt to‘xtaydi. Node.js o‘rnatilgan bo‘lishi kerak.
 
 Kod yozish uchun:
 
-Node.js 22.12 yoki undan yangi versiya kerak. Shu papkada terminal oching:
+Node.js 22.13 yoki undan yangi versiya kerak. Shu papkada terminal oching:
 
 ```
 npm install
@@ -23,7 +23,7 @@ npm run dev
 
 Parolni unutsangiz yoki almashtirmoqchi bo‘lsangiz, Windowsda `Parolni almashtirish.bat` faylini ikki marta bosing yoki terminalda `npm run admin` yozing. Eski parol kerak emas. Hamma ochiq oynalar paneldan chiqadi.
 
-Baza alohida o‘rnatilmaydi. Birinchi ishga tushishda `backend/data/sayt.db` fayli o‘zi yaratiladi va saytning hozirgi ma’lumotlari unga yoziladi.
+PostgreSQL alohida o‘rnatilmaydi: u saytning paketlari bilan birga keladi, `backend/data/postgres` papkasida o‘zi yaratiladi, sayt bilan birga yonadi va o‘chadi. Avvalgi `backend/data/sayt.db` (SQLite) fayli bo‘lsa, undagi hamma ma’lumot birinchi yonishda PostgreSQL’ga ko‘chiriladi, faylning o‘zi joyida qoladi. Boshqa PostgreSQL ishlatmoqchi bo‘lsangiz, manzilini `backend/.env` dagi `DATABASE_URL` ga yozing.
 
 ## Boshqaruv paneli
 
@@ -35,7 +35,8 @@ Saytdagi matnlar, rasmlar, sertifikatlar, ish joylari, o‘qish joylari, ballar,
 - Rasm JPG, PNG yoki WebP, hujjat PDF bo‘lsin, 10 MB gacha. Yuklangan fayllar `backend/data/uploads` papkasiga tushadi.
 - Yangi bo‘lim kerak bo‘lsa, “Qo‘shimcha bo‘limlar”dan qo‘shing.
 - Har bir fanning o‘z sahifasi bor: `/fan/react-js`, ruscha `/ru/fan/react-js`. Manzil fan nomidan yasaladi. “Batafsil matn” va mavzular bo‘sh bo‘lsa, sahifa ochilmaydi.
-
+- Dars metodlarining ham sahifalari bor: `/metod/klaster`, ruscha `/ru/metod/klaster`.
+- Katta rasm yuklasangiz ham bo‘ladi: server uning har ekranga mos kichik nusxasini o‘zi yasaydi (`backend/data/rasm-kesh`).
 - Bo‘limdagi “Avvalgi holatlar” tugmasi saqlangan o‘zgarishni ortga qaytaradi. Har bo‘limning oxirgi 30 ta holati saqlanadi.
 
 ## SEO
@@ -55,27 +56,48 @@ Sayt internetga joylangach:
 
 ## Zaxira nusxa
 
-Server ishga tushganda va keyin har soatda oxirgi nusxani tekshiradi, u 24 soatdan eski bo‘lsa, yangisini oladi. Nusxalar `backend/data/backups` papkasida: `sayt-….db` bu baza (nomidagi vaqt UTC bo‘yicha), `uploads` esa yuklangan fayllar. Oxirgi 30 ta baza nusxasi qoladi. “Zaxira nusxa” bo‘limida qo‘lda ham olsa bo‘ladi.
+Server ishga tushganda va keyin har soatda oxirgi nusxani tekshiradi, u 24 soatdan eski bo‘lsa, yangisini oladi. Nusxalar `backend/data/backups` papkasida: `sayt-….json.gz` bu baza (nomidagi vaqt UTC bo‘yicha), `uploads` esa yuklangan fayllar. Oxirgi 30 ta baza nusxasi qoladi. “Zaxira nusxa” bo‘limida qo‘lda ham olsa bo‘ladi.
 
 Disk buzilsa ham ma’lumot qolishi uchun `backend/.env` ga boshqa disk yoki Google Drive papkasini yozing, masalan `BACKUP_DIR=E:/sayt-zaxira`.
 
-Nusxadan tiklash:
+Nusxadan tiklash uchun Windowsda `Nusxadan tiklash.bat` faylini ikki marta bosing yoki terminalda `npm run restore` yozing, keyin ro‘yxatdan nusxani tanlang. Tiklashdan oldin hozirgi holatdan ham nusxa olinadi. Avvalgi `sayt-….db` nusxalari ham ro‘yxatda chiqadi.
 
-1. Serverni to‘xtating.
-2. `backend/data/sayt.db` nomini `sayt-eski.db` qiling. Yonida `sayt.db-journal` bo‘lsa, uni ham boshqa nomga o‘zgartiring.
-3. Kerakli `sayt-….db` nusxasini `backend/data` papkasiga ko‘chirib, nomini `sayt.db` qiling.
-4. Nusxadagi `uploads` ichidagi fayllarni `backend/data/uploads` papkasiga ko‘chiring.
-5. Serverni ishga tushiring.
+## Serverga qo‘yish (Eskiz VPS)
 
-## Serverga qo‘yish
+Ubuntu 22.04 yoki 24.04 o‘rnatilgan VPS kerak, 2 GB xotira yetadi. Oddiy “hosting” tarifi to‘g‘ri kelmaydi: u yerda Node.js va PostgreSQL ishlamaydi.
 
-```
-npm install
-npm run build
-npm start
-```
+1. Domenning A yozuvida VPS’ning IP manzilini ko‘rsating.
+2. Loyihani serverga ko‘chiring. `node_modules`, `backend/data` va `backend/.env` kerak emas. Kompyuterdagi terminalda, loyiha papkasida:
 
-Shunda NestJS saytni ham, API’ni ham http://localhost:3000 manzilida beradi. `backend/.env` va `backend/data` papkasini gitga qo‘shmang, ular `.gitignore` ichida. `backend/data` papkasini zaxiralab turing: sayt ma’lumotlari, yuklangan fayllar va xabarlar o‘sha yerda.
+   ```
+   tar -czf ../sayt.tgz --exclude=node_modules --exclude=backend/data --exclude=.env --exclude=.git .
+   scp ../sayt.tgz root@SERVER_IP:/root/
+   ssh root@SERVER_IP
+   ```
+
+3. Serverda:
+
+   ```
+   mkdir -p /opt/sayt && tar -xzf /root/sayt.tgz -C /opt/sayt
+   sudo bash /opt/sayt/server/ornatish.sh sayt-manzili.uz
+   ```
+
+   Skript Node.js, PostgreSQL va nginx’ni o‘rnatadi, bazani yaratadi, saytni yig‘ib yoqadi.
+4. Oxirida skript chiqargan ikki buyruqni bajaring: birinchisi login va parol qo‘yadi, ikkinchisi HTTPS (qulf belgisi) ulaydi.
+
+Kompyuteringizda `/admin` orqali kiritgan o‘zgarishlar ham serverga o‘tsin desangiz, `backend/data/backups` papkasini serverdagi `/opt/sayt/backend/data/backups` ga ko‘chiring va u yerda `cd /opt/sayt && sudo chown -R sayt: backend/data && sudo -u sayt node backend/dist/database/restore-backup.js` buyrug‘ini bajaring.
+
+Saytni yangilash uchun 2 va 3-qadamni takrorlang. Baza, yuklangan rasmlar va `.env` o‘z joyida qoladi.
+
+Sayt o‘chib qolmasligi uchun:
+
+- Sayt yiqilsa, 2 soniyada o‘zi qayta yonadi. Server o‘chib yonsa ham o‘zi yonadi.
+- Qayta yonayotgan paytda nginx mehmonga sahifaning oxirgi nusxasini ko‘rsatadi.
+- Baza javob bermay qolsa ham sahifalar ochilaveradi: sayt oxirgi o‘qilgan ma’lumotni ko‘rsatadi.
+
+Nima bo‘layotganini ko‘rish: `systemctl status sayt`, xatolar: `journalctl -u sayt -n 50`.
+
+Boshqa serverda qo‘lda yoqish uchun `npm install`, `npm run build`, `npm start` yetadi: NestJS saytni ham, API’ni ham http://localhost:3000 manzilida beradi. `backend/.env` va `backend/data` gitga qo‘shilmaydi, ular `.gitignore` ichida.
 
 ## Nimani qayerdan o‘zgartirish
 
@@ -88,7 +110,10 @@ Shunda NestJS saytni ham, API’ni ham http://localhost:3000 manzilida beradi. `
 | Sahifa bo‘limlari | `frontend/src/components` |
 | Sarlavha, tavsif va boshqa SEO teglari kodi | `frontend/src/seo.ts` |
 | Baza jadvallari | `backend/src/content/content.entity.ts`, `backend/src/messages/message.entity.ts` |
-| Baza fayli, Telegram bot | `backend/.env` |
+| Shriftlar | `frontend/public/fonts`, `frontend/src/styles.css` ning boshi |
+| Rasmlarning kichik nusxalari | `backend/src/images/small-images.ts`, `frontend/src/images.ts` |
+| Server sozlamasi (nginx, systemd) | `server` papkasi |
+| Baza manzili, Telegram bot | `backend/.env` |
 
 ## API
 
@@ -120,4 +145,4 @@ Shunda NestJS saytni ham, API’ni ham http://localhost:3000 manzilida beradi. `
 
 Faqat bittasi kerak bo‘lsa, oxiriga `-w backend` yoki `-w frontend` qo‘shing: `npm run test:watch -w frontend` fayl o‘zgarganda testlarni o‘zi qayta ishga tushiradi.
 
-Unit testlar tekshirayotgan faylining yonida turadi: `backend/src/**/*.spec.ts` va `frontend/src/**/*.test.tsx`. Ular bazangizga tegmaydi va internetga chiqmaydi.
+Unit testlar tekshirayotgan faylining yonida turadi: `backend/src/**/*.spec.ts` va `frontend/src/**/*.test.tsx`. Ular bazangizga tegmaydi: har safar vaqtinchalik PostgreSQL yoqiladi va oxirida o‘chiriladi.

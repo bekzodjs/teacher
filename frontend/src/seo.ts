@@ -1,11 +1,26 @@
 import type { Content, Method, Subject } from './content'
 import { addressOf, LANGS, translate, type Lang, type Text } from './i18n'
+import { PORTRAIT_SIZES, srcSetOf } from './images'
 import { findPage } from './pages'
+
+/** Birinchi ko‘rinadigan matnning shrifti. */
+const FONTS: Record<Lang, string[]> = {
+  uz: ['plus-jakarta-sans-latin'],
+  ru: ['manrope-cyrillic', 'manrope-latin'],
+  en: ['plus-jakarta-sans-latin'],
+}
 
 const OG_LOCALES: Record<Lang, string> = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }
 
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]!)
+
+/** Portret kod yuklanguncha kelib turadi. O‘lchamlari Hero.tsx dagi bilan bir xil. */
+function preloadImage(src: string) {
+  const srcSet = srcSetOf(src)
+  const sizes = srcSet ? ` imagesrcset="${escapeHtml(srcSet)}" imagesizes="${PORTRAIT_SIZES}"` : ''
+  return `<link rel="preload" as="image" href="${escapeHtml(src)}"${sizes} fetchpriority="high">`
+}
 
 /** `<script>` ichiga qo‘yiladigan JSON. "<" almashtiriladi, shunda matn skriptni yopib yubora olmaydi. */
 export const scriptJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
@@ -55,8 +70,10 @@ export function seoHead(content: Content, lang: Lang, origin: string, page: stri
     meta('name', 'twitter:card', 'summary_large_image'),
     meta('name', 'google-site-verification', verificationCode(seo.google)),
     meta('name', 'yandex-verification', verificationCode(seo.yandex)),
-    !item &&
-      `<link rel="preload" as="image" href="${escapeHtml(person.portrait)}" fetchpriority="high">`,
+    ...FONTS[lang].map(
+      (name) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${name}.woff2" crossorigin>`,
+    ),
+    !item && preloadImage(person.portrait),
     `<script type="application/ld+json">${scriptJson(structuredData())}</script>`,
   ]
     .filter(Boolean)

@@ -4,6 +4,7 @@ import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
 import { OpenDocument } from './OpenDocument'
+import { SiteImage } from './SiteImage'
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
@@ -36,7 +37,7 @@ export function Scores({ onOpen }: { onOpen: (picture: Picture) => void }) {
                 className="paper"
                 onClick={() => onOpen({ src: sat.image, title: t(sat.title) })}
               >
-                <img src={sat.image} alt={t(sat.title)} loading="lazy" />
+                <SiteImage sizes="(max-width: 699px) 90vw, 400px" src={sat.image} alt={t(sat.title)} loading="lazy" />
               </button>
             )}
             <div>

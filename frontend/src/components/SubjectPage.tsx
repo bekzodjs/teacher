@@ -9,6 +9,7 @@ import { isTech, SubjectCards } from './SubjectCards'
 import { SubjectScene } from './SubjectScene'
 import { TechLogo } from './TechLogo'
 import '../subject.css'
+import { SiteImage } from './SiteImage'
 
 /** Fan nomi yonidagi belgi. Texnologiyalarda uning o‘rnida logo turadi. */
 const SIGNS: Partial<Record<string, string>> = { maths: 'x²', informatics: '01', sat: 'SAT', programming: '</>' }
@@ -57,7 +58,7 @@ export function SubjectPage({ subject }: { subject: Subject }) {
               <Icon name="arrow" />
             </a>
           </div>
-          <div className="picture">{image ? <img src={image} alt="" /> : <SubjectScene art={art} />}</div>
+          <div className="picture">{image ? <SiteImage sizes="(max-width: 699px) 90vw, 480px" src={image} alt="" /> : <SubjectScene art={art} />}</div>
         </div>
       </div>
       {topics.length > 0 && (

@@ -1,0 +1,22 @@
+# O‘rnatish skripti shu fayldan nusxa oladi va PAPKA so‘zini almashtiradi.
+[Unit]
+Description=Bekzod Toxtamuratov sayti
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# Necha marta yiqilsa ham, qayta yoqishdan charchamaydi.
+StartLimitIntervalSec=0
+
+[Service]
+User=sayt
+WorkingDirectory=PAPKA/backend
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+RestartSec=2
+# Xotira to‘lib, butun server qotib qolmasin.
+MemoryMax=700M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

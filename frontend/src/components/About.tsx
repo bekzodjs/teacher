@@ -4,6 +4,7 @@ import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
 import { SubjectCards } from './SubjectCards'
+import { SiteImage } from './SiteImage'
 
 /** Rasm sichqoncha tomonga ozgina buriladi. Barmoq bilan bosilganda burilmaydi, faqat ochiladi. */
 function tilt(event: PointerEvent<HTMLElement>) {
@@ -38,7 +39,7 @@ export function About({ onOpen }: { onOpen: (picture: Picture) => void }) {
             onPointerMove={tilt}
             onClick={() => onOpen({ src: person.face, title: person.name })}
           >
-            <img src={person.face} alt="" />
+            <SiteImage sizes="160px" src={person.face} alt="" loading="lazy" />
           </button>
           <h2>{t(about.title)}</h2>
         </div>

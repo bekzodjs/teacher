@@ -6,6 +6,7 @@ import { SubjectArt } from './Art'
 import { Icon } from './Icon'
 import { PageLink } from './SiteLink'
 import { hasLogo, TechLogo } from './TechLogo'
+import { SiteImage } from './SiteImage'
 
 export const isTech = ({ art, image }: Subject) => !image && hasLogo(art)
 
@@ -23,7 +24,7 @@ export function SubjectCards({ except }: { except?: Subject }) {
         <ul className="cards">
           {main.map(({ page, item: { art, image, title, text } }, index) => (
             <li key={index} className={page ? 'opens' : undefined}>
-              {image ? <img src={image} alt="" loading="lazy" /> : <SubjectArt name={art} />}
+              {image ? <SiteImage sizes="(max-width: 899px) 50vw, 300px" src={image} alt="" loading="lazy" /> : <SubjectArt name={art} />}
               <div>
                 <h3>{page ? <PageLink page={page}>{t(title)}</PageLink> : t(title)}</h3>
                 <p>{t(text)}</p>

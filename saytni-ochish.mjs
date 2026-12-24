@@ -31,12 +31,23 @@ if (!npm('install --no-audit --no-fund') && !existsSync(`${root}/node_modules`))
   stop('Paketlar o‘rnatilmadi. Internetni tekshirib, qayta urinib ko‘ring.')
 if (!npm('run build')) stop('Sayt yig‘ilmadi. Yuqoridagi yozuvni Claude’ga yuboring.')
 
-const server = spawn(process.execPath, ['dist/main.js'], {
-  cwd: `${root}/backend`,
-  env: { ...process.env, PORT: '3000' },
-  stdio: ['ignore', 'ignore', 'inherit'],
-})
-server.on('exit', () => stop('Server to‘xtadi. Yuqoridagi yozuvni Claude’ga yuboring.'))
+let opened = false
+let server
+start()
+
+/** Server kutilmaganda to‘xtasa, o‘zi qayta yonadi. Umuman yonmagan bo‘lsa, sababini ko‘rsatib to‘xtaydi. */
+function start() {
+  server = spawn(process.execPath, ['dist/main.js'], {
+    cwd: `${root}/backend`,
+    env: { ...process.env, PORT: '3000' },
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
+  server.on('exit', () => {
+    if (!opened) stop('Server to‘xtadi. Yuqoridagi yozuvni Claude’ga yuboring.')
+    console.error('\nServer to‘xtab qoldi, qayta yoqilyapti...')
+    setTimeout(start, 3000)
+  })
+}
 
 const url = 'http://localhost:3000'
 const deadline = Date.now() + 180_000
@@ -47,6 +58,7 @@ while (!(await isOurSite(url))) {
   }
   await new Promise((resolve) => setTimeout(resolve, 300))
 }
+opened = true
 open(url)
 console.log(`\nSayt ochildi: ${url}\nBoshqaruv paneli: ${url}/admin\n\nBu oynani yopsangiz, sayt to‘xtaydi.`)
 

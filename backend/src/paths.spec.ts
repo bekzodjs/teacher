@@ -2,7 +2,13 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, relative } from 'node:path';
 import { ConfigService } from '@nestjs/config';
-import { backendDir, backupDir, siteDir, uploadsDir } from './paths.js';
+import {
+  backendDir,
+  backupDir,
+  imageCacheDir,
+  siteDir,
+  uploadsDir,
+} from './paths.js';
 
 describe('papkalar', () => {
   it('backend va yig‘ilgan sayt joyi to‘g‘ri topiladi', () => {
@@ -13,6 +19,7 @@ describe('papkalar', () => {
   it.each([
     ['UPLOADS_DIR', uploadsDir],
     ['BACKUP_DIR', backupDir],
+    ['IMAGE_CACHE_DIR', imageCacheDir],
   ])('%s dagi papkani, yo‘q bo‘lsa, yaratadi', (name, find) => {
     const dir = mkdtempSync(join(tmpdir(), 'bekzod-papka-'));
     const wanted = join(dir, 'ichki', 'papka');

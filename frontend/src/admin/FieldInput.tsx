@@ -8,6 +8,7 @@ import { LANGS, type Lang } from '../i18n'
 import { ListInput } from './ListInput'
 import type { Field, FieldOf, Values } from './schema'
 import { UploadButton } from './UploadButton'
+import { SiteImage } from '../components/SiteImage'
 
 const LANG_NAMES: Record<Lang, string> = { uz: 'O‘zbekcha', ru: 'Ruscha', en: 'Inglizcha' }
 
@@ -110,7 +111,7 @@ function FieldInput(props: InputProps) {
           <b className="field-label">{field.label}</b>
           {field.help && <p className="help">{field.help}</p>}
           <div className="image-input">
-            {value ? <img src={value as string} alt="" /> : <div className="no-image">Rasm yo‘q</div>}
+            {value ? <SiteImage sizes="200px" src={value as string} alt="" /> : <div className="no-image">Rasm yo‘q</div>}
             <UploadButton
               kind="image"
               label={value ? 'Boshqa rasm' : 'Rasm yuklash'}

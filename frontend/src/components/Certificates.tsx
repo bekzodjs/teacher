@@ -3,6 +3,7 @@ import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
 import { Icon } from './Icon'
 import { OpenDocument } from './OpenDocument'
+import { SiteImage } from './SiteImage'
 
 /** Shundan ko‘p sertifikat tor ustunga sig‘maydi: ro‘yxat butun kenglikni egallaydi. */
 const MANY = 6
@@ -20,7 +21,7 @@ export function Certificates({ onOpen }: { onOpen: (picture: Picture) => void })
           {cover && (
             <div>
               <button id="zoom" type="button" onClick={() => onOpen({ src: cover, title: coverName })}>
-                <img src={cover} alt={coverName} loading="lazy" />
+                <SiteImage sizes="(max-width: 699px) 90vw, 440px" src={cover} alt={coverName} loading="lazy" />
                 <span>{t(ui.buttons.enlarge)}</span>
               </button>
               {t(coverTitle) && <h3>{t(coverTitle)}</h3>}

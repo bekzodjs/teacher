@@ -2,6 +2,7 @@ import { columns } from '../columns'
 import type { Picture } from '../content'
 import { useContent } from '../content-context'
 import { useLanguage } from '../i18n'
+import { SiteImage } from './SiteImage'
 
 export function ExtraSections({ onOpen }: { onOpen: (picture: Picture) => void }) {
   const { extra, ui } = useContent()
@@ -20,7 +21,7 @@ export function ExtraSections({ onOpen }: { onOpen: (picture: Picture) => void }
                 aria-label={`${t(ui.buttons.enlarge)}: ${t(title)}`}
                 onClick={() => onOpen({ src: image, title: t(title) })}
               >
-                <img src={image} alt="" loading="lazy" />
+                <SiteImage sizes="(max-width: 699px) 90vw, 400px" src={image} alt="" loading="lazy" />
               </button>
             )}
             <div>

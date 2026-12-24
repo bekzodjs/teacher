@@ -20,6 +20,10 @@ export const uploadsDir = (config: ConfigService) =>
 export const backupDir = (config: ConfigService) =>
   ensureDir(config.get<string>('BACKUP_DIR') || 'data/backups');
 
+/** Telefonlar uchun kichraytirilgan rasmlar. O'chirilsa, qaytadan yasaladi. */
+export const imageCacheDir = (config: ConfigService) =>
+  ensureDir(config.get<string>('IMAGE_CACHE_DIR') || 'data/rasm-kesh');
+
 function ensureDir(path: string): string {
   const dir = resolve(backendDir, path);
   mkdirSync(dir, { recursive: true });
